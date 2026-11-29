@@ -642,6 +642,11 @@ ol {
   font-size: 10px;
 }
 
+.social-link-item--icon {
+  padding: 10px;
+  border-radius: 50%;
+}
+
 .site-footer .social-link-item,
 .fullscreen-menu .social-link-item {
   border-color: var(--border-dark);

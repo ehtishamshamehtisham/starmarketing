@@ -17,7 +17,7 @@ export default function Footer() {
             <p className="type-body" style={{ fontSize: "14px", maxWidth: "340px", marginBottom: "22px" }}>
               Stay Connected. Discover our products, latest collections and updates.
             </p>
-            <SocialLinks showLabels />
+            <SocialLinks />
           </div>
 
           <div>
