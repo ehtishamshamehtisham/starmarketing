@@ -1,0 +1,72 @@
+{
+  "isPlaceholder": true,
+  "topRow": [
+    {
+      "id": "rev-1",
+      "author": "Aarav K.",
+      "initials": "AK",
+      "category": "Ceiling Fans",
+      "rating": 5,
+      "quote": "The ceiling fan finish matched our dark walnut bedroom ceiling effortlessly—quiet operation and clean guidance on sizing."
+    },
+    {
+      "id": "rev-2",
+      "author": "Meera S.",
+      "initials": "MS",
+      "category": "Tube Lights",
+      "rating": 5,
+      "quote": "We upgraded our living and kitchen linear tube lights through Star Marketing. Even illumination without harsh glare."
+    },
+    {
+      "id": "rev-3",
+      "author": "Rohan D.",
+      "initials": "RD",
+      "category": "Decorative Lighting",
+      "rating": 5,
+      "quote": "Selected a halo chandelier for our dining room. Thoughtful recommendations and dependable delivery."
+    },
+    {
+      "id": "rev-4",
+      "author": "Neha V.",
+      "initials": "NV",
+      "category": "Home Appliances",
+      "rating": 5,
+      "quote": "Clean selection without overwhelming clutter. They helped us pick the right household appliances for our apartment."
+    }
+  ],
+  "bottomRow": [
+    {
+      "id": "rev-5",
+      "author": "Vikram P.",
+      "initials": "VP",
+      "category": "Ceiling Fans",
+      "rating": 5,
+      "quote": "Minimalist fans that look architectural rather than bulky. Very responsive enquiry process from start to finish."
+    },
+    {
+      "id": "rev-6",
+      "author": "Ananya R.",
+      "initials": "AR",
+      "category": "Lighting & Living",
+      "rating": 5,
+      "quote": "Appreciated how clearly they walked through warm versus neutral linear lighting tones for each room."
+    },
+    {
+      "id": "rev-7",
+      "author": "Kabir M.",
+      "initials": "KM",
+      "category": "Architect Project",
+      "rating": 5,
+      "quote": "Reliable electrical partner for residential interiors—consistent finishes across fans, tube lights, and fixtures."
+    },
+    {
+      "id": "rev-8",
+      "author": "Priya N.",
+      "initials": "PN",
+      "category": "Home Appliances",
+      "rating": 5,
+      "quote": "Calm showroom experience and honest product details. Every piece we selected fits seamlessly into our home."
+    }
+  ]
+}
+

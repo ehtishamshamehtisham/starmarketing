@@ -1,0 +1,29 @@
+{
+  "brand": {
+    "name": "STAR MARKETING",
+    "eyebrow": "LIGHTING · COMFORT · LIVING",
+    "tagline": "Elevate the Everyday.",
+    "subline": "Thoughtfully selected electrical appliances that bring comfort, function and refined design into everyday spaces.",
+    "website": "https://starmarketing.shop"
+  },
+  "contact": {
+    "phone": null,
+    "whatsapp": null,
+    "email": null,
+    "address": null,
+    "googleMapsUrl": null,
+    "hours": null,
+    "verified": false
+  },
+  "social": {
+    "instagram": null,
+    "facebook": null,
+    "youtube": null
+  },
+  "business": {
+    "description": "A considered showcase of ceiling fans, linear tube lighting, decorative lighting, and household electrical appliances selected for contemporary living.",
+    "experienceYears": null,
+    "verified": false
+  }
+}
+

@@ -1,0 +1,63 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+/**
+ * Single Lenis instance driven by GSAP's ticker clock (per DS-01 Sec 7.2).
+ */
+export default function SmoothScroll() {
+  const { pathname } = useLocation();
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+
+    if (reducedMotion) {
+      window.__lenis = null;
+      return undefined;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      wheelMultiplier: 0.85
+    });
+
+    window.__lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const update = (time) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(update);
+      lenis.destroy();
+      window.__lenis = null;
+    };
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    ScrollTrigger.refresh();
+  }, [pathname]);
+
+  return null;
+}
+

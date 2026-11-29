@@ -1,0 +1,29 @@
+import { Route, Routes } from "react-router-dom";
+import Home from "../pages/Home";
+import Collections from "../pages/Collections";
+import CollectionDetail from "../pages/CollectionDetail";
+import Products from "../pages/Products";
+import ProductDetail from "../pages/ProductDetail";
+import About from "../pages/About";
+import Gallery from "../pages/Gallery";
+import Contact from "../pages/Contact";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
+import NotFound from "../pages/NotFound";
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/collections" element={<Collections />} />
+      <Route path="/collections/:slug" element={<CollectionDetail />} />
+      <Route path="/products" element={<Products />} />
+      <Route path="/products/:slug" element={<ProductDetail />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/gallery" element={<Gallery />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+

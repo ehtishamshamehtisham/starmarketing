@@ -1,0 +1,72 @@
+/* ==========================================================================
+   STAR MARKETING — DS-02 Warm Ivory + Obsidian Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Primary surfaces */
+  --color-warm-ivory: #F2F0E5;
+  --color-soft-ivory: #F3F0E9;
+  --color-obsidian: #111111;
+  --color-charcoal: #1B1B1B;
+  --color-graphite: #222222;
+  --color-muted: #99958E;
+  --color-silver: #C5C5C1;
+  --color-champagne: #B49A70;
+
+  /* Borders */
+  --border-light: rgba(34, 34, 34, 0.16);
+  --border-dark: rgba(243, 240, 233, 0.18);
+  --border-champagne: rgba(180, 154, 112, 0.55);
+
+  /* Light surface defaults */
+  --surface-light: var(--color-warm-ivory);
+  --text-on-light: var(--color-graphite);
+  --text-muted-light: #6B6861;
+
+  /* Dark surface defaults */
+  --surface-dark: var(--color-obsidian);
+  --surface-dark-alt: var(--color-charcoal);
+  --text-on-dark: var(--color-soft-ivory);
+  --text-muted-dark: var(--color-silver);
+
+  /* Context-aware defaults (overridden by .section--light / .section--dark) */
+  --current-bg: var(--color-obsidian);
+  --current-text: var(--color-soft-ivory);
+  --current-muted: var(--text-muted-dark);
+  --current-border: var(--border-dark);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", serif;
+  --font-interface: "Manrope", sans-serif;
+
+  /* Layout & 8px Spacing Rhythm */
+  --container-max: 1440px;
+  --page-padding: 72px;
+  --header-height: 84px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 128px;
+  --space-8: 160px;
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 300ms;
+  --transition-medium: 500ms;
+  --transition-slow: 900ms;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 22px;
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "products": [
+    {
+      "id": "signature-ceiling-fan",
+      "slug": "signature-ceiling-fan",
+      "status": "published",
+      "isPlaceholder": true,
+      "name": "Signature Ceiling Fan",
+      "displayName": "Ceiling Fan · Exhibition Preview",
+      "category": "ceiling-fans",
+      "categoryLabel": "Ceiling Fans",
+      "tagline": "Engineered for air. Designed for quiet architectural ceilings.",
+      "description": "A sculpted dark-finish ceiling fan preview representing Star Marketing's ceiling fan exhibition. Exact model numbers, motor ratings, and manufacturer details will be populated upon client verification.",
+      "manufacturer": null,
+      "modelNumber": null,
+      "supportsRotation": true,
+      "supportsLightingModes": false,
+      "images": {
+        "hero": "/images/ceiling-fans/ceiling-fan-main.jpg",
+        "gallery": [
+          "/images/ceiling-fans/ceiling-fan-main.jpg",
+          "/images/hero/star-marketing-hero-fan.jpg",
+          "/images/brand/philosophy-interior.jpg"
+        ],
+        "details": [
+          "/images/ceiling-fans/ceiling-fan-main.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "dark-walnut-champagne",
+          "name": "Dark Walnut & Champagne",
+          "color": "#6E5238",
+          "image": "/images/ceiling-fans/ceiling-fan-main.jpg",
+          "lightImage": "/images/ceiling-fans/ceiling-fan-light.jpg",
+          "available": true
+        },
+        {
+          "id": "obsidian-matte",
+          "name": "Matte Obsidian",
+          "color": "#1E1E20",
+          "image": "/images/hero/star-marketing-hero-fan.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Balanced Blade Geometry",
+          "detail": "Sculpted profile designed to move air smoothly across living rooms and bedrooms."
+        },
+        {
+          "title": "Restrained Surface Finish",
+          "detail": "Matte obsidian and warm wood tones curated to complement dark or neutral ceilings."
+        }
+      ],
+      "specifications": {
+        "power": null,
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": "Curated composite & brushed metallic accents (pending final SKU confirmation)",
+        "voltage": null,
+        "speed": null
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, I am interested in learning more about the Signature Ceiling Fan range. Please share the available details."
+      },
+      "seo": {
+        "title": "Signature Ceiling Fan | Star Marketing",
+        "description": "Exhibition preview of Star Marketing ceiling fans. Final manufacturer specifications pending confirmation."
+      }
+    },
+    {
+      "id": "atelier-walnut-fan",
+      "slug": "atelier-walnut-fan",
+      "status": "published",
+      "isPlaceholder": true,
+      "name": "Atelier Architectural Fan",
+      "displayName": "Ceiling Fan · Secondary Edition",
+      "category": "ceiling-fans",
+      "categoryLabel": "Ceiling Fans",
+      "tagline": "Minimal blade silhouette with understated metallic collar.",
+      "description": "Exhibition preview of Star Marketing's secondary architectural ceiling fan silhouette. Final model specifications and finishes await client confirmation.",
+      "manufacturer": null,
+      "modelNumber": null,
+      "supportsRotation": true,
+      "supportsLightingModes": false,
+      "images": {
+        "hero": "/images/hero/star-marketing-hero-fan.jpg",
+        "gallery": [
+          "/images/hero/star-marketing-hero-fan.jpg",
+          "/images/ceiling-fans/ceiling-fan-main.jpg"
+        ],
+        "details": []
+      },
+      "finishes": [
+        {
+          "id": "obsidian-bronze",
+          "name": "Obsidian & Brushed Bronze",
+          "color": "#8E7351",
+          "image": "/images/hero/star-marketing-hero-fan.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Architectural Presence",
+          "detail": "Designed to integrate effortlessly into minimal residential interiors."
+        }
+      ],
+      "specifications": {
+        "power": null,
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": null,
+        "voltage": null,
+        "speed": null
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, I am interested in learning more about your architectural ceiling fans."
+      },
+      "seo": {
+        "title": "Atelier Architectural Fan | Star Marketing",
+        "description": "Exhibition preview of Star Marketing architectural ceiling fans."
+      }
+    },
+    {
+      "id": "architectural-linear-tube",
+      "slug": "architectural-linear-tube",
+      "status": "published",
+      "isPlaceholder": true,
+      "name": "Architectural Linear Tube Light",
+      "displayName": "Tube Light · Exhibition Preview",
+      "category": "tube-lights",
+      "categoryLabel": "Tube Lights",
+      "tagline": "Light shaped with purpose for clean ceiling lines.",
+      "description": "An architectural linear LED tube luminaire preview curated for kitchens, corridors, studios, and modern residences. Technical wattage and lumen figures await final client confirmation.",
+      "manufacturer": null,
+      "modelNumber": null,
+      "supportsRotation": false,
+      "supportsLightingModes": true,
+      "images": {
+        "hero": "/images/tube-lights/tube-light-main.jpg",
+        "gallery": [
+          "/images/tube-lights/tube-light-main.jpg",
+          "/images/brand/philosophy-interior.jpg"
+        ],
+        "details": [
+          "/images/tube-lights/tube-light-main.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "anodized-black-champagne",
+          "name": "Anodized Black & Champagne",
+          "color": "#B49A70",
+          "image": "/images/tube-lights/tube-light-main.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Diffused Linear Output",
+          "detail": "Continuous optical diffuser crafted for even, glare-conscious illumination."
+        },
+        {
+          "title": "Slim Housing Profile",
+          "detail": "Minimal aluminum body intended for surface, suspended, or cove placement."
+        }
+      ],
+      "specifications": {
+        "power": null,
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": "Anodized aluminum housing & optical diffuser (pending final SKU confirmation)",
+        "voltage": null,
+        "speed": null
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, I am interested in learning more about the Architectural Linear Tube Light range."
+      },
+      "seo": {
+        "title": "Architectural Linear Tube Light | Star Marketing",
+        "description": "Exhibition preview of Star Marketing linear LED tube lights."
+      }
+    },
+    {
+      "id": "halo-ring-chandelier",
+      "slug": "halo-ring-chandelier",
+      "status": "published",
+      "isPlaceholder": true,
+      "name": "Halo Ring Decorative Luminaire",
+      "displayName": "Decorative Lighting · Exhibition Preview",
+      "category": "decorative-lighting",
+      "categoryLabel": "Decorative Lighting",
+      "tagline": "Suspended geometry casting calm architectural warmth.",
+      "description": "Exhibition preview for Star Marketing's decorative lighting range—crafted as a focal point for dining rooms, living spaces, and entryways.",
+      "manufacturer": null,
+      "modelNumber": null,
+      "supportsRotation": false,
+      "supportsLightingModes": true,
+      "images": {
+        "hero": "/images/decorative-lighting/decorative-lighting-main.jpg",
+        "gallery": [
+          "/images/decorative-lighting/decorative-lighting-main.jpg",
+          "/images/brand/showroom-architectural.jpg"
+        ],
+        "details": [
+          "/images/decorative-lighting/decorative-lighting-main.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "brushed-champagne-brass",
+          "name": "Brushed Champagne Brass",
+          "color": "#B49A70",
+          "image": "/images/decorative-lighting/decorative-lighting-main.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "360° Ambient Diffusion",
+          "detail": "Frosted diffuser rings soften light output across open architectural volumes."
+        }
+      ],
+      "specifications": {
+        "power": null,
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": "Brushed brass-tone frame & frosted diffuser (pending final SKU confirmation)",
+        "voltage": null,
+        "speed": null
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, I am interested in learning more about your Decorative Lighting collection."
+      },
+      "seo": {
+        "title": "Halo Ring Decorative Luminaire | Star Marketing",
+        "description": "Exhibition preview of Star Marketing decorative lighting."
+      }
+    },
+    {
+      "id": "obsidian-air-tower",
+      "slug": "obsidian-air-tower",
+      "status": "published",
+      "isPlaceholder": true,
+      "name": "Everyday Comfort Appliance",
+      "displayName": "Home Appliances · Exhibition Preview",
+      "category": "home-appliances",
+      "categoryLabel": "Home Appliances",
+      "tagline": "Everyday comfort, refined for contemporary interiors.",
+      "description": "Exhibition preview for Star Marketing's household electrical appliance curation. Confirmed appliance categories, model numbers, and specifications will be updated once supplied by the client.",
+      "manufacturer": null,
+      "modelNumber": null,
+      "supportsRotation": false,
+      "supportsLightingModes": false,
+      "images": {
+        "hero": "/images/home-appliances/home-appliance-main.jpg",
+        "gallery": [
+          "/images/home-appliances/home-appliance-main.jpg",
+          "/images/brand/craft-detail.jpg"
+        ],
+        "details": [
+          "/images/home-appliances/home-appliance-main.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "gunmetal-champagne",
+          "name": "Gunmetal & Champagne",
+          "color": "#505258",
+          "image": "/images/home-appliances/home-appliance-main.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Quiet Architectural Form",
+          "detail": "Designed to blend naturally alongside modern residential furnishings."
+        }
+      ],
+      "specifications": {
+        "power": null,
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": null,
+        "voltage": null,
+        "speed": null
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, I am interested in learning more about your Home Appliances range."
+      },
+      "seo": {
+        "title": "Everyday Comfort Appliance | Star Marketing",
+        "description": "Exhibition preview of Star Marketing home electrical appliances."
+      }
+    }
+  ]
+}
+
