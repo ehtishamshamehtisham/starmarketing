@@ -642,9 +642,19 @@ ol {
   font-size: 10px;
 }
 
+.social-links--icons-only {
+  gap: 20px;
+}
+
 .social-link-item--icon {
-  padding: 10px;
-  border-radius: 50%;
+  padding: 2px;
+  border: none !important;
+  background: transparent;
+  border-radius: 0;
+}
+
+.social-link-item--icon:hover {
+  transform: translateY(-3px) scale(1.08);
 }
 
 .site-footer .social-link-item,

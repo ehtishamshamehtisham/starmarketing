@@ -3,7 +3,7 @@ import siteConfig from "../../data/siteConfig.json";
 
 export default function SocialLinks({ showLabels = false, compact = false, className = "" }) {
   const { social } = siteConfig;
-  const size = compact ? 20 : 24;
+  const size = compact ? 22 : 34;
   const igGradId = useId();
 
   const links = [
