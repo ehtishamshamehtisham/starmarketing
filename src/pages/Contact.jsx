@@ -130,8 +130,8 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <div className="spec-row__key" style={{ marginBottom: "10px" }}>Stay Connected</div>
-                  <SocialLinks showLabels />
+                  <div className="spec-row__key" style={{ marginBottom: "14px" }}>Stay Connected</div>
+                  <SocialLinks />
                 </div>
               </div>
             </div>

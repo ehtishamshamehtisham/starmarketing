@@ -107,7 +107,7 @@ export default function FullscreenMenu({ isOpen, onClose }) {
 
       <div className="fullscreen-menu__footer">
         <span>Lighting · Comfort · Living</span>
-        <SocialLinks compact showLabels />
+        <SocialLinks compact />
       </div>
     </div>
   );
