@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import collectionsData from "../../data/collections.json";
+import SocialLinks from "../common/SocialLinks";
 
 const menuEntries = [
   { index: "01", label: "Home", to: "/", preview: "/images/hero/star-marketing-hero-fan.jpg" },
@@ -106,7 +107,7 @@ export default function FullscreenMenu({ isOpen, onClose }) {
 
       <div className="fullscreen-menu__footer">
         <span>Lighting · Comfort · Living</span>
-        <span>DS-01 Exhibition Showcase</span>
+        <SocialLinks compact showLabels />
       </div>
     </div>
   );

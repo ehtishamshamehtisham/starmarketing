@@ -4,6 +4,7 @@ import PageTransition from "../components/animations/PageTransition";
 import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
 import Button from "../components/common/Button";
+import SocialLinks from "../components/common/SocialLinks";
 import siteConfig from "../data/siteConfig.json";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 
@@ -45,13 +46,20 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
+    if (contact.verified && contact.email) {
+      const subject = encodeURIComponent(`Star Marketing Enquiry — ${formState.category}`);
+      const body = encodeURIComponent(
+        `Name: ${formState.name}\nPhone: ${formState.phone}\nEmail: ${formState.email || "N/A"}\nCategory: ${formState.category}\n\nMessage:\n${formState.message}`
+      );
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+    }
   };
 
   const { contact } = siteConfig;
   const mapEmbedUrl =
     contact.verified && contact.googleMapsUrl
       ? contact.googleMapsUrl
-      : "https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed";
+      : "https://maps.google.com/maps?q=Renuka+Complex,+Syed+Jung+Ln,+Troop+Bazaar,+Koti,+Hyderabad,+Telangana+500001&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
   return (
     <PageTransition>
@@ -91,21 +99,39 @@ export default function Contact() {
               <div className="contact-reveal" style={{ display: "flex", flexDirection: "column", gap: "20px", borderTop: "1px solid var(--current-border)", paddingTop: "28px", marginTop: "32px" }}>
                 <div>
                   <div className="spec-row__key">Phone &amp; WhatsApp</div>
-                  <div className="spec-row__val" style={{ marginTop: "6px" }}>
-                    {contact.verified && contact.phone ? contact.phone : "Pending client confirmation"}
+                  <div className="spec-row__val" style={{ marginTop: "6px", display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "center" }}>
+                    <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                      {contact.phone}
+                    </a>
+                    <a
+                      href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hello Star Marketing, I would like to enquire about your products.")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#7D6641", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase" }}
+                    >
+                      Chat on WhatsApp ↗
+                    </a>
                   </div>
                 </div>
                 <div>
                   <div className="spec-row__key">Email</div>
                   <div className="spec-row__val" style={{ marginTop: "6px" }}>
-                    {contact.verified && contact.email ? contact.email : "Pending client confirmation"}
+                    <a href={`mailto:${contact.email}`} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                      {contact.email}
+                    </a>
                   </div>
                 </div>
                 <div>
                   <div className="spec-row__key">Showroom Location</div>
                   <div className="spec-row__val" style={{ marginTop: "6px" }}>
-                    {contact.verified && contact.address ? contact.address : "Address & map link pending client confirmation"}
+                    <a href={contact.googleMapsLink} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                      {contact.address}
+                    </a>
                   </div>
+                </div>
+                <div>
+                  <div className="spec-row__key" style={{ marginBottom: "10px" }}>Stay Connected</div>
+                  <SocialLinks showLabels />
                 </div>
               </div>
             </div>
@@ -185,7 +211,7 @@ export default function Contact() {
 
                 {submitted ? (
                   <p style={{ color: "#7D6641", fontSize: "14px", marginTop: "8px" }}>
-                    Thank you, {formState.name}. Your enquiry preview has been recorded. (Connect a static form endpoint before production launch.)
+                    Thank you, {formState.name}. Your email client has been opened to send your message directly to {contact.email}, or you can message us instantly on WhatsApp.
                   </p>
                 ) : null}
               </form>
@@ -204,9 +230,7 @@ export default function Contact() {
                 </SectionHeading>
               </div>
               <p className="type-body" style={{ fontSize: "14px" }}>
-                {contact.verified && contact.address
-                  ? contact.address
-                  : "Interactive map preview — update Google Maps pin in siteConfig.json once showroom address is confirmed."}
+                {contact.address}
               </p>
             </div>
 

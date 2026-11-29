@@ -608,3 +608,48 @@ ol {
   text-transform: uppercase;
   color: var(--color-muted);
 }
+
+/* Official Brand Social Links (Instagram, Facebook, WhatsApp) */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-links--compact {
+  gap: 10px;
+}
+
+.social-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--current-border);
+  color: var(--current-text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: border-color var(--transition-fast) var(--ease-premium),
+    color var(--transition-fast) var(--ease-premium),
+    transform var(--transition-fast) var(--ease-premium);
+}
+
+.social-links--compact .social-link-item {
+  padding: 7px 11px;
+  font-size: 10px;
+}
+
+.site-footer .social-link-item,
+.fullscreen-menu .social-link-item {
+  border-color: var(--border-dark);
+  color: var(--color-soft-ivory);
+}
+
+.social-link-item:hover {
+  border-color: var(--color-champagne);
+  color: var(--color-champagne);
+  transform: translateY(-2px);
+}

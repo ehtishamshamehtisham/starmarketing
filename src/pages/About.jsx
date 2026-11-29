@@ -258,8 +258,8 @@ export default function About() {
               </SectionHeading>
               <div className="about-draw-line" style={{ marginBottom: "24px" }} />
               <p className="type-body type-body--primary">
-                {siteConfig.business.verified && siteConfig.business.experienceYears
-                  ? `Serving residential and commercial interiors with ${siteConfig.business.experienceYears} years of verified experience.`
+                {siteConfig.contact.verified && siteConfig.contact.address
+                  ? `Visit Star Marketing at ${siteConfig.contact.address} — Phone / WhatsApp: ${siteConfig.contact.phone} · Email: ${siteConfig.contact.email}.`
                   : "Confirmed company background, partner brand names, showroom address, and official contact details will appear here once finalized by Star Marketing."}
               </p>
             </div>

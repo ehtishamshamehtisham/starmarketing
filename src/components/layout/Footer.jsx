@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import collectionsData from "../../data/collections.json";
 import siteConfig from "../../data/siteConfig.json";
+import SocialLinks from "../common/SocialLinks";
 
 export default function Footer() {
   const { brand, contact } = siteConfig;
@@ -13,9 +14,10 @@ export default function Footer() {
             <Link to="/" className="wordmark" style={{ display: "inline-block", marginBottom: "18px" }}>
               {brand.name}
             </Link>
-            <p className="type-body" style={{ fontSize: "14px", maxWidth: "340px" }}>
-              {brand.subline}
+            <p className="type-body" style={{ fontSize: "14px", maxWidth: "340px", marginBottom: "22px" }}>
+              Stay Connected. Discover our products, latest collections and updates.
             </p>
+            <SocialLinks showLabels />
           </div>
 
           <div>
@@ -46,20 +48,16 @@ export default function Footer() {
             <div className="footer-heading">Enquiries</div>
             <div className="footer-links">
               {contact.verified && contact.phone ? (
-                <a href={`tel:${contact.phone}`}>{contact.phone}</a>
-              ) : (
-                <span>Phone: Pending client confirmation</span>
-              )}
+                <a href={`tel:${contact.phone.replace(/\s+/g, "")}`}>{contact.phone}</a>
+              ) : null}
               {contact.verified && contact.email ? (
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              ) : (
-                <span>Email: Pending client confirmation</span>
-              )}
+              ) : null}
               {contact.verified && contact.address ? (
-                <span>{contact.address}</span>
-              ) : (
-                <span>Address: Pending client confirmation</span>
-              )}
+                <a href={contact.googleMapsLink} target="_blank" rel="noopener noreferrer">
+                  {contact.address}
+                </a>
+              ) : null}
             </div>
           </div>
         </div>
@@ -72,4 +70,3 @@ export default function Footer() {
     </footer>
   );
 }
-

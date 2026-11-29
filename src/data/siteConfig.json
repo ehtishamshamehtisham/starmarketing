@@ -7,17 +7,19 @@
     "website": "https://starmarketing.shop"
   },
   "contact": {
-    "phone": null,
-    "whatsapp": null,
-    "email": null,
-    "address": null,
-    "googleMapsUrl": null,
+    "phone": "+91 80551 64447",
+    "whatsapp": "918055164447",
+    "email": "starmarketinghyd1@gmail.com",
+    "address": "Renuka Complex, Syed Jung Ln, Troop Bazaar, Koti, Hyderabad, Telangana 500001",
+    "googleMapsUrl": "https://maps.google.com/maps?q=Renuka+Complex,+Syed+Jung+Ln,+Troop+Bazaar,+Koti,+Hyderabad,+Telangana+500001&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "googleMapsLink": "https://maps.google.com/?q=Renuka+Complex,+Syed+Jung+Ln,+Troop+Bazaar,+Koti,+Hyderabad,+Telangana+500001",
     "hours": null,
-    "verified": false
+    "verified": true
   },
   "social": {
-    "instagram": null,
-    "facebook": null,
+    "instagram": "https://www.instagram.com/star_marketing_0",
+    "facebook": "https://www.facebook.com/starmarketing.wholesale.homeapplince.shop/",
+    "whatsapp": "https://wa.me/918055164447?text=Hello%20Star%20Marketing%2C%20I%20would%20like%20to%20enquire%20about%20your%20electrical%20appliances%20and%20lighting.",
     "youtube": null
   },
   "business": {
@@ -26,4 +28,3 @@
     "verified": false
   }
 }
-
