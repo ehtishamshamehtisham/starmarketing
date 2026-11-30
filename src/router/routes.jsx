@@ -4,6 +4,7 @@ import Collections from "../pages/Collections";
 import CollectionDetail from "../pages/CollectionDetail";
 import Products from "../pages/Products";
 import ProductDetail from "../pages/ProductDetail";
+import Brands from "../pages/Brands";
 import About from "../pages/About";
 import Gallery from "../pages/Gallery";
 import Contact from "../pages/Contact";
@@ -18,6 +19,7 @@ export default function AppRoutes() {
       <Route path="/collections/:slug" element={<CollectionDetail />} />
       <Route path="/products" element={<Products />} />
       <Route path="/products/:slug" element={<ProductDetail />} />
+      <Route path="/brands" element={<Brands />} />
       <Route path="/about" element={<About />} />
       <Route path="/gallery" element={<Gallery />} />
       <Route path="/contact" element={<Contact />} />

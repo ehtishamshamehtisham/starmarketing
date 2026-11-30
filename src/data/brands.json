@@ -1,0 +1,167 @@
+{
+  "brands": [
+    {
+      "id": "anchor",
+      "slug": "anchor",
+      "name": "Anchor",
+      "logo": "/images/brands/anchor.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=anchor",
+      "categories": ["Ceiling Fans", "Tube Lights", "Switches & Accessories"],
+      "summary": "Anchor by Panasonic electrical switches, lighting, and residential airflow solutions."
+    },
+    {
+      "id": "goldmedal",
+      "slug": "goldmedal",
+      "name": "Goldmedal",
+      "logo": "/images/brands/goldmedal.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=goldmedal",
+      "categories": ["Decorative Lighting", "Tube Lights", "Modular Switchgear"],
+      "summary": "Contemporary architectural lighting, LED battens, and modern electrical hardware."
+    },
+    {
+      "id": "gm",
+      "slug": "gm",
+      "name": "GM",
+      "logo": "/images/brands/gm.png",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=gm",
+      "categories": ["Smart Switchgear", "LED Lighting", "Home Electricals"],
+      "summary": "GM Modular home electricals, LED luminaires, and precision switch collections."
+    },
+    {
+      "id": "penta",
+      "slug": "penta",
+      "name": "Penta",
+      "logo": "/images/brands/penta.png",
+      "isLogoPlaceholder": false,
+      "invertForLight": true,
+      "route": "/products?brand=penta",
+      "categories": ["Switches & Accessories", "Residential Electricals"],
+      "summary": "Anchor Penta residential switch and modular electrical series."
+    },
+    {
+      "id": "havells",
+      "slug": "havells",
+      "name": "Havells",
+      "logo": "/images/brands/havells.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=havells",
+      "categories": ["Ceiling Fans", "Tube Lights", "Home Appliances"],
+      "summary": "Designer ceiling fans, linear lighting, and precision-engineered home appliances."
+    },
+    {
+      "id": "atomberg",
+      "slug": "atomberg",
+      "name": "Atomberg",
+      "logo": "/images/brands/atomberg.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=atomberg",
+      "categories": ["BLDC Ceiling Fans", "Home Appliances"],
+      "summary": "Energy-efficient BLDC ceiling fans and smart home appliances."
+    },
+    {
+      "id": "crompton",
+      "slug": "crompton",
+      "name": "Crompton",
+      "logo": "/images/brands/crompton.png",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=crompton",
+      "categories": ["Ceiling Fans", "Tube Lights", "Home Appliances"],
+      "summary": "Trusted residential ceiling fans, LED tube lights, and everyday climate appliances."
+    },
+    {
+      "id": "orient",
+      "slug": "orient",
+      "name": "Orient",
+      "logo": "/images/brands/orient.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=orient",
+      "categories": ["Ceiling Fans", "Tube Lights", "Home Appliances"],
+      "summary": "Orient Electric airflow systems, LED lighting, and modern home comfort appliances."
+    },
+    {
+      "id": "usha",
+      "slug": "usha",
+      "name": "Usha",
+      "logo": "/images/brands/usha.jpg",
+      "isLogoPlaceholder": false,
+      "blendMultiply": true,
+      "route": "/products?brand=usha",
+      "categories": ["Ceiling Fans", "Home Appliances"],
+      "summary": "Usha residential ceiling fans, air coolers, and reliable household electrical appliances."
+    },
+    {
+      "id": "luminous",
+      "slug": "luminous",
+      "name": "Luminous",
+      "logo": "/images/brands/luminous.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=luminous",
+      "categories": ["Ceiling Fans", "Home Appliances", "Power & Electricals"],
+      "summary": "Luminous ceiling fans, home electrical appliances, and residential power solutions."
+    },
+    {
+      "id": "wipro",
+      "slug": "wipro",
+      "name": "Wipro",
+      "logo": "/images/brands/wipro.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=wipro",
+      "categories": ["Tube Lights", "Decorative Lighting", "Smart Electricals"],
+      "summary": "Wipro architectural LED battens, residential lighting fixtures, and smart home electricals."
+    },
+    {
+      "id": "v-guard",
+      "slug": "v-guard",
+      "name": "V-Guard",
+      "logo": "/images/brands/vguard.svg",
+      "isLogoPlaceholder": false,
+      "outlineContrast": true,
+      "route": "/products?brand=v-guard",
+      "categories": ["Ceiling Fans", "Home Appliances", "Electrical Protection"],
+      "summary": "V-Guard ceiling fans, household appliances, stabilizers, and dependable electrical solutions."
+    },
+    {
+      "id": "unichef",
+      "slug": "unichef",
+      "name": "Unichef",
+      "logo": "/images/brands/unichef.png",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=unichef",
+      "categories": ["Home Appliances", "Kitchen Appliances"],
+      "summary": "Unichef heavy-duty mixer grinders, juicers, blenders, and everyday kitchen appliances."
+    },
+    {
+      "id": "eleenova",
+      "slug": "eleenova",
+      "name": "Eleenova",
+      "logo": "/images/brands/eleenova.png",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=eleenova",
+      "categories": ["Home Appliances", "Kitchen & Cookware"],
+      "summary": "Eleenova modern kitchen appliances, induction cooktops, irons, and household durables."
+    },
+    {
+      "id": "philips",
+      "slug": "philips",
+      "name": "Philips",
+      "logo": "/images/brands/philips.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=philips",
+      "categories": ["Tube Lights", "Decorative Lighting", "Home Appliances"],
+      "summary": "Philips architectural LED lighting, residential fixtures, and domestic electrical appliances."
+    },
+    {
+      "id": "prestige",
+      "slug": "prestige",
+      "name": "Prestige",
+      "logo": "/images/brands/prestige.svg",
+      "isLogoPlaceholder": false,
+      "route": "/products?brand=prestige",
+      "categories": ["Home Appliances", "Kitchen & Cookware"],
+      "summary": "TTK Prestige electric kitchen appliances, induction cooktops, kettles, and mixer grinders."
+    }
+  ]
+}

@@ -23,6 +23,7 @@ const routes = [
   "/",
   "/collections",
   "/products",
+  "/brands",
   ...collections.map((c) => `/collections/${c.slug}`),
   ...products.map((p) => `/products/${p.slug}`),
   "/about",
@@ -58,6 +59,14 @@ function getMeta(route) {
     return {
       title: "Products | STAR MARKETING",
       description: "Browse curated ceiling fans, tube lights, decorative lighting, and home appliances from Star Marketing.",
+      canonical,
+      noindex: false
+    };
+  }
+  if (route === "/brands") {
+    return {
+      title: "Partner Brands | STAR MARKETING",
+      description: "Explore leading electrical brands brought to you by Star Marketing.",
       canonical,
       noindex: false
     };

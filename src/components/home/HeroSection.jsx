@@ -7,14 +7,60 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 const HERO_SLIDES = [
   {
+    id: "showroom-spotlights",
+    image: "/images/hero-slides/showroom-spotlights-hero.jpg",
+    alt: "Star Marketing showroom ceiling displaying black, white, and copper architectural COB spotlights",
+    title: "ARCHITECTURAL SPOTLIGHTS.",
+    description:
+      "Surface cylinders and recessed architectural downlights showcased to elevate ceiling clarity and warm spatial depth.",
+    ctaLabel: "Explore Lighting",
+    ctaTo: "/collections/decorative-lighting",
+    objectPosition: "50% 28%",
+    vignetteMode: "framed"
+  },
+  {
+    id: "modular-switches",
+    image: "/images/hero-slides/modular-switches-hero.jpg",
+    alt: "Glass-plate Goldmedal modular switches in silver, teal, plum, and emerald against a dark obsidian backdrop",
+    title: "TACTILE PRECISION.",
+    description:
+      "Glass-plate modular switches and architectural controls engineered to belong seamlessly in modern interiors.",
+    ctaLabel: "Explore Collections",
+    ctaTo: "/collections",
+    objectPosition: "center center",
+    vignetteMode: "framed"
+  },
+  {
+    id: "kitchen-appliances",
+    image: "/images/hero-slides/kitchen-appliances-hero.jpg",
+    alt: "Multi-attachment brushed steel food processor and mixer grinder set in moody obsidian studio light",
+    title: "CULINARY PERFORMANCE.",
+    description:
+      "Precision kitchen processors, juicers, and mixer grinders selected for quiet power and everyday utility.",
+    ctaLabel: "Home Appliances",
+    ctaTo: "/collections/home-appliances",
+    objectPosition: "center center",
+    vignetteMode: "framed"
+  },
+  {
     id: "ceiling-fans",
-    image: "/images/hero/star-marketing-hero-fan.jpg",
+    image: "/images/hero-slides/star-marketing-hero-fan.jpg",
     alt: "Sculptural luxury ceiling fan suspended in obsidian studio light",
     title: "ELEVATE THE EVERYDAY.",
     description:
       "Thoughtfully selected electrical appliances that bring comfort, function and refined design into everyday spaces.",
     ctaLabel: "Explore Collections",
     ctaTo: "/collections"
+  },
+  {
+    id: "led-collection",
+    image: "/images/hero-slides/led-collection-hero.jpg",
+    alt: "Studio showcase of architectural LED spotlights, downlights, panels, strips, and floodlights framed in deep obsidian shadows",
+    title: "PRECISION LED SYSTEMS.",
+    description:
+      "Commercial and residential COB fixtures, linear panels, strip lights, and outdoor luminaires engineered for lasting brilliance.",
+    ctaLabel: "View Products",
+    ctaTo: "/products"
   },
   {
     id: "tube-lights",
@@ -243,12 +289,17 @@ export default function HeroSection() {
               className={`hero-slide-img ${idx === activeIndex ? "is-current" : ""}`}
               style={{
                 opacity: idx === activeIndex && prevIndex === null ? 1 : undefined,
-                zIndex: idx === activeIndex && prevIndex === null ? 1 : 0
+                zIndex: idx === activeIndex && prevIndex === null ? 1 : 0,
+                objectPosition: slide.objectPosition || "center center"
               }}
               loading={idx === 0 ? "eager" : "lazy"}
             />
           ))}
-          <div className="hero-chapter__vignette" />
+          <div
+            className={`hero-chapter__vignette ${
+              currentSlide.vignetteMode === "framed" ? "hero-chapter__vignette--framed" : ""
+            }`}
+          />
         </div>
 
         {/* Crisp SVG Circular Carousel Arrows */}

@@ -34,6 +34,15 @@ export function getRouteMeta(pathname) {
     };
   }
 
+  if (clean === "/brands") {
+    return {
+      title: "Partner Brands | STAR MARKETING",
+      description: "Discover quality electrical products and home appliances from Anchor, Goldmedal, GM, Penta, Havells, Atomberg, Crompton, Orient, Usha, Luminous, Wipro, V-Guard, Unichef, Eleenova, Philips, and Prestige.",
+      canonical,
+      noindex: false
+    };
+  }
+
   if (clean.startsWith("/collections/")) {
     const slug = clean.replace("/collections/", "");
     const col = collectionsData.collections.find((c) => c.slug === slug && c.status === "published");
