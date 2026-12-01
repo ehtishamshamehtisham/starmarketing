@@ -5088,3 +5088,54 @@
   }
 }
 
+/* ==========================================================================
+   Floating Scroll-to-Top Up Arrow Button (Bottom-Left)
+   ========================================================================== */
+.scroll-top-btn {
+  position: fixed;
+  left: 22px;
+  bottom: 24px;
+  z-index: 1350;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: rgba(242, 240, 229, 0.96);
+  color: #111111;
+  border: 1px solid rgba(180, 154, 112, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-premium),
+    transform 260ms var(--ease-premium),
+    visibility 260ms var(--ease-premium),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  background-color: #ffffff;
+  border-color: #B49A70;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 640px) {
+  .scroll-top-btn {
+    left: 14px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
