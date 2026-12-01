@@ -1,92 +1,145 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import collectionsData from "../../data/collections.json";
+import Button from "../common/Button";
+import brandsData from "../../data/brands.json";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
-const STAGE_ITEMS = [
+/**
+ * 10 curated Brand + Product marquee entries (left-to-right).
+ * Cards use 1:1 square format; hovering/focusing any card swaps the
+ * full-width brand lineup background image.
+ */
+const STAGE_SHOWCASE_ITEMS = [
   {
-    id: "ceiling-fans",
-    slug: "ceiling-fans",
-    title: "CEILING FANS",
-    cardImage: "/images/ceiling-fans/ceiling-fan-main.jpg",
-    backdropImage: "/images/hero/star-marketing-hero-fan.jpg",
-    backdropPosition: "center 35%"
+    id: "usha-ceiling-fan",
+    brandId: "usha",
+    ariaLabel: "Usha Ceiling Fan",
+    cardImage: "/images/brands-stage/usha-card.jpg",
+    backdropImage: "/images/brands-stage/usha-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
   },
   {
-    id: "tube-lights",
-    slug: "tube-lights",
-    title: "TUBE LIGHTS",
-    cardImage: "/images/tube-lights/tube-light-main.jpg",
-    backdropImage: "/images/brand/philosophy-interior.jpg",
-    backdropPosition: "center 35%"
+    id: "atomberg-bldc-fan",
+    brandId: "atomberg",
+    ariaLabel: "Atomberg BLDC Ceiling Fan",
+    cardImage: "/images/brands-stage/atomberg-card.jpg",
+    backdropImage: "/images/brands-stage/atomberg-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
   },
   {
-    id: "decorative-lighting",
-    slug: "decorative-lighting",
-    title: "DECORATIVE LIGHTING",
-    cardImage: "/images/decorative-lighting/decorative-lighting-main.jpg",
-    backdropImage: "/images/decorative-lighting/decorative-lighting-main.jpg",
-    backdropPosition: "center 68%"
+    id: "crompton-mixer-grinder",
+    brandId: "crompton",
+    ariaLabel: "Crompton Mixer Grinder",
+    cardImage: "/images/brands-stage/crompton-card.jpg",
+    backdropImage: "/images/brands-stage/crompton-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
   },
   {
-    id: "home-appliances",
-    slug: "home-appliances",
-    title: "HOME APPLIANCES",
-    cardImage: "/images/home-appliances/home-appliance-main.jpg",
-    backdropImage: "/images/brand/showroom-architectural.jpg",
-    backdropPosition: "center 35%"
+    id: "havells-led-panel",
+    brandId: "havells",
+    ariaLabel: "Havells LED Panel Light",
+    cardImage: "/images/brands-stage/havells-card.jpg",
+    backdropImage: "/images/brands-stage/havells-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
+  },
+  {
+    id: "wipro-square-led",
+    brandId: "wipro",
+    ariaLabel: "Wipro Square LED Light",
+    cardImage: "/images/brands-stage/wipro-card.jpg",
+    backdropImage: "/images/brands-stage/wipro-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
+  },
+  {
+    id: "anchor-modular-switch",
+    brandId: "anchor",
+    ariaLabel: "Anchor Modular Switch",
+    cardImage: "/images/brands-stage/anchor-card.jpg",
+    backdropImage: "/images/brands-stage/anchor-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
+  },
+  {
+    id: "goldmedal-switch-socket",
+    brandId: "goldmedal",
+    ariaLabel: "Goldmedal Switch & Socket",
+    cardImage: "/images/brands-stage/goldmedal-card.jpg",
+    backdropImage: "/images/brands-stage/goldmedal-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
+  },
+  {
+    id: "orient-induction-cooktop",
+    brandId: "orient",
+    ariaLabel: "Orient Electric Induction Cooktop",
+    cardImage: "/images/brands-stage/orient-card.jpg",
+    backdropImage: "/images/brands-stage/orient-bg.jpg",
+    backdropPosition: "center top",
+    embeddedLogo: true,
+    lightBackdrop: true
   }
-];
+].map((entry) => {
+  const brand = brandsData.brands.find((b) => b.id === entry.brandId);
+  return {
+    ...entry,
+    brandName: brand?.name || entry.brandId,
+    brandLogo: brand?.logo || "",
+    brandRoute: brand?.route || `/products?brand=${entry.brandId}`,
+    invertForLight: Boolean(brand?.invertForLight),
+    blendMultiply: Boolean(brand?.blendMultiply),
+    outlineContrast: Boolean(brand?.outlineContrast)
+  };
+});
 
 export default function CollectionsStage() {
-  const published = collectionsData.collections.filter((c) => c.status === "published");
-  const items = published.map((col) => {
-    const stage = STAGE_ITEMS.find((s) => s.id === col.id);
-    return {
-      ...col,
-      displayTitle: stage?.title || col.title.toUpperCase(),
-      cardImage: stage?.cardImage || col.heroImage,
-      backdropImage: stage?.backdropImage || col.heroImage,
-      backdropPosition: stage?.backdropPosition || "center center"
-    };
-  });
-
-  const [activeId, setActiveId] = useState(items[0]?.id || "ceiling-fans");
+  const [activeId, setActiveId] = useState(STAGE_SHOWCASE_ITEMS[0].id);
   const [isHovered, setIsHovered] = useState(false);
   const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const reducedMotion = useReducedMotion();
 
   const isTrackPaused = isHovered || isManuallyPaused || reducedMotion;
+  const activeItem = STAGE_SHOWCASE_ITEMS.find((i) => i.id === activeId) || STAGE_SHOWCASE_ITEMS[0];
 
   useEffect(() => {
-    if (isTrackPaused || !items.length) return undefined;
+    if (isTrackPaused) return undefined;
     const timer = window.setInterval(() => {
       setActiveId((prev) => {
-        const idx = items.findIndex((i) => i.id === prev);
-        return items[(idx + 1) % items.length].id;
+        const idx = STAGE_SHOWCASE_ITEMS.findIndex((i) => i.id === prev);
+        return STAGE_SHOWCASE_ITEMS[(idx + 1) % STAGE_SHOWCASE_ITEMS.length].id;
       });
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [isTrackPaused, items]);
+  }, [isTrackPaused]);
 
   return (
-    <section className="sig-stage section--dark" aria-label="Interactive Collection Showcase">
-      {/* Full-width dynamic crossfading background */}
+    <section className="sig-stage section--light" aria-label="Interactive Brand & Product Showcase">
+      {/* Full-width dynamic crossfading brand showcase background */}
       <div className="sig-stage__backdrops" aria-hidden="true">
-        {items.map((item) => (
+        {STAGE_SHOWCASE_ITEMS.map((item) => (
           <img
             key={item.id}
             src={item.backdropImage}
             alt=""
-            className={`sig-stage__bg-img ${item.id === activeId ? "is-active" : ""}`}
+            className={`sig-stage__bg-img ${item.lightBackdrop ? "sig-stage__bg-img--clean" : ""} ${item.id === activeId ? "is-active" : ""}`}
             style={{ objectPosition: item.backdropPosition }}
             loading="lazy"
           />
         ))}
-        <div className="sig-stage__scrim" />
+        <div className={`sig-stage__scrim ${activeItem.lightBackdrop ? "is-light-clean" : ""}`} />
       </div>
 
-      {/* Left-to-Right Moving Small Cards inside Full-Width Background */}
+      {/* Left-to-Right Moving 1:1 Product + Brand Cards */}
       <div
         className={`sig-stage__marquee ${isTrackPaused ? "is-paused" : ""}`}
         onMouseEnter={() => setIsHovered(true)}
@@ -95,29 +148,49 @@ export default function CollectionsStage() {
         <div className="sig-stage__track">
           {[0, 1].map((dupIndex) => (
             <div key={dupIndex} className="sig-stage__group" aria-hidden={dupIndex === 1}>
-              {items.map((col) => {
-                const isActiveCard = col.id === activeId;
+              {STAGE_SHOWCASE_ITEMS.map((item) => {
+                const isActiveCard = item.id === activeId;
+                const logoClasses = [
+                  "sig-card__brand-logo",
+                  item.invertForLight ? "brand-showcase-item__logo--invert" : "",
+                  item.blendMultiply ? "brand-showcase-item__logo--multiply" : "",
+                  item.outlineContrast ? "brand-showcase-item__logo--contrast" : ""
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+
                 return (
-                  <Link
-                    key={`${col.id}-${dupIndex}`}
-                    to={`/collections/${col.slug}`}
+                  <button
+                    key={`${item.id}-${dupIndex}`}
+                    type="button"
                     tabIndex={dupIndex === 1 ? -1 : undefined}
+                    aria-label={dupIndex === 0 ? `Preview ${item.ariaLabel}` : undefined}
+                    aria-pressed={dupIndex === 0 ? isActiveCard : undefined}
                     className={`sig-card ${isActiveCard ? "is-active" : ""}`}
-                    onMouseEnter={() => setActiveId(col.id)}
-                    onFocus={() => setActiveId(col.id)}
+                    onClick={() => setActiveId(item.id)}
+                    onMouseEnter={() => setActiveId(item.id)}
+                    onFocus={() => setActiveId(item.id)}
                   >
-                    <img
-                      src={col.cardImage}
-                      alt={dupIndex === 0 ? col.title : ""}
-                      className="sig-card__img"
-                      loading="lazy"
-                    />
-                    <div className="sig-card__overlay" />
-                    <div className="sig-card__caption">
-                      <span className="sig-card__title">{col.displayTitle}</span>
-                      <span className="sig-card__line" aria-hidden="true" />
+                    <div className="sig-card__media">
+                      <img
+                        src={item.cardImage}
+                        alt={dupIndex === 0 ? item.ariaLabel : ""}
+                        className="sig-card__img"
+                        loading="lazy"
+                      />
                     </div>
-                  </Link>
+                    {!item.embeddedLogo ? (
+                      <div className="sig-card__brand-bar">
+                        <img
+                          src={item.brandLogo}
+                          alt={dupIndex === 0 ? `${item.brandName} logo` : ""}
+                          className={logoClasses}
+                          loading="lazy"
+                        />
+                        <span className="sig-card__line" aria-hidden="true" />
+                      </div>
+                    ) : null}
+                  </button>
                 );
               })}
             </div>
@@ -125,12 +198,19 @@ export default function CollectionsStage() {
         </div>
       </div>
 
+      {/* View Products CTA linking to /products */}
+      <div className="sig-stage__footer">
+        <Button to="/products" arrow="↗" className="sig-stage__cta">
+          View Products
+        </Button>
+      </div>
+
       {/* Bottom-Right Play / Pause Control */}
       <button
         type="button"
         className="sig-stage__pause"
         onClick={() => setIsManuallyPaused((p) => !p)}
-        aria-label={isManuallyPaused ? "Resume collection motion" : "Pause collection motion"}
+        aria-label={isManuallyPaused ? "Resume showcase motion" : "Pause showcase motion"}
         title={isManuallyPaused ? "Resume motion" : "Pause motion"}
       >
         {isManuallyPaused ? (

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import collectionsData from "../../data/collections.json";
 import siteConfig from "../../data/siteConfig.json";
 import SocialLinks from "../common/SocialLinks";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 export default function Footer() {
-  const { brand, contact } = siteConfig;
+  const { content } = useSiteContent();
+  const { contactInfo } = content;
+  const businessName = contactInfo.businessName || siteConfig.brand.name;
 
   return (
     <footer className="site-footer">
@@ -12,7 +14,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link to="/" className="wordmark" style={{ display: "inline-block", marginBottom: "18px" }}>
-              {brand.name}
+              {businessName}
             </Link>
             <p className="type-body" style={{ fontSize: "14px", maxWidth: "340px", marginBottom: "22px" }}>
               Stay Connected. Discover our products, latest collections and updates.
@@ -21,41 +23,35 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="footer-heading">Collections</div>
-            <div className="footer-links">
-              {collectionsData.collections.map((c) => (
-                <Link key={c.id} to={`/collections/${c.slug}`}>
-                  {c.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div>
             <div className="footer-heading">Navigation</div>
             <div className="footer-links">
               <Link to="/">Home</Link>
-              <Link to="/products">All Products</Link>
-              <Link to="/collections">All Collections</Link>
+              <Link to="/products">Products</Link>
+              <Link to="/brands">Our Brands</Link>
               <Link to="/about">About</Link>
               <Link to="/gallery">Gallery</Link>
               <Link to="/contact">Contact</Link>
               <Link to="/privacy-policy">Privacy Policy</Link>
+              <Link to="/admin">Admin Panel</Link>
             </div>
           </div>
 
           <div>
             <div className="footer-heading">Enquiries</div>
             <div className="footer-links">
-              {contact.verified && contact.phone ? (
-                <a href={`tel:${contact.phone.replace(/\s+/g, "")}`}>{contact.phone}</a>
+              {contactInfo.phone ? (
+                <a href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}>{contactInfo.phone}</a>
               ) : null}
-              {contact.verified && contact.email ? (
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              {contactInfo.email ? (
+                <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
               ) : null}
-              {contact.verified && contact.address ? (
-                <a href={contact.googleMapsLink} target="_blank" rel="noopener noreferrer">
-                  {contact.address}
+              {contactInfo.address ? (
+                <a
+                  href={contactInfo.googleMapsLink || contactInfo.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {contactInfo.address}
                 </a>
               ) : null}
             </div>
@@ -63,8 +59,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; 2026 {brand.name}. All rights reserved.</span>
-          <span>{brand.eyebrow}</span>
+          <span>&copy; 2026 {businessName}. All rights reserved.</span>
+          <span>{siteConfig.brand.eyebrow}</span>
         </div>
       </div>
     </footer>

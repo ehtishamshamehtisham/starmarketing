@@ -43,9 +43,9 @@ export default function BrandLogoItem({ brand, className = "", clickable = true 
 
   return (
     <Link
-      to={brand.route || `/products?brand=${brand.slug}`}
+      to={`/brands/${brand.slug}`}
       className={`brand-showcase-item ${className}`}
-      aria-label={`Browse ${brand.name} products`}
+      aria-label={`View ${brand.name} details and products`}
     >
       {content}
     </Link>

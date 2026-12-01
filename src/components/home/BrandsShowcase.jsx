@@ -1,13 +1,14 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import brandsData from "../../data/brands.json";
 import BrandLogoItem from "../brands/BrandLogoItem";
 import SectionHeading from "../common/SectionHeading";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 export default function BrandsShowcase() {
   const sectionRef = useRef(null);
-  const featuredBrands = brandsData.brands.slice(0, 12);
+  const { content } = useSiteContent();
+  const featuredBrands = content.brands || [];
 
   useScrollAnimation(sectionRef, (gsap) => {
     gsap.from(".brands-header-anim", {
@@ -68,7 +69,7 @@ export default function BrandsShowcase() {
 
         <div className="brands-showcase-grid">
           {featuredBrands.map((brand) => (
-            <BrandLogoItem key={brand.id} brand={brand} className="brand-grid-anim" clickable={false} />
+            <BrandLogoItem key={brand.id} brand={brand} className="brand-grid-anim" clickable />
           ))}
         </div>
 

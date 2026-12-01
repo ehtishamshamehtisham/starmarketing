@@ -10,8 +10,8 @@
       "eyebrow": "Collection 01 · Airflow Architecture",
       "description": "Sculpted ceiling fans curated for quiet presence, balanced airflow, and refined residential interiors.",
       "heroImage": "/images/ceiling-fans/ceiling-fan-main.jpg",
-      "featuredProductId": "signature-ceiling-fan",
-      "productIds": ["signature-ceiling-fan", "atelier-walnut-fan"]
+      "featuredProductId": "ceiling-fan",
+      "productIds": ["ceiling-fan", "bldc-ceiling-fan"]
     },
     {
       "id": "tube-lights",
@@ -23,8 +23,8 @@
       "eyebrow": "Collection 02 · Linear Illumination",
       "description": "Architectural linear LED tube lighting designed for clean ceiling lines and controlled everyday illumination.",
       "heroImage": "/images/tube-lights/tube-light-main.jpg",
-      "featuredProductId": "architectural-linear-tube",
-      "productIds": ["architectural-linear-tube"]
+      "featuredProductId": "led-tube-light",
+      "productIds": ["led-tube-light"]
     },
     {
       "id": "decorative-lighting",
@@ -36,8 +36,8 @@
       "eyebrow": "Collection 03 · Statement Luminaires",
       "description": "Suspended ring chandeliers and statement fixtures composed to anchor dining rooms, foyers, and lounges.",
       "heroImage": "/images/decorative-lighting/decorative-lighting-main.jpg",
-      "featuredProductId": "halo-ring-chandelier",
-      "productIds": ["halo-ring-chandelier"]
+      "featuredProductId": "decorative-ceiling-light",
+      "productIds": ["decorative-ceiling-light"]
     },
     {
       "id": "home-appliances",
@@ -49,8 +49,8 @@
       "eyebrow": "Collection 04 · Everyday Comfort",
       "description": "Selected household climate and air-care appliances pairing restrained form with dependable daily function.",
       "heroImage": "/images/home-appliances/home-appliance-main.jpg",
-      "featuredProductId": "obsidian-air-tower",
-      "productIds": ["obsidian-air-tower"]
+      "featuredProductId": "mixer-grinder",
+      "productIds": ["mixer-grinder", "induction-cooktop", "voltage-stabilizer", "electric-kettle", "room-heater"]
     }
   ]
 }

@@ -7,14 +7,21 @@ import SectionHeading from "../components/common/SectionHeading";
 import FinishSelector from "../components/products/FinishSelector";
 import ProductSpecs from "../components/products/ProductSpecs";
 import ProductEnquiry from "../components/products/ProductEnquiry";
+import BrandLogoItem from "../components/brands/BrandLogoItem";
 import NotFound from "./NotFound";
-import productsData from "../data/products.json";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { useSiteContent } from "../context/SiteContentContext";
+import { getBrandsForProduct, getSimilarProducts } from "../utils/brandCatalog";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const reducedMotion = useReducedMotion();
-  const product = productsData.products.find(
+  const { content } = useSiteContent();
+  const productsList = content.products || [];
+  const brandsList = content.brands || [];
+  const ownerDisplay = content.contactInfo?.ownerName || "M.A. Quader Siddiqui";
+
+  const product = productsList.find(
     (p) => p.slug === slug && p.status === "published"
   );
 
@@ -22,6 +29,8 @@ export default function ProductDetail() {
 
   useEffect(() => {
     setSelectedFinish(product?.finishes?.[0]?.id || "");
+    window.__lenis?.scrollTo(0, { immediate: true });
+    window.scrollTo(0, 0);
   }, [slug, product]);
 
   useEffect(() => {
@@ -29,7 +38,7 @@ export default function ProductDetail() {
     gsap.fromTo(
       ".finish-image",
       { opacity: 0 },
-      { opacity: 1, duration: 0.5, ease: "power2.out" }
+      { opacity: 1, duration: 0.45, ease: "power2.out" }
     );
   }, [selectedFinish, reducedMotion]);
 
@@ -38,13 +47,15 @@ export default function ProductDetail() {
   const activeFinish =
     product.finishes?.find((f) => f.id === selectedFinish) || product.finishes?.[0];
   const heroImage = activeFinish?.image || product.images.hero;
+  const availableBrands = getBrandsForProduct(product, brandsList);
+  const similarProducts = getSimilarProducts(product, 4, productsList);
 
   return (
     <PageTransition>
-      {/* 01 Dark Hero */}
-      <section className="ds-section section--dark" style={{ paddingTop: "152px" }}>
-        <div className="ds-container chapter-split">
-          <div className="ratio-4x5">
+      {/* 01 · Product Overview Hero (Dark Obsidian) */}
+      <section className="ds-section section--dark product-detail-hero">
+        <div className="ds-container chapter-split product-detail-hero__grid">
+          <div className="ratio-4x5 product-detail-hero__media">
             <img
               src={heroImage}
               alt={product.name}
@@ -53,65 +64,63 @@ export default function ProductDetail() {
             />
           </div>
 
-          <div>
-            <Link
-              to={`/collections/${product.category}`}
-              className="eyebrow"
-              style={{ marginBottom: "20px" }}
-            >
-              {product.categoryLabel}
-            </Link>
-            <SectionHeading as="h1" variant="product" style={{ marginBottom: "18px" }}>
+          <div className="product-detail-hero__info">
+            <div className="product-detail-breadcrumb">
+              <Link to="/products">Products</Link>
+              <span aria-hidden="true">/</span>
+              <span>{product.categoryLabel}</span>
+            </div>
+
+            <SectionHeading as="h1" variant="product" style={{ marginTop: "12px", marginBottom: "14px" }}>
               {product.name}
             </SectionHeading>
-            <p className="type-subheading" style={{ color: "var(--color-champagne)", marginBottom: "20px" }}>
+
+            <p className="type-subheading product-detail-hero__tagline">
               {product.tagline}
             </p>
-            <p className="type-body type-body--primary">
+
+            <p className="type-body type-body--primary product-detail-hero__desc">
               {product.description}
             </p>
-          </div>
-        </div>
-      </section>
 
-      {/* 02 Light Story (Warm Ivory) */}
-      <section className="ds-section section--light">
-        <div className="ds-container chapter-split">
-          <div>
-            <Eyebrow>02 · Product Story</Eyebrow>
-            <SectionHeading variant="section" style={{ marginTop: "16px", marginBottom: "24px" }}>
-              DESIGNED WITH INTENTION.
-            </SectionHeading>
-            <p className="type-body type-body--primary">
-              {product.description}
-            </p>
-          </div>
-
-          <div>
-            {product.features?.map((feat) => (
-              <div key={feat.title} style={{ padding: "18px 0", borderTop: "1px solid var(--current-border)" }}>
-                <div style={{ fontSize: "16px", color: "var(--current-text)" }}>{feat.title}</div>
-                <p className="type-body" style={{ marginTop: "6px" }}>{feat.detail}</p>
+            {product.features?.length ? (
+              <div className="product-detail-highlights">
+                {product.features.map((feat) => (
+                  <div key={feat.title} className="product-detail-highlight">
+                    <div className="product-detail-highlight__title">{feat.title}</div>
+                    <p className="product-detail-highlight__copy">{feat.detail}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            ) : null}
+
+            <div className="product-detail-hero__cta">
+              <ProductEnquiry product={product} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 03 Dark Gallery */}
-      {product.images.gallery?.length ? (
-        <section className="ds-section section--charcoal">
+      {/* 02 · Available Brands Strip with Logos (White Canvas) */}
+      {availableBrands.length ? (
+        <section className="ds-section section--light section--white" aria-label="Available Brands">
           <div className="ds-container">
-            <Eyebrow>03 · A Closer Look</Eyebrow>
-            <div className="product-detail-gallery" style={{ marginTop: "36px" }}>
-              {product.images.gallery.map((imgUrl, index) => (
-                <div key={`${imgUrl}-${index}`} className="ratio-1x1 editorial-hover">
-                  <img
-                    src={imgUrl}
-                    alt={`${product.name} perspective ${index + 1}`}
-                    className="cover-img"
-                    loading="lazy"
-                  />
+            <div className="product-brands-header">
+              <div>
+                <Eyebrow>Available Brands</Eyebrow>
+                <SectionHeading variant="section" style={{ marginTop: "12px" }}>
+                  BRANDS WE OFFER FOR {product.name.toUpperCase()}.
+                </SectionHeading>
+              </div>
+              <p className="type-body" style={{ fontSize: "15px" }}>
+                Visit our showroom or enquire below to compare current {product.name.toLowerCase()} models and finishes across these trusted brands.
+              </p>
+            </div>
+
+            <div className="product-brands-grid">
+              {availableBrands.map((brand) => (
+                <div key={brand.id} className="product-brand-tile">
+                  <BrandLogoItem brand={brand} />
                 </div>
               ))}
             </div>
@@ -119,17 +128,17 @@ export default function ProductDetail() {
         </section>
       ) : null}
 
-      {/* 04 Light Details (Finish Selector & Expandable Specifications Accordion) */}
+      {/* 03 · Finish Selector & Specifications (Warm Ivory) */}
       <section className="ds-section section--light">
         <div className="ds-container chapter-split" style={{ alignItems: "start" }}>
           <div>
-            <Eyebrow>04 · Product Details</Eyebrow>
-            <SectionHeading variant="section" style={{ marginTop: "16px", marginBottom: "24px" }}>
-              Finishes &amp; Specifications.
+            <Eyebrow>Product Specifications</Eyebrow>
+            <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "22px" }}>
+              Options &amp; Guidance.
             </SectionHeading>
             {product.finishes?.length ? (
-              <div style={{ marginTop: "24px" }}>
-                <div className="spec-row__key">Finish Variants</div>
+              <div style={{ marginTop: "18px" }}>
+                <div className="spec-row__key">Finish Options</div>
                 <FinishSelector
                   finishes={product.finishes}
                   selectedId={selectedFinish}
@@ -140,20 +149,59 @@ export default function ProductDetail() {
           </div>
 
           <div>
-            <ProductSpecs product={product} />
+            <ProductSpecs product={product} brandNames={availableBrands.map((b) => b.name)} />
           </div>
         </div>
       </section>
 
-      {/* 05 Dark Enquiry CTA */}
+      {/* 04 · Similar Products Showcase (Charcoal) */}
+      {similarProducts.length ? (
+        <section className="ds-section section--charcoal" aria-label="Similar Products">
+          <div className="ds-container">
+            <div className="product-brands-header">
+              <div>
+                <Eyebrow>Similar Products</Eyebrow>
+                <SectionHeading variant="section" style={{ marginTop: "12px" }}>
+                  EXPLORE SIMILAR PRODUCTS.
+                </SectionHeading>
+              </div>
+              <Link to="/products" className="ds-btn ds-btn--text">
+                <span className="ds-btn__label">View All Products</span>
+                <span className="ds-btn__arrow" aria-hidden="true">↗</span>
+              </Link>
+            </div>
+
+            <div className="similar-products-grid">
+              {similarProducts.map((sim) => (
+                <Link key={sim.id} to={`/products/${sim.slug}`} className="similar-product-card">
+                  <div className="similar-product-card__media ratio-4x5">
+                    <img
+                      src={sim.images.hero}
+                      alt={sim.name}
+                      className="cover-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="similar-product-card__body">
+                    <div className="similar-product-card__cat">{sim.categoryLabel}</div>
+                    <h3 className="similar-product-card__title">{sim.name}</h3>
+                    <p className="similar-product-card__desc">{sim.tagline}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 05 · Product Enquiry CTA */}
       <section className="ds-section section--dark">
         <div className="ds-container" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <Eyebrow>05 · Product Enquiry</Eyebrow>
-          <SectionHeading variant="section" style={{ marginTop: "18px", marginBottom: "24px" }}>
-            INTERESTED IN THIS PRODUCT?
+          <SectionHeading variant="section" style={{ marginBottom: "20px" }}>
+            NEED HELP CHOOSING?
           </SectionHeading>
-          <p className="type-body" style={{ margin: "0 auto 36px", textAlign: "center" }}>
-            Contact our team for model availability, finish samples, and verified specification sheets.
+          <p className="type-body" style={{ margin: "0 auto 32px", textAlign: "center" }}>
+            Speak directly with {ownerDisplay} and our team at Star Marketing for sizing, wattages, and live brand availability.
           </p>
           <ProductEnquiry product={product} />
         </div>

@@ -1,14 +1,14 @@
-import Eyebrow from "../common/Eyebrow";
 import SectionHeading from "../common/SectionHeading";
 import Button from "../common/Button";
 import RevealText from "../animations/RevealText";
-import siteConfig from "../../data/siteConfig.json";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 export default function FinalCTA() {
-  const { contact } = siteConfig;
-  const hasWhatsapp = Boolean(contact.verified && contact.whatsapp);
-  const whatsappUrl = hasWhatsapp
-    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
+  const { content } = useSiteContent();
+  const { contactInfo } = content;
+  const cleanWa = String(contactInfo.whatsapp || "").replace(/\D+/g, "");
+  const whatsappUrl = cleanWa
+    ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
         "Hello Star Marketing, I would like to enquire about your electrical appliances and lighting collections."
       )}`
     : null;
@@ -17,10 +17,7 @@ export default function FinalCTA() {
     <section className="ds-section section--dark">
       <div className="ds-container" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <RevealText>
-          <Eyebrow>09 · Enquiries</Eyebrow>
-        </RevealText>
-        <RevealText delay={0.08}>
-          <SectionHeading variant="section" style={{ marginTop: "20px", marginBottom: "24px", maxWidth: "900px" }}>
+          <SectionHeading variant="section" style={{ marginBottom: "24px", maxWidth: "900px" }}>
             LET&apos;S FIND WHAT FITS YOUR SPACE.
           </SectionHeading>
         </RevealText>
@@ -40,7 +37,7 @@ export default function FinalCTA() {
             </Button>
           ) : (
             <Button to="/contact" variant="text" arrow="↗">
-              WhatsApp available once number is confirmed
+              Contact Showroom
             </Button>
           )}
         </div>
@@ -48,4 +45,3 @@ export default function FinalCTA() {
     </section>
   );
 }
-

@@ -1,37 +1,11 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "../components/animations/PageTransition";
 import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
-import Button from "../components/common/Button";
-import ParallaxImage from "../components/animations/ParallaxImage";
 import FinalCTA from "../components/home/FinalCTA";
-import siteConfig from "../data/siteConfig.json";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
-
-const PHILOSOPHY_PILLARS = [
-  {
-    id: "restraint",
-    index: "01",
-    title: "Material Restraint",
-    copy: "Dark obsidian finishes, warm walnut tones, and brushed champagne accents chosen to belong quietly within refined residential interiors.",
-    image: "/images/brand/showroom-architectural.jpg"
-  },
-  {
-    id: "engineering",
-    index: "02",
-    title: "Quiet Performance",
-    copy: "Every ceiling fan, linear tube light, and home appliance is selected for calm daily function without intrusive noise or visual clutter.",
-    image: "/images/brand/craft-detail.jpg"
-  },
-  {
-    id: "honesty",
-    index: "03",
-    title: "Honest Presentation",
-    copy: "Verified specifications, real available finishes, and transparent manufacturer terms presented clearly for homeowners and architects.",
-    image: "/images/brand/philosophy-interior.jpg"
-  }
-];
+import { useSiteContent } from "../context/SiteContentContext";
 
 const DISCIPLINES = [
   {
@@ -62,7 +36,8 @@ const DISCIPLINES = [
 
 export default function About() {
   const pageRef = useRef(null);
-  const [activePillarId, setActivePillarId] = useState(PHILOSOPHY_PILLARS[0].id);
+  const { content } = useSiteContent();
+  const about = content.aboutPage;
 
   useScrollAnimation(pageRef, (gsap) => {
     const heroTl = gsap.timeline({ defaults: { ease: "power2.out" } });
@@ -110,43 +85,37 @@ export default function About() {
           <div className="ds-container chapter-split">
             <div>
               <div className="about-hero-eyebrow">
-                <Eyebrow>About Star Marketing</Eyebrow>
+                <Eyebrow>{about.eyebrow}</Eyebrow>
               </div>
               <SectionHeading as="h1" variant="collection" className="about-hero-title" style={{ marginTop: "18px", marginBottom: "24px" }}>
-                A Quiet Standard for Everyday Spaces.
+                {about.heading}
               </SectionHeading>
               <p className="type-body type-body--primary about-hero-copy" style={{ marginBottom: "20px" }}>
-                {siteConfig.business.description}
+                {about.description}
               </p>
               <p className="type-body about-hero-copy" style={{ marginBottom: "28px" }}>
-                Our selection approach avoids visual excess—focusing on ceiling fans, linear tube lighting, statement fixtures, and household electricals that serve modern interiors with lasting dependability.
+                {about.secondaryParagraph}
               </p>
               <blockquote
                 className="about-hero-copy"
                 style={{
                   borderLeft: "1.5px solid var(--color-champagne)",
                   paddingLeft: "18px",
-                  marginBottom: "32px",
                   fontFamily: "var(--font-display)",
                   fontSize: "22px",
                   lineHeight: 1.4,
                   color: "var(--color-graphite)"
                 }}
               >
-                &ldquo;Every appliance inside a home should earn its place—quiet in motion, honest in material, and effortless to live with.&rdquo;
+                &ldquo;{about.quote}&rdquo;
               </blockquote>
-              <div className="about-hero-copy">
-                <Button to="/collections" arrow="↗">
-                  Explore Collections
-                </Button>
-              </div>
             </div>
 
             <div className="about-hero-curtain">
               <div className="exhibition-media-curtain ratio-3x4">
                 <img
-                  src="/images/brand/founder-portrait.jpg"
-                  alt="Founder portrait inside Star Marketing architectural showroom"
+                  src={about.portraitImage}
+                  alt={`${about.founderName} — ${about.founderLabel}`}
                   className="cover-img exhibition-img"
                   style={{ objectPosition: "center top" }}
                   loading="eager"
@@ -163,65 +132,15 @@ export default function About() {
                   color: "var(--text-muted-light)"
                 }}
               >
-                <span>Founder &amp; Direction</span>
-                <span>Placeholder portrait · Client photo pending</span>
+                <span>{about.founderLabel}</span>
+                <span>{about.founderName}</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 02 · Obsidian Interactive Philosophy */}
-        <section className="ds-section section--dark about-reveal-group">
-          <div className="ds-container chapter-split chapter-split--reverse">
-            <div className="about-pillar-visual ratio-4x5 about-reveal-item">
-              {PHILOSOPHY_PILLARS.map((pillar) => (
-                <img
-                  key={pillar.id}
-                  src={pillar.image}
-                  alt={pillar.title}
-                  className={`about-pillar-img ${pillar.id === activePillarId ? "is-active" : ""}`}
-                  loading="lazy"
-                />
-              ))}
-            </div>
-
-            <div>
-              <div className="about-reveal-item">
-                <Eyebrow>Product Approach</Eyebrow>
-                <SectionHeading variant="section" style={{ marginTop: "18px", marginBottom: "28px" }}>
-                  Curated Over Crowded.
-                </SectionHeading>
-              </div>
-
-              <div className="about-pillars-list">
-                {PHILOSOPHY_PILLARS.map((pillar) => {
-                  const active = pillar.id === activePillarId;
-                  return (
-                    <button
-                      key={pillar.id}
-                      type="button"
-                      className={`about-pillar-item about-reveal-item ${active ? "is-active" : ""}`}
-                      onMouseEnter={() => setActivePillarId(pillar.id)}
-                      onFocus={() => setActivePillarId(pillar.id)}
-                      onClick={() => setActivePillarId(pillar.id)}
-                    >
-                      <div className="about-pillar-item__head">
-                        <span className="editorial-panel__index">{pillar.index}</span>
-                        <span className="about-pillar-item__title">{pillar.title}</span>
-                      </div>
-                      <p className="type-body" style={{ fontSize: "15px" }}>
-                        {pillar.copy}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 03 · Warm Ivory Design Discipline Cards */}
-        <section className="ds-section section--light about-reveal-group">
+        {/* 02 · Design Discipline Cards */}
+        <section className="ds-section section--light section--white about-reveal-group">
           <div className="ds-container">
             <div className="about-reveal-item">
               <Eyebrow>Design Discipline</Eyebrow>
@@ -244,32 +163,6 @@ export default function About() {
                   </span>
                 </Link>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 04 · Charcoal Transparency & Verified Details */}
-        <section className="ds-section section--charcoal about-reveal-group">
-          <div className="ds-container chapter-split">
-            <div className="about-reveal-item">
-              <Eyebrow>Verified Information</Eyebrow>
-              <SectionHeading variant="section" style={{ marginTop: "18px", marginBottom: "20px" }}>
-                Transparency First.
-              </SectionHeading>
-              <div className="about-draw-line" style={{ marginBottom: "24px" }} />
-              <p className="type-body type-body--primary">
-                {siteConfig.contact.verified && siteConfig.contact.address
-                  ? `Visit Star Marketing at ${siteConfig.contact.address} — Phone / WhatsApp: ${siteConfig.contact.phone} · Email: ${siteConfig.contact.email}.`
-                  : "Confirmed company background, partner brand names, showroom address, and official contact details will appear here once finalized by Star Marketing."}
-              </p>
-            </div>
-
-            <div className="about-reveal-item exhibition-media-curtain">
-              <ParallaxImage
-                src="/images/brand/craft-detail.jpg"
-                alt="Star Marketing architectural hardware and material craft"
-                ratio="16x9"
-              />
             </div>
           </div>
         </section>

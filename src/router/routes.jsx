@@ -5,9 +5,11 @@ import CollectionDetail from "../pages/CollectionDetail";
 import Products from "../pages/Products";
 import ProductDetail from "../pages/ProductDetail";
 import Brands from "../pages/Brands";
+import BrandDetail from "../pages/BrandDetail";
 import About from "../pages/About";
 import Gallery from "../pages/Gallery";
 import Contact from "../pages/Contact";
+import Admin from "../pages/Admin";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
 import NotFound from "../pages/NotFound";
 
@@ -20,9 +22,11 @@ export default function AppRoutes() {
       <Route path="/products" element={<Products />} />
       <Route path="/products/:slug" element={<ProductDetail />} />
       <Route path="/brands" element={<Brands />} />
+      <Route path="/brands/:slug" element={<BrandDetail />} />
       <Route path="/about" element={<About />} />
       <Route path="/gallery" element={<Gallery />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/admin" element={<Admin />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

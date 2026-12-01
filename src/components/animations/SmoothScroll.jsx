@@ -25,6 +25,10 @@ export default function SmoothScroll() {
       return undefined;
     }
 
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       smoothWheel: true,
@@ -49,13 +53,27 @@ export default function SmoothScroll() {
   }, [reducedMotion]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.__lenis) {
-      window.__lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-    ScrollTrigger.refresh();
+    if (typeof window === "undefined") return undefined;
+
+    const resetToTop = () => {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      if (window.__lenis) {
+        window.__lenis.start();
+        window.__lenis.scrollTo(0, { immediate: true, force: true });
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    resetToTop();
+    const rafId = window.requestAnimationFrame(() => {
+      resetToTop();
+      ScrollTrigger.refresh();
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
   }, [pathname]);
 
   return null;

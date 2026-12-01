@@ -9,7 +9,7 @@ import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 
 export default function FanExperience() {
   const sectionRef = useRef(null);
-  const fan = productsData.products.find((p) => p.id === "signature-ceiling-fan");
+  const fan = productsData.products.find((p) => p.id === "ceiling-fan") || productsData.products[0];
   const [selectedFinish, setSelectedFinish] = useState(fan?.finishes?.[0]?.id || "");
   const activeFinishObj = fan?.finishes?.find((f) => f.id === selectedFinish) || fan?.finishes?.[0];
 

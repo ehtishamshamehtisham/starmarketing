@@ -1,6 +1,7 @@
 import Header from "../navigation/Header";
 import Footer from "./Footer";
 import ScrollProgress from "../common/ScrollProgress";
+import SiteChatbot from "../common/SiteChatbot";
 
 export default function PageLayout({ children }) {
   return (
@@ -9,6 +10,7 @@ export default function PageLayout({ children }) {
       <Header />
       <main>{children}</main>
       <Footer />
+      <SiteChatbot />
     </>
   );
 }

@@ -1,14 +1,12 @@
 import Button from "../common/Button";
-import siteConfig from "../../data/siteConfig.json";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 export default function ProductEnquiry({ product }) {
-  const confirmedWhatsapp =
-    siteConfig.contact.verified && siteConfig.contact.whatsapp
-      ? siteConfig.contact.whatsapp
-      : null;
+  const { content } = useSiteContent();
+  const cleanWa = String(content.contactInfo?.whatsapp || "").replace(/\D+/g, "");
 
-  const waLink = confirmedWhatsapp
-    ? `https://wa.me/${confirmedWhatsapp}?text=${encodeURIComponent(
+  const waLink = cleanWa
+    ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
         product.enquiry?.message ||
           `Hello Star Marketing, I am interested in learning more about ${product.name}. Please share the available details.`
       )}`
@@ -27,4 +25,3 @@ export default function ProductEnquiry({ product }) {
     </div>
   );
 }
-

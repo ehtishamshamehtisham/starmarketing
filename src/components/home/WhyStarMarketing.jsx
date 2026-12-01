@@ -27,7 +27,7 @@ const pillars = [
 
 export default function WhyStarMarketing() {
   return (
-    <section className="ds-section section--dark">
+    <section className="ds-section section--light section--white">
       <div className="ds-container">
         <RevealText>
           <SectionHeading variant="section" style={{ maxWidth: "820px" }}>

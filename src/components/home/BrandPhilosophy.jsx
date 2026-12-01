@@ -1,35 +1,66 @@
-import Eyebrow from "../common/Eyebrow";
 import SectionHeading from "../common/SectionHeading";
 import RevealText from "../animations/RevealText";
 import ParallaxImage from "../animations/ParallaxImage";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 export default function BrandPhilosophy() {
+  const { content } = useSiteContent();
+  const { philosophy } = content;
+  const isVideo = philosophy.mediaType === "video" && Boolean(philosophy.mediaUrl);
+
   return (
     <section className="ds-section section--light">
-      <div className="ds-container chapter-split">
-        <div>
+      <div className="ds-container philosophy-stage">
+        <div className="philosophy-card">
           <RevealText>
-            <SectionHeading variant="section" style={{ marginBottom: "28px" }}>
-              THE DETAILS DEFINE THE EXPERIENCE.
+            <SectionHeading variant="section" className="philosophy-card__heading">
+              <em>{philosophy.headingLine1}</em>
+              <br />
+              {philosophy.headingLine2}
+              <br />
+              {philosophy.headingLine3}
             </SectionHeading>
           </RevealText>
-          <RevealText delay={0.16}>
-            <p className="type-body type-body--primary" style={{ marginBottom: "20px" }}>
-              Star Marketing brings together a focused selection of ceiling fans, linear tube lights, decorative fixtures, and household electrical appliances chosen for calm presence and dependable performance.
+
+          <div className="philosophy-card__rule" aria-hidden="true" />
+
+          <RevealText delay={0.14}>
+            <p className="type-body type-body--primary" style={{ marginBottom: "12px" }}>
+              {philosophy.paragraph1}
             </p>
             <p className="type-body">
-              Rather than crowding rooms with visual noise, every product is selected to integrate quietly into modern architecture—balancing airflow, illumination, and materiality.
+              {philosophy.paragraph2}
             </p>
           </RevealText>
+
+          <div className="philosophy-card__tagline">
+            {philosophy.tagline}
+          </div>
         </div>
 
-        <ParallaxImage
-          src="/images/brand/philosophy-interior.jpg"
-          alt="Dark obsidian architectural interior with recessed linear lighting"
-          ratio="16x9"
-        />
+        {isVideo ? (
+          <div className="philosophy-media ratio-philosophy">
+            <video
+              key={philosophy.mediaUrl}
+              src={philosophy.mediaUrl}
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              className="cover-img"
+              aria-label={philosophy.mediaAlt || "Star Marketing showroom feature video"}
+            />
+          </div>
+        ) : (
+          <ParallaxImage
+            src={philosophy.mediaUrl}
+            alt={philosophy.mediaAlt || "Star Marketing showcase living interior"}
+            ratio="philosophy"
+            className="philosophy-media"
+          />
+        )}
       </div>
     </section>
   );
 }
-

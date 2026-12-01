@@ -5,12 +5,15 @@ import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
 import Button from "../components/common/Button";
 import SocialLinks from "../components/common/SocialLinks";
-import siteConfig from "../data/siteConfig.json";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useSiteContent } from "../context/SiteContentContext";
 
 export default function Contact() {
   const pageRef = useRef(null);
   const { search } = useLocation();
+  const { content, addEnquiry } = useSiteContent();
+  const contact = content.contactInfo;
+
   const [formState, setFormState] = useState({
     name: "",
     phone: "",
@@ -18,7 +21,7 @@ export default function Contact() {
     category: "Ceiling Fans",
     message: ""
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [lastSubmitted, setLastSubmitted] = useState(null);
 
   useEffect(() => {
     const params = new URLSearchParams(search);
@@ -33,6 +36,15 @@ export default function Contact() {
     }
   }, [search]);
 
+  useEffect(() => {
+    if (!lastSubmitted) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setLastSubmitted(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lastSubmitted]);
+
   useScrollAnimation(pageRef, (gsap) => {
     gsap.from(".contact-reveal", {
       y: 24,
@@ -45,21 +57,31 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    if (contact.verified && contact.email) {
-      const subject = encodeURIComponent(`Star Marketing Enquiry — ${formState.category}`);
-      const body = encodeURIComponent(
-        `Name: ${formState.name}\nPhone: ${formState.phone}\nEmail: ${formState.email || "N/A"}\nCategory: ${formState.category}\n\nMessage:\n${formState.message}`
-      );
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
-    }
+    const saved = addEnquiry(formState);
+    setLastSubmitted(saved);
+    setFormState({
+      name: "",
+      phone: "",
+      email: "",
+      category: "Ceiling Fans",
+      message: ""
+    });
   };
 
-  const { contact } = siteConfig;
+  const cleanWa = String(contact.whatsapp || "").replace(/\D+/g, "");
+  const mailtoHref =
+    contact.email && lastSubmitted
+      ? `mailto:${contact.email}?subject=${encodeURIComponent(
+          `Star Marketing Enquiry — ${lastSubmitted.category}`
+        )}&body=${encodeURIComponent(
+          `Name: ${lastSubmitted.name}\nPhone: ${lastSubmitted.phone}\nEmail: ${
+            lastSubmitted.email || "N/A"
+          }\nCategory: ${lastSubmitted.category}\n\nMessage:\n${lastSubmitted.message}`
+        )}`
+      : null;
   const mapEmbedUrl =
-    contact.verified && contact.googleMapsUrl
-      ? contact.googleMapsUrl
-      : "https://maps.google.com/maps?q=Renuka+Complex,+Syed+Jung+Ln,+Troop+Bazaar,+Koti,+Hyderabad,+Telangana+500001&t=&z=16&ie=UTF8&iwloc=&output=embed";
+    contact.googleMapsUrl ||
+    "https://maps.google.com/maps?q=Renuka+Complex,+Syed+Jung+Ln,+Troop+Bazaar,+Koti,+Hyderabad,+Telangana+500001&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
   return (
     <PageTransition>
@@ -69,29 +91,29 @@ export default function Contact() {
           <div className="ds-container chapter-split" style={{ alignItems: "start" }}>
             <div>
               <div className="contact-reveal">
-                <Eyebrow>Enquiries</Eyebrow>
+                <Eyebrow>{contact.eyebrow || "Enquiries"}</Eyebrow>
               </div>
               <SectionHeading as="h1" variant="collection" className="contact-reveal" style={{ marginTop: "18px", marginBottom: "24px" }}>
-                Begin a Conversation.
+                {contact.heading || "Begin a Conversation."}
               </SectionHeading>
               <p className="type-body type-body--primary contact-reveal" style={{ marginBottom: "36px" }}>
-                Share the electrical appliances or lighting categories you are considering for your residence or project.
+                {contact.introCopy}
               </p>
 
               {/* Founder / Owner Consultation Card */}
               <div className="contact-owner-card contact-reveal">
                 <div className="contact-owner-card__img">
                   <img
-                    src="/images/brand/founder-portrait.jpg"
-                    alt="Star Marketing founder and showroom lead"
+                    src={contact.portraitImage || "/images/brand/founder-portrait.jpg"}
+                    alt={`${contact.ownerName} — ${contact.ownerRole}`}
                     loading="eager"
                   />
                 </div>
                 <div>
-                  <div className="spec-row__key">Showroom Leadership</div>
-                  <div className="contact-owner-card__title">Direct Owner Consultation</div>
+                  <div className="spec-row__key">{contact.ownerRole}</div>
+                  <div className="contact-owner-card__title">{contact.ownerName}</div>
                   <p style={{ fontSize: "14px", color: "var(--text-muted-light)", lineHeight: 1.55 }}>
-                    Personal guidance on ceiling fan sizing, linear tube lighting, and home appliances. (Placeholder portrait pending owner photo.)
+                    Direct consultation on ceiling fan sizing, architectural lighting, and home appliances.
                   </p>
                 </div>
               </div>
@@ -100,35 +122,51 @@ export default function Contact() {
                 <div>
                   <div className="spec-row__key">Phone &amp; WhatsApp</div>
                   <div className="spec-row__val" style={{ marginTop: "6px", display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "center" }}>
-                    <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
-                      {contact.phone}
-                    </a>
-                    <a
-                      href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hello Star Marketing, I would like to enquire about your products.")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "#7D6641", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase" }}
-                    >
-                      Chat on WhatsApp ↗
-                    </a>
+                    {contact.phone ? (
+                      <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                        {contact.phone}
+                      </a>
+                    ) : null}
+                    {cleanWa ? (
+                      <a
+                        href={`https://wa.me/${cleanWa}?text=${encodeURIComponent("Hello Star Marketing, I would like to enquire about your products.")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "#7D6641", fontSize: "13px", letterSpacing: "0.12em", textTransform: "uppercase" }}
+                      >
+                        Chat on WhatsApp ↗
+                      </a>
+                    ) : null}
                   </div>
                 </div>
-                <div>
-                  <div className="spec-row__key">Email</div>
-                  <div className="spec-row__val" style={{ marginTop: "6px" }}>
-                    <a href={`mailto:${contact.email}`} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
-                      {contact.email}
-                    </a>
+                {contact.email ? (
+                  <div>
+                    <div className="spec-row__key">Email</div>
+                    <div className="spec-row__val" style={{ marginTop: "6px" }}>
+                      <a href={`mailto:${contact.email}`} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                        {contact.email}
+                      </a>
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <div className="spec-row__key">Showroom Location</div>
-                  <div className="spec-row__val" style={{ marginTop: "6px" }}>
-                    <a href={contact.googleMapsLink} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
-                      {contact.address}
-                    </a>
+                ) : null}
+                {contact.address ? (
+                  <div>
+                    <div className="spec-row__key">Showroom Location</div>
+                    <div className="spec-row__val" style={{ marginTop: "6px" }}>
+                      <a href={contact.googleMapsLink || mapEmbedUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                        {contact.address}
+                      </a>
+                    </div>
                   </div>
-                </div>
+                ) : null}
+                {contact.hours ? (
+                  <div>
+                    <div className="spec-row__key">Showroom Hours</div>
+                    <div className="spec-row__val" style={{ marginTop: "6px" }}>
+                      {contact.hours}
+                    </div>
+                  </div>
+                ) : null}
                 <div>
                   <div className="spec-row__key" style={{ marginBottom: "14px" }}>Stay Connected</div>
                   <SocialLinks />
@@ -208,16 +246,92 @@ export default function Contact() {
                     Submit Enquiry
                   </Button>
                 </div>
-
-                {submitted ? (
-                  <p style={{ color: "#7D6641", fontSize: "14px", marginTop: "8px" }}>
-                    Thank you, {formState.name}. Your email client has been opened to send your message directly to {contact.email}, or you can message us instantly on WhatsApp.
-                  </p>
-                ) : null}
               </form>
             </div>
           </div>
         </section>
+
+        {lastSubmitted ? (
+          <div
+            className="contact-popup-backdrop"
+            role="presentation"
+            onClick={() => setLastSubmitted(null)}
+          >
+            <div
+              className="contact-popup-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="contact-popup-heading"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="contact-popup-close"
+                aria-label="Close popup"
+                onClick={() => setLastSubmitted(null)}
+              >
+                ×
+              </button>
+              <div className="contact-popup-badge">✓ Enquiry Submitted</div>
+              <h2 id="contact-popup-heading" className="contact-popup-title">
+                Thank you, {lastSubmitted.name}.
+              </h2>
+              <p className="contact-popup-copy">
+                Your enquiry for <strong>{lastSubmitted.category}</strong> has been received and
+                sent to our showroom admin team. We will get back to you shortly at{" "}
+                <strong>{lastSubmitted.phone}</strong>.
+              </p>
+
+              <div className="contact-popup-summary">
+                <div>
+                  <span>Category</span>
+                  <strong>{lastSubmitted.category}</strong>
+                </div>
+                <div>
+                  <span>Phone</span>
+                  <strong>{lastSubmitted.phone}</strong>
+                </div>
+                {lastSubmitted.email ? (
+                  <div>
+                    <span>Email</span>
+                    <strong>{lastSubmitted.email}</strong>
+                  </div>
+                ) : null}
+                <div>
+                  <span>Message</span>
+                  <p>{lastSubmitted.message}</p>
+                </div>
+              </div>
+
+              <div className="contact-popup-actions">
+                <button
+                  type="button"
+                  className="admin-btn admin-btn-primary"
+                  onClick={() => setLastSubmitted(null)}
+                >
+                  Done
+                </button>
+                {cleanWa ? (
+                  <a
+                    href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(
+                      `Hello Star Marketing, I just submitted an enquiry for ${lastSubmitted.category} (${lastSubmitted.name}, ${lastSubmitted.phone}): ${lastSubmitted.message}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="admin-btn admin-btn-secondary"
+                  >
+                    Also Chat on WhatsApp ↗
+                  </a>
+                ) : null}
+                {mailtoHref ? (
+                  <a href={mailtoHref} className="admin-btn admin-btn-ghost">
+                    Send via Email App
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {/* Showroom Map Section */}
         <section className="ds-section section--charcoal">

@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Button from "../common/Button";
 import FullscreenMenu from "./FullscreenMenu";
+import NavbarSearch from "./NavbarSearch";
 
-const LIGHT_TOP_ROUTES = ["/about", "/contact", "/privacy-policy"];
+const LIGHT_TOP_ROUTES = [
+  "/brands",
+  "/about",
+  "/contact",
+  "/admin",
+  "/privacy-policy",
+];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,10 +45,10 @@ export default function Header() {
               Home
             </Link>
             <Link
-              to="/collections"
-              className={`desktop-nav__link ${pathname.startsWith("/collections") ? "is-active" : ""}`}
+              to="/brands"
+              className={`desktop-nav__link ${pathname.startsWith("/brands") ? "is-active" : ""}`}
             >
-              Collections
+              Our Brands
             </Link>
             <Link to="/about" className={`desktop-nav__link ${pathname === "/about" ? "is-active" : ""}`}>
               About
@@ -55,11 +62,13 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
+            <NavbarSearch isIvoryBar={isIvoryBar} />
+
             <Button to="/products" compact arrow={null} className="header-enquire-desktop header-enquire-solid">
               Products
             </Button>
 
-            {/* Hamburger icon shown strictly on mobile devices */}
+            {/* Hamburger icon shown on tablets & mobile devices */}
             <button
               ref={triggerRef}
               type="button"

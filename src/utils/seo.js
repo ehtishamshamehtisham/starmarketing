@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import collectionsData from "../data/collections.json";
 import productsData from "../data/products.json";
+import brandsData from "../data/brands.json";
 import siteConfig from "../data/siteConfig.json";
 
 export function getRouteMeta(pathname) {
@@ -36,11 +37,24 @@ export function getRouteMeta(pathname) {
 
   if (clean === "/brands") {
     return {
-      title: "Partner Brands | STAR MARKETING",
+      title: "Our Brands | STAR MARKETING",
       description: "Discover quality electrical products and home appliances from Anchor, Goldmedal, GM, Penta, Havells, Atomberg, Crompton, Orient, Usha, Luminous, Wipro, V-Guard, Unichef, Eleenova, Philips, and Prestige.",
       canonical,
       noindex: false
     };
+  }
+
+  if (clean.startsWith("/brands/")) {
+    const slug = clean.replace("/brands/", "");
+    const brand = brandsData.brands.find((b) => b.slug === slug || b.id === slug);
+    if (brand) {
+      return {
+        title: `${brand.name} | STAR MARKETING`,
+        description: brand.summary,
+        canonical,
+        noindex: false
+      };
+    }
   }
 
   if (clean.startsWith("/collections/")) {
@@ -93,6 +107,15 @@ export function getRouteMeta(pathname) {
       description: "Submit a product enquiry or request details from Star Marketing.",
       canonical,
       noindex: false
+    };
+  }
+
+  if (clean === "/admin") {
+    return {
+      title: "Admin Control Panel | STAR MARKETING",
+      description: "Live studio CMS to manage Star Marketing hero slides, philosophy video/image, brands, products, gallery, about photo, and contact details.",
+      canonical,
+      noindex: true
     };
   }
 

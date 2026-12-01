@@ -16,6 +16,7 @@ html {
   font-family: var(--font-interface);
   font-size: 16px;
   line-height: 1.7;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -23,7 +24,7 @@ html {
 body {
   background-color: var(--color-obsidian);
   color: var(--color-soft-ivory);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -83,6 +84,32 @@ ol {
   --current-text: var(--text-on-light);
   --current-muted: var(--text-muted-light);
   --current-border: var(--border-light);
+}
+
+.section--white {
+  background-color: #ffffff;
+  --current-bg: #ffffff;
+}
+
+.section--light .editorial-panel__index {
+  color: #7D6641;
+  font-weight: 600;
+}
+
+/* Prevent 1px obsidian body background bleed-through between adjacent same-surface sections at fractional zoom/DPR */
+.section--light+.section--light {
+  margin-top: -1px;
+  box-shadow: 0 -2px 0 0 var(--surface-light);
+}
+
+.section--dark+.section--dark {
+  margin-top: -1px;
+  box-shadow: 0 -2px 0 0 var(--surface-dark);
+}
+
+.section--charcoal+.section--charcoal {
+  margin-top: -1px;
+  box-shadow: 0 -2px 0 0 var(--surface-dark-alt);
 }
 
 .section--dark {
@@ -531,6 +558,12 @@ ol {
   background-color: var(--color-obsidian);
 }
 
+.ratio-9x16 {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background-color: var(--color-obsidian);
+}
+
 .ratio-1x1 {
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -565,7 +598,7 @@ ol {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
+  grid-template-columns: 1.5fr 1fr 1.2fr;
   gap: var(--space-5);
   padding-bottom: var(--space-5);
 }

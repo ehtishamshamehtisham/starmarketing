@@ -1,40 +1,47 @@
 import Eyebrow from "../common/Eyebrow";
 import SectionHeading from "../common/SectionHeading";
+import Button from "../common/Button";
 import RevealText from "../animations/RevealText";
-import ParallaxImage from "../animations/ParallaxImage";
-import siteConfig from "../../data/siteConfig.json";
+import { useSiteContent } from "../../context/SiteContentContext";
 
 export default function BrandShowcase() {
-  const { business } = siteConfig;
+  const { content } = useSiteContent();
+  const profile = content.homeProfile;
 
   return (
-    <section className="ds-section section--light">
-      <div className="ds-container chapter-split chapter-split--reverse">
-        <div>
-          <RevealText>
-            <SectionHeading variant="section" style={{ marginBottom: "22px" }}>
-              A THOUGHTFUL APPROACH TO EVERY SPACE.
-            </SectionHeading>
-          </RevealText>
-          <RevealText delay={0.16}>
-            <p className="type-body type-body--primary" style={{ marginBottom: "18px" }}>
-              {business.description}
-            </p>
-            <p className="type-body">
-              {business.verified && business.experienceYears
-                ? `Serving residential and commercial interiors with ${business.experienceYears} years of verified industry experience.`
-                : "Verified manufacturer brand identities, showroom credentials, and warranty documentation are displayed strictly as confirmed by the client."}
-            </p>
-          </RevealText>
+    <section className="ds-section section--light" aria-label="About Star Marketing">
+      <div className="ds-container about-home-centered">
+        <RevealText>
+          <Eyebrow>{profile.eyebrow}</Eyebrow>
+        </RevealText>
+
+        <div className="about-profile-spotlight">
+          <div className="about-profile-spotlight__avatar">
+            <img
+              src={profile.portraitImage}
+              alt={`${profile.ownerName} — ${profile.ownerRole}`}
+              loading="lazy"
+            />
+          </div>
+          <div className="about-profile-spotlight__name">{profile.ownerName}</div>
+          <div className="about-profile-spotlight__role">{profile.ownerRole}</div>
         </div>
 
-        <ParallaxImage
-          src="/images/brand/showroom-architectural.jpg"
-          alt="Star Marketing architectural lighting and appliance showcase"
-          ratio="16x9"
-        />
+        <RevealText delay={0.12}>
+          <SectionHeading variant="section" style={{ marginBottom: "20px" }}>
+            {profile.heading}
+          </SectionHeading>
+          <p className="type-body type-body--primary about-home-centered__copy">
+            {profile.paragraph1}
+          </p>
+          <p className="type-body about-home-centered__copy about-home-centered__copy--sub">
+            {profile.paragraph2}
+          </p>
+          <Button to="/about" variant="text" arrow="↗">
+            More about us
+          </Button>
+        </RevealText>
       </div>
     </section>
   );
 }
-

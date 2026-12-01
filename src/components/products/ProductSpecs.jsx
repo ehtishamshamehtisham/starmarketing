@@ -10,8 +10,8 @@ const SPEC_LABELS = {
   speed: "Speed Settings"
 };
 
-export default function ProductSpecs({ product }) {
-  const [openSection, setOpenSection] = useState(null);
+export default function ProductSpecs({ product, brandNames = [] }) {
+  const [openSection, setOpenSection] = useState("general");
 
   const toggle = (key) => {
     setOpenSection((prev) => (prev === key ? null : key));
@@ -24,14 +24,12 @@ export default function ProductSpecs({ product }) {
       key: "general",
       title: "General Information",
       rows: [
-        { label: "Collection", value: product.categoryLabel },
-        product.manufacturer ? { label: "Manufacturer", value: product.manufacturer } : null,
+        { label: "Category", value: product.categoryLabel },
+        brandNames.length ? { label: "Available Brands", value: brandNames.join(", ") } : null,
         product.modelNumber ? { label: "Model Reference", value: product.modelNumber } : null,
         {
-          label: "Status",
-          value: product.isPlaceholder
-            ? "Exhibition preview — final model details pending client confirmation"
-            : "Available for enquiry"
+          label: "Availability",
+          value: "Available at Star Marketing showroom & via direct enquiry"
         }
       ].filter(Boolean)
     },
@@ -39,7 +37,7 @@ export default function ProductSpecs({ product }) {
       ? [
           {
             key: "technical",
-            title: "Technical Specifications",
+            title: "Build & Material Details",
             rows: validSpecs.map(([k, v]) => ({
               label: SPEC_LABELS[k] || k,
               value: v
@@ -49,14 +47,14 @@ export default function ProductSpecs({ product }) {
       : []),
     {
       key: "warranty",
-      title: "Warranty & Support",
+      title: "Warranty & Brand Support",
       rows: [
         {
           label: "Coverage",
           value:
             product.warranty?.verified && product.warranty?.duration
               ? `${product.warranty.duration} — ${product.warranty.terms || "Manufacturer terms apply"}`
-              : "Warranty duration and terms pending manufacturer confirmation."
+              : "Official manufacturer warranty applies according to the chosen brand and model upon purchase."
         }
       ]
     }

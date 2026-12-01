@@ -61,12 +61,19 @@
 
 @media (max-width: 1024px) {
   :root {
-    --page-padding: 40px;
+    --page-padding: 36px;
   }
 }
 
 @media (max-width: 768px) {
   :root {
-    --page-padding: 22px;
+    --page-padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding: 16px;
+    --header-height: 72px;
   }
 }

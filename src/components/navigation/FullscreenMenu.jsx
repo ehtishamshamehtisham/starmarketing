@@ -1,22 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
-import collectionsData from "../../data/collections.json";
 import SocialLinks from "../common/SocialLinks";
 
 const menuEntries = [
   { index: "01", label: "Home", to: "/", preview: "/images/hero/star-marketing-hero-fan.jpg" },
-  { index: "02", label: "Products", to: "/products", preview: "/images/ceiling-fans/ceiling-fan-main.jpg" },
-  { index: "03", label: "Collections", to: "/collections", preview: "/images/brand/showroom-architectural.jpg" },
-  ...collectionsData.collections.map((col, idx) => ({
-    index: `0${idx + 4}`,
-    label: col.title,
-    to: `/collections/${col.slug}`,
-    preview: col.heroImage
-  })),
-  { index: "08", label: "About", to: "/about", preview: "/images/brand/philosophy-interior.jpg" },
-  { index: "09", label: "Gallery", to: "/gallery", preview: "/images/brand/showroom-architectural.jpg" },
-  { index: "10", label: "Contact", to: "/contact", preview: "/images/brand/craft-detail.jpg" }
+  { index: "02", label: "Our Brands", to: "/brands", preview: "/images/brand/showroom-architectural.jpg" },
+  { index: "03", label: "Products", to: "/products", preview: "/images/ceiling-fans/ceiling-fan-main.jpg" },
+  { index: "04", label: "About", to: "/about", preview: "/images/brand/philosophy-interior.jpg" },
+  { index: "05", label: "Gallery", to: "/gallery", preview: "/images/brand/showroom-architectural.jpg" },
+  { index: "06", label: "Contact", to: "/contact", preview: "/images/brand/craft-detail.jpg" }
 ];
 
 export default function FullscreenMenu({ isOpen, onClose }) {
@@ -30,6 +23,7 @@ export default function FullscreenMenu({ isOpen, onClose }) {
 
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
       window.__lenis?.stop();
       gsap.set(el, { visibility: "visible" });
       gsap.to(el, { opacity: 1, duration: 0.45, ease: "power2.out" });
@@ -41,6 +35,7 @@ export default function FullscreenMenu({ isOpen, onClose }) {
       closeBtnRef.current?.focus();
     } else {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.__lenis?.start();
       gsap.to(el, {
         opacity: 0,
@@ -52,6 +47,7 @@ export default function FullscreenMenu({ isOpen, onClose }) {
 
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [isOpen]);
 
@@ -91,7 +87,16 @@ export default function FullscreenMenu({ isOpen, onClose }) {
                 className="fullscreen-menu__link"
                 onMouseEnter={() => setActivePreview(item.preview)}
                 onFocus={() => setActivePreview(item.preview)}
-                onClick={onClose}
+                onClick={() => {
+                  document.body.style.overflow = "";
+                  document.documentElement.style.overflow = "";
+                  if (window.__lenis) {
+                    window.__lenis.start();
+                    window.__lenis.scrollTo(0, { immediate: true, force: true });
+                  }
+                  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                  onClose();
+                }}
               >
                 <span className="fullscreen-menu__index">{item.index}</span>
                 <span>{item.label}</span>

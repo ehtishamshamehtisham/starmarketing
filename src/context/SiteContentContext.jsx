@@ -1,0 +1,268 @@
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import siteConfig from "../data/siteConfig.json";
+import brandsData from "../data/brands.json";
+import productsData from "../data/products.json";
+import { DEFAULT_HERO_SLIDES } from "../data/defaultHeroSlides";
+import {
+  DEFAULT_GALLERY_MOSAIC,
+  DEFAULT_GALLERY_STUDIO,
+  DEFAULT_GALLERY_WIDESCREEN,
+  DEFAULT_HOME_GALLERY
+} from "../data/defaultGallery";
+import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCatalog";
+
+const STORAGE_KEY = "starmarketing_cms_v1";
+
+function buildDefaultContent() {
+  const initialBrands = brandsData.brands.map((brand) => ({
+    ...brand,
+    lineupImage:
+      BRAND_SHOWCASE_IMAGES[brand.id]?.lineup ||
+      BRAND_SHOWCASE_IMAGES[brand.slug]?.lineup ||
+      ""
+  }));
+
+  const initialProducts = productsData.products.map((product) => ({
+    ...product,
+    brandIds: getBrandIdsForProduct(product)
+  }));
+
+  return {
+    heroSlides: DEFAULT_HERO_SLIDES,
+    philosophy: {
+      headingLine1: "THE DETAILS",
+      headingLine2: "DEFINE THE",
+      headingLine3: "EXPERIENCE.",
+      paragraph1:
+        "Star Marketing brings together a carefully selected range of ceiling fans, lighting, switches, electrical accessories and home appliances.",
+      paragraph2:
+        "Each product is chosen for reliable performance, modern design and a seamless fit for contemporary living spaces.",
+      tagline: "QUALITY · TRUST · CHOICE",
+      mediaType: "image",
+      mediaUrl: "/images/brand/philosophy-living-detail.jpg",
+      mediaAlt:
+        "Contemporary living room featuring walnut LED ceiling fan, warm cove lighting, and matte black modular switches"
+    },
+    homeGallery: DEFAULT_HOME_GALLERY,
+    homeProfile: {
+      eyebrow: "About Us",
+      heading: "TRUSTED ELECTRICALS FOR MODERN SPACES.",
+      paragraph1:
+        "Based in Troop Bazaar, Koti, Hyderabad, Star Marketing brings together leading electrical and home appliance brands across ceiling fans, architectural lighting, modular switches, and everyday household essentials.",
+      paragraph2:
+        "We help homeowners, interior designers, and project buyers choose reliable products backed by personal showroom guidance.",
+      ownerName: "M.A. Quader Siddiqui",
+      ownerRole: "Founder · Star Marketing",
+      portraitImage: "/images/brand/founder-portrait.jpg"
+    },
+    brands: initialBrands,
+    products: initialProducts,
+    aboutPage: {
+      eyebrow: "About Star Marketing",
+      heading: "A Quiet Standard for Everyday Spaces.",
+      description: siteConfig.business.description,
+      secondaryParagraph:
+        "Our selection approach avoids visual excess—focusing on ceiling fans, linear tube lighting, statement fixtures, and household electricals that serve modern interiors with lasting dependability.",
+      quote:
+        "Every appliance inside a home should earn its place—quiet in motion, honest in material, and effortless to live with.",
+      portraitImage: "/images/brand/founder-portrait.jpg",
+      founderLabel: "Founder & Direction",
+      founderName: "M.A. Quader Siddiqui"
+    },
+    galleryPage: {
+      mosaic: DEFAULT_GALLERY_MOSAIC,
+      studio: DEFAULT_GALLERY_STUDIO,
+      widescreen: DEFAULT_GALLERY_WIDESCREEN
+    },
+    contactInfo: {
+      businessName: siteConfig.brand.name,
+      ownerName: "M.A. Quader Siddiqui",
+      ownerRole: "Founder · Star Marketing",
+      portraitImage: "/images/brand/founder-portrait.jpg",
+      eyebrow: "Enquiries",
+      heading: "Begin a Conversation.",
+      introCopy:
+        "Share the electrical appliances or lighting categories you are considering for your residence or project.",
+      phone: siteConfig.contact.phone || "",
+      whatsapp: siteConfig.contact.whatsapp || "",
+      email: siteConfig.contact.email || "",
+      address: siteConfig.contact.address || "",
+      hours: siteConfig.contact.hours || "",
+      googleMapsUrl: siteConfig.contact.googleMapsUrl || "",
+      googleMapsLink: siteConfig.contact.googleMapsLink || "",
+      instagram: siteConfig.social.instagram || "",
+      facebook: siteConfig.social.facebook || ""
+    },
+    enquiries: []
+  };
+}
+
+function mergeWithDefaults(defaults, parsed) {
+  const savedProducts = (Array.isArray(parsed.products) ? parsed.products : defaults.products).filter(
+    (p) => !String(p?.images?.hero || "").startsWith("/images/products/") || !String(p?.images?.hero || "").endsWith(".svg")
+  );
+  const savedProductIds = new Set(savedProducts.map((p) => p.id));
+  const mergedProducts = [
+    ...savedProducts.map((p) => {
+      const defaultMatch = defaults.products.find((d) => d.id === p.id);
+      if (!defaultMatch) return p;
+      const updatedName = p.id === "street-light" && p.name === "Street Light" ? defaultMatch.name : p.name;
+      const updatedDisplayName =
+        p.id === "street-light" && p.displayName === "Street Light" ? defaultMatch.displayName : p.displayName;
+      const updatedBrandIds =
+        Array.isArray(p.brandIds) && p.brandIds.length > 0 ? p.brandIds : defaultMatch.brandIds;
+      return { ...p, name: updatedName, displayName: updatedDisplayName, brandIds: updatedBrandIds };
+    }),
+    ...defaults.products.filter((d) => !savedProductIds.has(d.id))
+  ];
+
+  const savedBrands = Array.isArray(parsed.brands) ? parsed.brands : defaults.brands;
+  const savedBrandIds = new Set(savedBrands.map((b) => b.id));
+  const mergedBrands = [
+    ...savedBrands.map((b) => {
+      const def = defaults.brands.find((d) => d.id === b.id);
+      return def
+        ? {
+            ...b,
+            logo: b.logo || def.logo,
+            lineupImage: b.lineupImage || def.lineupImage
+          }
+        : b;
+    }),
+    ...defaults.brands.filter((d) => !savedBrandIds.has(d.id))
+  ];
+
+  return {
+    ...defaults,
+    ...parsed,
+    brands: mergedBrands,
+    products: mergedProducts,
+    philosophy: { ...defaults.philosophy, ...(parsed.philosophy || {}) },
+    homeProfile: { ...defaults.homeProfile, ...(parsed.homeProfile || {}) },
+    aboutPage: { ...defaults.aboutPage, ...(parsed.aboutPage || {}) },
+    galleryPage: {
+      ...defaults.galleryPage,
+      ...(parsed.galleryPage || {})
+    },
+    contactInfo: { ...defaults.contactInfo, ...(parsed.contactInfo || {}) },
+    enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : []
+  };
+}
+
+function loadSavedContent() {
+  const defaults = buildDefaultContent();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    return mergeWithDefaults(defaults, parsed);
+  } catch {
+    return defaults;
+  }
+}
+
+const SiteContentContext = createContext(null);
+
+export function SiteContentProvider({ children }) {
+  const [content, setContent] = useState(loadSavedContent);
+  const [storageWarning, setStorageWarning] = useState("");
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
+      setStorageWarning("");
+    } catch {
+      setStorageWarning(
+        "Browser storage is nearly full. Remove unused uploaded media or use image/video URLs and Export JSON backup."
+      );
+    }
+  }, [content]);
+
+  useEffect(() => {
+    const onStorage = (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) {
+        setContent(loadSavedContent());
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  const updateSection = useCallback((sectionKey, valueOrUpdater) => {
+    setContent((prev) => ({
+      ...prev,
+      [sectionKey]:
+        typeof valueOrUpdater === "function"
+          ? valueOrUpdater(prev[sectionKey], prev)
+          : valueOrUpdater
+    }));
+  }, []);
+
+  const resetAllContent = useCallback(() => {
+    const fresh = buildDefaultContent();
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage clear restriction
+    }
+    setContent(fresh);
+    setStorageWarning("");
+  }, []);
+
+  const importContent = useCallback((incoming) => {
+    if (!incoming || typeof incoming !== "object") return false;
+    const defaults = buildDefaultContent();
+    setContent({
+      ...defaults,
+      ...incoming,
+      philosophy: { ...defaults.philosophy, ...(incoming.philosophy || {}) },
+      homeProfile: { ...defaults.homeProfile, ...(incoming.homeProfile || {}) },
+      aboutPage: { ...defaults.aboutPage, ...(incoming.aboutPage || {}) },
+      galleryPage: { ...defaults.galleryPage, ...(incoming.galleryPage || {}) },
+      contactInfo: { ...defaults.contactInfo, ...(incoming.contactInfo || {}) },
+      enquiries: Array.isArray(incoming.enquiries) ? incoming.enquiries : []
+    });
+    return true;
+  }, []);
+
+  const addEnquiry = useCallback((entry) => {
+    const record = {
+      id: `enq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: String(entry?.name || "").trim(),
+      phone: String(entry?.phone || "").trim(),
+      email: String(entry?.email || "").trim(),
+      category: String(entry?.category || "General"),
+      message: String(entry?.message || "").trim(),
+      createdAt: new Date().toISOString(),
+      status: "unread"
+    };
+    setContent((prev) => ({
+      ...prev,
+      enquiries: [record, ...(Array.isArray(prev.enquiries) ? prev.enquiries : [])]
+    }));
+    return record;
+  }, []);
+
+  return (
+    <SiteContentContext.Provider
+      value={{
+        content,
+        storageWarning,
+        updateSection,
+        resetAllContent,
+        importContent,
+        addEnquiry
+      }}
+    >
+      {children}
+    </SiteContentContext.Provider>
+  );
+}
+
+export function useSiteContent() {
+  const ctx = useContext(SiteContentContext);
+  if (!ctx) {
+    throw new Error("useSiteContent must be used inside SiteContentProvider");
+  }
+  return ctx;
+}
