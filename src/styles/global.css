@@ -164,7 +164,7 @@ ol {
   background: var(--color-champagne);
 }
 
-/* DS-02 Header — Transparent over dark hero, transitions smoothly to Warm Ivory (#F2F0E5) on scroll */
+/* DS-02 Header — Transparent over dark hero, transitions smoothly to Pure White (#ffffff) on scroll */
 .site-header {
   position: fixed;
   top: 0;

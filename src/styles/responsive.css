@@ -92,7 +92,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: rgba(242, 240, 229, 0.95);
+  background-color: rgba(255, 255, 255, 0.95);
   color: #111111;
   border: 1px solid rgba(17, 17, 17, 0.12);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
@@ -902,7 +902,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 30%, rgba(242, 240, 229, 0.22) 50%, transparent 70%);
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 950ms var(--ease-premium);
   pointer-events: none;
@@ -1203,7 +1203,7 @@
   height: 38px;
   border-radius: 50%;
   background-color: #111111;
-  color: #f2f0e5;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1307,7 +1307,7 @@
 }
 
 .product-detail-hero__media {
-  border: 1px solid rgba(242, 240, 229, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .product-detail-breadcrumb {
@@ -1827,7 +1827,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, transparent 30%, rgba(242, 240, 229, 0.16) 50%, transparent 70%);
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 900ms var(--ease-premium);
   pointer-events: none;
@@ -2625,7 +2625,7 @@
    Admin Control Panel (DS-02)
    ================================ */
 .admin-page {
-  background: var(--bg-ivory, #F2F0E5);
+  background: var(--bg-ivory, #ffffff);
   color: #111111;
   min-height: 100vh;
   padding: 118px 0 88px;
@@ -2735,12 +2735,12 @@
 
 .admin-nav-item.active {
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   border-color: #111111;
 }
 
 .admin-nav-item.active span {
-  color: rgba(242, 240, 229, 0.76);
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .admin-main {
@@ -2900,12 +2900,12 @@
 
 .admin-subnav-btn.active {
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   border-color: #111111;
 }
 
 .admin-subnav-btn.active span {
-  color: rgba(242, 240, 229, 0.75);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .admin-panel-toolbar {
@@ -3019,7 +3019,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  color: #F2F0E5;
+  color: #ffffff;
 }
 
 .admin-live-hero-overlay h3 {
@@ -3048,9 +3048,9 @@
 }
 
 .admin-live-hero-overlay .admin-preview-badge {
-  color: #F2F0E5;
-  background: rgba(242, 240, 229, 0.14);
-  border-color: rgba(242, 240, 229, 0.35);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .admin-mode-switch {
@@ -3083,12 +3083,12 @@
 
 .admin-mode-card.active {
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   border-color: #111111;
 }
 
 .admin-mode-card.active span {
-  color: rgba(242, 240, 229, 0.78);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .admin-media-box {
@@ -3188,7 +3188,7 @@
   top: 10px;
   left: 10px;
   background: rgba(17, 17, 17, 0.82);
-  color: #F2F0E5;
+  color: #ffffff;
   padding: 3px 9px;
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -3358,7 +3358,7 @@
 
 .admin-btn-primary {
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
 }
 
 .admin-btn-primary:hover {
@@ -3420,7 +3420,7 @@
 
 .admin-pill.active {
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   border-color: #111111;
 }
 
@@ -3475,7 +3475,7 @@
 
 .admin-list-card.active {
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   border-color: #111111;
 }
 
@@ -3571,7 +3571,7 @@
   align-items: center;
   gap: 6px;
   background: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   padding: 5px 10px;
   font-size: 0.8rem;
 }
@@ -3580,7 +3580,7 @@
   appearance: none;
   border: none;
   background: transparent;
-  color: #F2F0E5;
+  color: #ffffff;
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
@@ -4062,7 +4062,7 @@
   max-width: 540px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--color-warm-ivory, #F2F0E5);
+  background: var(--color-warm-ivory, #ffffff);
   color: #111111;
   border: 1px solid rgba(17, 17, 17, 0.22);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
@@ -4901,7 +4901,7 @@
 
 .navbar-search-chip:hover {
   background-color: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   border-color: #111111;
 }
 
@@ -4980,7 +4980,7 @@
   padding: 12px 14px;
   text-align: left;
   background-color: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -5024,7 +5024,7 @@
   top: var(--header-height);
   left: 0;
   right: 0;
-  background-color: #F2F0E5;
+  background-color: #ffffff;
   border-bottom: 1px solid rgba(17, 17, 17, 0.16);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
   padding: 12px var(--page-padding) 16px;
@@ -5059,7 +5059,7 @@
 .navbar-search-drawer-go {
   padding: 7px 14px;
   background-color: #111111;
-  color: #F2F0E5;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -5099,7 +5099,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background-color: rgba(242, 240, 229, 0.96);
+  background-color: rgba(255, 255, 255, 0.96);
   color: #111111;
   border: 1px solid rgba(180, 154, 112, 0.65);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
