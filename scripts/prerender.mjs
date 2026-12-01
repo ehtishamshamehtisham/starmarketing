@@ -7,17 +7,18 @@ const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 
-const collections = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "src/data/collections.json"), "utf8")
-).collections.filter((c) => c.status === "published");
+const readJson = (relPath) =>
+  JSON.parse(fs.readFileSync(path.join(rootDir, relPath), "utf8").replace(/^\uFEFF/, ""));
 
-const products = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "src/data/products.json"), "utf8")
-).products.filter((p) => p.status === "published");
-
-const siteConfig = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "src/data/siteConfig.json"), "utf8")
+const collections = readJson("src/data/collections.json").collections.filter(
+  (c) => c.status === "published"
 );
+
+const products = readJson("src/data/products.json").products.filter(
+  (p) => p.status === "published"
+);
+
+const siteConfig = readJson("src/data/siteConfig.json");
 
 const routes = [
   "/",
