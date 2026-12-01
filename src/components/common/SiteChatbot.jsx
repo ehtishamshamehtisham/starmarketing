@@ -43,12 +43,12 @@ function BotAvatar({ size = 28 }) {
         rx="9.5"
         fill="#FFFFFF"
       />
-      <rect x="10" y="14" width="16" height="8.5" rx="4.25" fill="#1E1C18" />
-      <circle cx="14.5" cy="18.2" r="1.7" fill="#E8C684" />
-      <circle cx="21.5" cy="18.2" r="1.7" fill="#E8C684" />
+      <rect x="10" y="14" width="16" height="8.5" rx="4.25" fill="#111111" />
+      <circle cx="14.5" cy="18.2" r="1.7" fill="#FFFFFF" />
+      <circle cx="21.5" cy="18.2" r="1.7" fill="#FFFFFF" />
       <path
         d="M14.5 24.8C15.5 25.7 16.7 26.1 18 26.1C19.3 26.1 20.5 25.7 21.5 24.8"
-        stroke="#856B40"
+        stroke="#111111"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
