@@ -8,10 +8,11 @@
       "status": "published",
       "isPlaceholder": false,
       "eyebrow": "Collection 01 · Airflow Architecture",
-      "description": "Sculpted ceiling fans curated for quiet presence, balanced airflow, and refined residential interiors.",
+      "description": "Sculpted ceiling fans, BLDC remote models, and room ventilation fans curated for quiet presence, balanced airflow, and refined residential interiors.",
       "heroImage": "/images/ceiling-fans/ceiling-fan-main.jpg",
       "featuredProductId": "ceiling-fan",
-      "productIds": ["ceiling-fan", "bldc-ceiling-fan"]
+      "productCategories": ["ceiling-fans", "fans-air"],
+      "productIds": ["ceiling-fan", "bldc-ceiling-fan", "bldc-table-fan", "exhaust-fan", "pedestal-fan", "wall-fan"]
     },
     {
       "id": "tube-lights",
@@ -21,10 +22,21 @@
       "status": "published",
       "isPlaceholder": false,
       "eyebrow": "Collection 02 · Linear Illumination",
-      "description": "Architectural linear LED tube lighting designed for clean ceiling lines and controlled everyday illumination.",
+      "description": "Architectural linear LED tube lighting, recessed ceiling panels, strip profiles, and outdoor flood luminaires designed for clean lines and dependable illumination.",
       "heroImage": "/images/tube-lights/tube-light-main.jpg",
       "featuredProductId": "led-tube-light",
-      "productIds": ["led-tube-light"]
+      "productCategories": ["led-lighting", "tube-lights"],
+      "productIds": [
+        "led-tube-light",
+        "led-batten-light",
+        "led-panel-light",
+        "square-led-light",
+        "led-bulb",
+        "led-strip-light",
+        "led-flood-light",
+        "street-light",
+        "rechargeable-emergency-light"
+      ]
     },
     {
       "id": "decorative-lighting",
@@ -34,10 +46,11 @@
       "status": "published",
       "isPlaceholder": false,
       "eyebrow": "Collection 03 · Statement Luminaires",
-      "description": "Suspended ring chandeliers and statement fixtures composed to anchor dining rooms, foyers, and lounges.",
+      "description": "Suspended ring chandeliers and staggered brass drop-cylinder pendant fixtures composed to anchor dining rooms, foyers, and lounges.",
       "heroImage": "/images/decorative-lighting/decorative-lighting-main.jpg",
       "featuredProductId": "decorative-ceiling-light",
-      "productIds": ["decorative-ceiling-light"]
+      "productCategories": ["decorative-lighting"],
+      "productIds": ["decorative-ceiling-light", "decorative-pendant-light"]
     },
     {
       "id": "home-appliances",
@@ -47,10 +60,19 @@
       "status": "published",
       "isPlaceholder": false,
       "eyebrow": "Collection 04 · Everyday Comfort",
-      "description": "Selected household climate and air-care appliances pairing restrained form with dependable daily function.",
+      "description": "Selected kitchen and household electrical appliances pairing restrained form with dependable daily function.",
       "heroImage": "/images/home-appliances/home-appliance-main.jpg",
       "featuredProductId": "mixer-grinder",
-      "productIds": ["mixer-grinder", "induction-cooktop", "voltage-stabilizer", "electric-kettle", "room-heater"]
+      "productCategories": ["home-appliances"],
+      "productIds": [
+        "mixer-grinder",
+        "induction-cooktop",
+        "electric-rice-cooker",
+        "stainless-electric-rice-cooker",
+        "electric-kettle",
+        "voltage-stabilizer",
+        "room-heater"
+      ]
     }
   ]
 }

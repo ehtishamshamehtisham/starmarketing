@@ -1,4 +1,4 @@
-import { getCollectionFaqs, getHomeFaqs, getProductFaqs } from "../data/faqData.js";
+import { getAboutFaqs, getBrandFaqs, getCollectionFaqs, getHomeFaqs, getProductFaqs } from "../data/faqData.js";
 
 function toAbsUrl(baseUrl, assetPath) {
   if (!assetPath) return `${baseUrl}/images/hero-slides/star-marketing-hero-fan.jpg`;
@@ -6,10 +6,26 @@ function toAbsUrl(baseUrl, assetPath) {
   return `${baseUrl}${assetPath.startsWith("/") ? assetPath : `/${assetPath}`}`;
 }
 
-function buildCoreEntities(baseUrl, siteConfig) {
+function buildCoreEntities(baseUrl, siteConfig, reviewsData) {
   const sameAs = [siteConfig.social?.instagram, siteConfig.social?.facebook].filter(Boolean);
   const localBusinessId = `${baseUrl}/#localbusiness`;
   const websiteId = `${baseUrl}/#website`;
+  const verifiedReviews =
+    reviewsData && !reviewsData.isPlaceholder && Array.isArray(reviewsData.reviews)
+      ? reviewsData.reviews.map((rev) => ({
+          "@type": "Review",
+          author: {
+            "@type": "Person",
+            name: rev.author
+          },
+          reviewRating: {
+            "@type": "Rating",
+            ratingValue: rev.rating,
+            bestRating: 5
+          },
+          reviewBody: rev.quote
+        }))
+      : null;
 
   return [
     {
@@ -38,7 +54,8 @@ function buildCoreEntities(baseUrl, siteConfig) {
         { "@type": "City", name: "Hyderabad" },
         { "@type": "State", name: "Telangana" }
       ],
-      sameAs
+      sameAs,
+      ...(verifiedReviews && verifiedReviews.length ? { review: verifiedReviews } : {})
     },
     {
       "@type": "WebSite",
@@ -86,13 +103,14 @@ export function getRouteSeo({
   siteConfig,
   collections = [],
   products = [],
-  brands = []
+  brands = [],
+  reviewsData = null
 }) {
   const baseUrl = String(siteConfig?.brand?.website || "https://starmarketinghyd.com").replace(/\/+$/, "");
   const clean = pathname === "/" ? "/" : String(pathname || "/").replace(/\/+$/, "");
   const canonical = `${baseUrl}${clean === "/" ? "/" : clean}`;
   const defaultImage = `${baseUrl}/images/hero-slides/star-marketing-hero-fan.jpg`;
-  const coreEntities = buildCoreEntities(baseUrl, siteConfig);
+  const coreEntities = buildCoreEntities(baseUrl, siteConfig, reviewsData);
 
   if (clean === "/") {
     const faqs = getHomeFaqs(siteConfig);
@@ -163,7 +181,14 @@ export function getRouteSeo({
     const slug = clean.replace("/collections/", "");
     const col = collections.find((c) => c.slug === slug && c.status === "published");
     if (col) {
-      const colProducts = products.filter((p) => p.status === "published" && p.category === col.id);
+      const colProducts = products.filter((p) => {
+        if (p.status !== "published") return false;
+        if (Array.isArray(col.productCategories) && col.productCategories.includes(p.category)) {
+          return true;
+        }
+        if (p.category === col.id) return true;
+        return Array.isArray(col.productIds) && col.productIds.includes(p.id);
+      });
       const colBrandNames = Array.from(
         new Set(
           colProducts.flatMap((p) =>
@@ -349,6 +374,16 @@ export function getRouteSeo({
     const slug = clean.replace("/brands/", "");
     const brand = brands.find((b) => b.slug === slug || b.id === slug);
     if (brand) {
+      const brandProds = products.filter(
+        (p) =>
+          p.status === "published" &&
+          (p.brandId === brand.id ||
+            (Array.isArray(p.brandIds) && p.brandIds.includes(brand.id)) ||
+            String(p.manufacturer || "")
+              .toLowerCase()
+              .includes(brand.name.toLowerCase()))
+      );
+      const brandFaqs = getBrandFaqs(brand, brandProds, siteConfig);
       return {
         title: `${brand.name} Authorised Dealer in Hyderabad | Star Marketing`,
         description: `${brand.summary} Explore ${brand.name} products and specifications at Star Marketing, Troop Bazaar, Koti, Hyderabad.`,
@@ -375,7 +410,8 @@ export function getRouteSeo({
                 name: brand.name,
                 url: canonical
               }
-            }
+            },
+            buildFaqNode(brandFaqs)
           ]
         }
       };
@@ -383,6 +419,7 @@ export function getRouteSeo({
   }
 
   if (clean === "/about") {
+    const aboutFaqs = getAboutFaqs(siteConfig, brands);
     return {
       title: "About Star Marketing — Troop Bazaar, Koti, Hyderabad Showroom",
       description:
@@ -404,7 +441,8 @@ export function getRouteSeo({
             url: canonical,
             name: "About Star Marketing Hyderabad",
             mainEntity: { "@id": `${baseUrl}/#localbusiness` }
-          }
+          },
+          buildFaqNode(aboutFaqs)
         ]
       }
     };

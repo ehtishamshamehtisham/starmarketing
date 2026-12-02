@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import collectionsData from "../data/collections.json";
 import productsData from "../data/products.json";
 import brandsData from "../data/brands.json";
+import reviewsData from "../data/reviews.json";
 import siteConfig from "../data/siteConfig.json";
 import { getBrandIdsForProduct } from "./brandCatalog";
 import { getRouteSeo } from "./seoSchemas";
@@ -17,7 +18,8 @@ export function getRouteMeta(pathname) {
     siteConfig,
     collections: collectionsData.collections,
     products: enrichedProducts,
-    brands: brandsData.brands
+    brands: brandsData.brands,
+    reviewsData
   });
 }
 

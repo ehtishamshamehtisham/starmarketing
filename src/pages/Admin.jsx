@@ -28,8 +28,12 @@ const HOME_SUBSECTIONS = [
 
 const PRODUCT_CATEGORIES = [
   { id: "ceiling-fans", label: "Ceiling Fans" },
+  { id: "fans-air", label: "Fans & Ventilation" },
   { id: "led-lighting", label: "LED Lighting" },
+  { id: "decorative-lighting", label: "Decorative Lighting" },
   { id: "modular-switches", label: "Modular Switches" },
+  { id: "switchgear", label: "Switchgear & Protection" },
+  { id: "electrical-accessories", label: "Wiring & Accessories" },
   { id: "home-appliances", label: "Home Appliances" },
 ];
 

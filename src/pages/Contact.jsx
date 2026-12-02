@@ -21,7 +21,25 @@ export default function Contact() {
     category: "Ceiling Fans",
     message: ""
   });
+  const [formError, setFormError] = useState("");
   const [lastSubmitted, setLastSubmitted] = useState(null);
+
+  const presetCategories = [
+    "Ceiling Fans",
+    "Fans & Ventilation",
+    "LED Lighting",
+    "Decorative Lighting",
+    "Modular Switches",
+    "Switchgear & Protection",
+    "Wiring & Accessories",
+    "Home Appliances",
+    "Wholesale & Project Supply",
+    "General"
+  ];
+  const categoryOptions =
+    formState.category && !presetCategories.includes(formState.category)
+      ? [formState.category, ...presetCategories]
+      : presetCategories;
 
   useEffect(() => {
     const params = new URLSearchParams(search);
@@ -57,7 +75,32 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const saved = addEnquiry(formState);
+    const cleanName = formState.name.trim();
+    const cleanPhone = formState.phone.trim();
+    const cleanEmail = formState.email.trim();
+    const cleanMessage = formState.message.trim();
+
+    if (cleanName.length < 2) {
+      setFormError("Please enter your full name.");
+      return;
+    }
+    if (cleanPhone.replace(/\D+/g, "").length < 7) {
+      setFormError("Please enter a valid contact phone or WhatsApp number.");
+      return;
+    }
+    if (cleanMessage.length < 3) {
+      setFormError("Please enter your product or enquiry details.");
+      return;
+    }
+
+    setFormError("");
+    const saved = addEnquiry({
+      name: cleanName,
+      phone: cleanPhone,
+      email: cleanEmail,
+      category: formState.category || "General",
+      message: cleanMessage
+    });
     setLastSubmitted(saved);
     setFormState({
       name: "",
@@ -221,10 +264,11 @@ export default function Contact() {
                     value={formState.category}
                     onChange={(e) => setFormState({ ...formState, category: e.target.value })}
                   >
-                    <option value="Ceiling Fans">Ceiling Fans</option>
-                    <option value="Tube Lights">Tube Lights</option>
-                    <option value="Decorative Lighting">Decorative Lighting</option>
-                    <option value="Home Appliances">Home Appliances</option>
+                    {categoryOptions.map((catOption) => (
+                      <option key={catOption} value={catOption}>
+                        {catOption}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -240,6 +284,12 @@ export default function Contact() {
                     placeholder="Tell us about your requirements..."
                   />
                 </div>
+
+                {formError ? (
+                  <p role="alert" style={{ color: "#b91c1c", fontSize: "13.5px", margin: "4px 0 0" }}>
+                    {formError}
+                  </p>
+                ) : null}
 
                 <div style={{ marginTop: "12px" }}>
                   <Button type="submit" arrow="↗">

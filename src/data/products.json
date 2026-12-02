@@ -45,8 +45,8 @@
       ],
       "specifications": {
         "power": null,
-        "motor": null,
-        "bladeSize": null,
+        "motor": "Copper-wound high-torque induction motor",
+        "bladeSize": "1200 mm",
         "dimensions": null,
         "material": "Metallic housing with moisture-resistant finished blades",
         "voltage": null,
@@ -118,13 +118,13 @@
         }
       ],
       "specifications": {
-        "power": null,
-        "motor": null,
+        "power": "28W – 35W",
+        "motor": "Brushless DC (BLDC) motor",
         "bladeSize": null,
         "dimensions": null,
         "material": "Slim BLDC hub with sculpted composite blades",
         "voltage": null,
-        "speed": null
+        "speed": "RF/IR remote control with timer & boost mode"
       },
       "warranty": {
         "duration": null,
@@ -192,13 +192,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "6W – 22W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Powder-coated aluminum rim & polycarbonate diffuser",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "mounting": "Recessed ceiling"
       },
       "warranty": {
         "duration": null,
@@ -266,13 +267,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "8W – 18W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Die-cast rim with frosted diffuser lens",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "mounting": "Recessed & surface ceiling"
       },
       "warranty": {
         "duration": null,
@@ -346,7 +348,8 @@
         "dimensions": null,
         "material": "Flame-retardant polycarbonate with metallic inner bezel",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "6A / 10A / 16A / 20A"
       },
       "warranty": {
         "duration": null,
@@ -414,13 +417,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "500W – 750W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "ABS body with food-grade stainless steel jars",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "capacity": "3 stainless steel jars (wet & dry grinding)"
       },
       "warranty": {
         "duration": null,
@@ -481,13 +485,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "1600W – 2000W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Micro-crystal glass surface with cool-touch body",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "Auto voltage protection with preset menus"
       },
       "warranty": {
         "duration": null,
@@ -555,10 +560,10 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "20W – 22W",
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "4 ft T8 linear profile",
         "material": "Anodized aluminum body with optical polycarbonate diffuser",
         "voltage": null,
         "speed": null
@@ -585,8 +590,8 @@
       "isPlaceholder": false,
       "name": "Decorative Ceiling Light",
       "displayName": "Decorative Ceiling Light",
-      "category": "led-lighting",
-      "categoryLabel": "LED Lighting",
+      "category": "decorative-lighting",
+      "categoryLabel": "Decorative Lighting",
       "tagline": "Multi-ring champagne LED ceiling chandelier crafted for warm living spaces.",
       "description": "Multi-ring brushed champagne-gold LED ceiling chandeliers with warm 3000K acrylic diffusers curated across Goldmedal Aurelia, GM Lumina, Philips Decorative, and Havells architectural collections.",
       "manufacturer": "Goldmedal · GM · Philips · Havells",
@@ -628,7 +633,9 @@
         "dimensions": null,
         "material": "Brushed metallic rings with frosted diffuser",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "colorTemp": "Warm 3000K",
+        "mounting": "Suspended multi-ring ceiling chandelier"
       },
       "warranty": {
         "duration": null,
@@ -702,7 +709,8 @@
         "dimensions": null,
         "material": "Toughened glass / brushed metallic frame & flame-retardant rockers",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "mounting": "Glass / brushed metallic plate with LED locators"
       },
       "warranty": {
         "duration": null,
@@ -726,8 +734,8 @@
       "isPlaceholder": false,
       "name": "Decorative Pendant Light",
       "displayName": "Decorative Pendant Light",
-      "category": "led-lighting",
-      "categoryLabel": "LED Lighting",
+      "category": "decorative-lighting",
+      "categoryLabel": "Decorative Lighting",
       "tagline": "Drop-cylinder decorative pendant lights with brushed brass accents for modern dining.",
       "description": "Staggered matte black and brushed brass drop-cylinder hanging pendant luminaires for dining islands and counters, curated from Goldmedal Verona, GM Arc, Philips Decorative, and Havells ranges.",
       "manufacturer": "Goldmedal · GM · Philips · Havells",
@@ -769,7 +777,8 @@
         "dimensions": null,
         "material": "Anodized metal tubes with brushed brass-tone collars",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "mounting": "Suspended staggered drop-cylinder pendant"
       },
       "warranty": {
         "duration": null,
@@ -854,7 +863,7 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "2M to 18M modular frame sizes",
         "material": "Beveled toughened glass cover plate with chrome inner frame",
         "voltage": null,
         "speed": null
@@ -931,7 +940,8 @@
         "dimensions": null,
         "material": "UV-stabilized matte polycarbonate frame",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "6A / 16A shuttered 5-pin socket"
       },
       "warranty": {
         "duration": null,
@@ -994,11 +1004,11 @@
       "specifications": {
         "power": null,
         "motor": null,
-        "bladeSize": null,
+        "bladeSize": "400 mm",
         "dimensions": null,
         "material": "ABS housing with fine-mesh protective guard",
         "voltage": null,
-        "speed": null
+        "speed": "Multi-speed push control"
       },
       "warranty": {
         "duration": null,
@@ -1062,7 +1072,7 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "150 mm / 200 mm / 250 mm",
         "material": "Rust-proof polymer frame & precision-balanced blades",
         "voltage": null,
         "speed": null
@@ -1128,11 +1138,13 @@
       "specifications": {
         "power": null,
         "motor": null,
-        "bladeSize": null,
+        "bladeSize": "400 mm",
         "dimensions": null,
         "material": "Powder-coated metal guard & telescopic column",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "Thermal overload protection",
+        "mounting": "Height-adjustable oscillating telescopic stand"
       },
       "warranty": {
         "duration": null,
@@ -1195,11 +1207,11 @@
       "specifications": {
         "power": null,
         "motor": null,
-        "bladeSize": null,
+        "bladeSize": "400 mm",
         "dimensions": null,
         "material": "Reinforced wall mount with powder-coated safety guard",
         "voltage": null,
-        "speed": null
+        "speed": "Oscillating pull-cord control"
       },
       "warranty": {
         "duration": null,
@@ -1260,13 +1272,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "20W – 24W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Extruded aluminum spine with polycarbonate diffuser",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "colorTemp": "3000K / 4000K / 6500K"
       },
       "warranty": {
         "duration": null,
@@ -1330,10 +1343,11 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "1M / 2M modular unit",
         "material": "Flame-retardant polycarbonate module with metallic trim",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "Dual USB-A & USB-C with surge protection"
       },
       "warranty": {
         "duration": null,
@@ -1400,7 +1414,9 @@
         "dimensions": null,
         "material": "ABS cabinet with toughened dark front display panel",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "capacity": "1.5–2 Ton AC, Refrigerator & Smart TV models",
+        "protection": "Automatic digital voltage regulation"
       },
       "warranty": {
         "duration": null,
@@ -1461,13 +1477,15 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "1500W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Food-grade brushed stainless steel with cool-touch handle",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "capacity": "1.5L – 1.8L",
+        "protection": "360-degree swivel base with auto boil cut-off"
       },
       "warranty": {
         "duration": null,
@@ -1528,13 +1546,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "800W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Heat-resistant polymer & metallic safety mesh guard",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "Dual-rod quartz & fan heater with tip-over safety cut-off"
       },
       "warranty": {
         "duration": null,
@@ -1598,10 +1617,10 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "2M module",
         "material": "Flame-retardant polycarbonate module with brushed metallic collar",
         "voltage": null,
-        "speed": null
+        "speed": "Hum-free 4-step / 5-step rotary"
       },
       "warranty": {
         "duration": null,
@@ -1668,7 +1687,8 @@
         "dimensions": null,
         "material": "ABS matte housing with polycarbonate diffuser & folding carry handle",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "Automatic power-cut activation with lithium/SMF battery backup"
       },
       "warranty": {
         "duration": null,
@@ -1729,13 +1749,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "7W – 23W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Thermal polycarbonate body with B22/E27 metallic pin cap",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "4kV surge protection (B22 / E27 base)"
       },
       "warranty": {
         "duration": null,
@@ -1799,10 +1820,10 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "1M / 2M module",
         "material": "Flame-retardant polycarbonate module with precision rotary knob",
         "voltage": null,
-        "speed": null
+        "speed": "5-step rotary control (0–5)"
       },
       "warranty": {
         "duration": null,
@@ -1826,8 +1847,8 @@
       "isPlaceholder": false,
       "name": "Cable & Electrical Wire",
       "displayName": "Cable & Electrical Wire",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "electrical-accessories",
+      "categoryLabel": "Wiring & Accessories",
       "tagline": "FR / FRLS multi-strand pure copper building wires for safe residential and project cabling.",
       "description": "ISI-certified 90m coils of FR / FRLS multi-strand pure electrolytic copper building wires (1.0, 1.5, 2.5, 4.0 & 6.0 sq.mm) across Havells Life Line Plus, Anchor Advance, V-Guard, and Goldmedal.",
       "manufacturer": "Havells · Anchor · V-Guard · Goldmedal",
@@ -1866,10 +1887,11 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "90m coils · 1.0 / 1.5 / 2.5 / 4.0 / 6.0 sq.mm",
         "material": "Annealed multi-strand copper conductor with FR/FRLS PVC insulation",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "ISI-certified FR / FRLS insulation"
       },
       "warranty": {
         "duration": null,
@@ -1893,8 +1915,8 @@
       "isPlaceholder": false,
       "name": "Plug Top (3-Pin Plug)",
       "displayName": "Plug Top (3-Pin Plug)",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "electrical-accessories",
+      "categoryLabel": "Wiring & Accessories",
       "tagline": "Heavy-duty 6A & 16A 3-pin electrical plug top with solid brass pins and cord grip.",
       "description": "Heavy-duty 6A and 16A unbreakable polycarbonate 3-pin electrical plug tops with solid brass pins and cord clamps from Anchor, Goldmedal, GM, and Penta.",
       "manufacturer": "Anchor · Goldmedal · GM · Penta",
@@ -1936,7 +1958,8 @@
         "dimensions": null,
         "material": "Unbreakable polycarbonate shell with solid brass pins",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "6A / 16A"
       },
       "warranty": {
         "duration": null,
@@ -1960,8 +1983,8 @@
       "isPlaceholder": false,
       "name": "Fan Capacitor",
       "displayName": "Fan Capacitor",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "electrical-accessories",
+      "categoryLabel": "Wiring & Accessories",
       "tagline": "Self-healing metallized polypropylene ceiling fan motor run capacitor (2.25uF / 2.5uF / 3.15uF).",
       "description": "Self-healing metallized polypropylene (MPP) AC ceiling fan motor run capacitors in 2.25uF, 2.5uF, and 3.15uF 440V ratings compatible with Crompton, Havells, Orient, Usha, and Anchor fans.",
       "manufacturer": "Crompton · Havells · Anchor · Orient",
@@ -2002,8 +2025,9 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Flame-retardant cylinder casing with pre-stripped copper leads",
-        "voltage": null,
-        "speed": null
+        "voltage": "440V AC",
+        "speed": null,
+        "capacity": "2.25uF / 2.5uF / 3.15uF MPP"
       },
       "warranty": {
         "duration": null,
@@ -2067,10 +2091,12 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "5m coil (120 LED/m)",
         "material": "Dual-layer copper PCB with silicone diffuser sleeve",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool",
+        "protection": "IP65 flexible silicone"
       },
       "warranty": {
         "duration": null,
@@ -2131,13 +2157,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "30W – 200W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Pressure die-cast aluminum body with toughened clear glass",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "IP66 outdoor weatherproof · 4kV–10kV surge"
       },
       "warranty": {
         "duration": null,
@@ -2198,13 +2225,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "24W – 90W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Die-cast aluminum housing with polycarbonate multi-lens cover",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "IP66 pole-mount outdoor optics"
       },
       "warranty": {
         "duration": null,
@@ -2228,8 +2256,8 @@
       "isPlaceholder": false,
       "name": "Extension Board",
       "displayName": "Extension Board",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "electrical-accessories",
+      "categoryLabel": "Wiring & Accessories",
       "tagline": "Heavy-duty multi-socket power extension board with individual rocker switches and cord.",
       "description": "Heavy-duty 4-socket and 6-socket individual-switch universal power extension boards with 2m-5m copper cords across Goldmedal Curve 205104, GM 3060, Anchor, and V-Guard.",
       "manufacturer": "Goldmedal · GM · Anchor · V-Guard",
@@ -2268,7 +2296,7 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "4-socket & 6-socket with 2m–5m copper cord",
         "material": "Heat-resistant polycarbonate body with heavy-duty copper cord",
         "voltage": null,
         "speed": null
@@ -2295,8 +2323,8 @@
       "isPlaceholder": false,
       "name": "Spike Guard",
       "displayName": "Spike Guard",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "electrical-accessories",
+      "categoryLabel": "Wiring & Accessories",
       "tagline": "Surge-protected multi-socket spike guard with master reset breaker for electronics.",
       "description": "MOV surge-protected 4-way and 6-way multi-socket spike buster strips with master reset rocker and thermal overload fuse from Goldmedal i-Strip, GM 3061, Anchor, and Havells.",
       "manufacturer": "Goldmedal · GM · Anchor · Havells",
@@ -2335,10 +2363,11 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "4-way & 6-way multi-socket strip",
         "material": "Fire-retardant ABS housing with brass socket bars & MOV protection",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "protection": "MOV surge protection & thermal overload fuse"
       },
       "warranty": {
         "duration": null,
@@ -2362,8 +2391,8 @@
       "isPlaceholder": false,
       "name": "MCB (Miniature Circuit Breaker)",
       "displayName": "MCB (Miniature Circuit Breaker)",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
       "tagline": "B & C-curve miniature circuit breaker switchgear (SP / DP / FP) for overload & short-circuit safety.",
       "description": "ISI-certified 10kA B & C-curve DIN-rail Miniature Circuit Breakers (SP, DP, TPN, FP & RCCB from 6A to 63A) stocked across Havells Euro-II, Anchor Uno, Goldmedal Trio, and V-Guard.",
       "manufacturer": "Havells · Anchor · Goldmedal · V-Guard",
@@ -2405,7 +2434,9 @@
         "dimensions": null,
         "material": "Flame-retardant thermoset housing with silver-graphite contacts",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "6A – 63A (SP, DP, TPN, FP & RCCB) · 10kA",
+        "mounting": "ISI-certified B & C-curve DIN-rail"
       },
       "warranty": {
         "duration": null,
@@ -2429,8 +2460,8 @@
       "isPlaceholder": false,
       "name": "Compact 3-Pole MCCB",
       "displayName": "Compact 3-Pole MCCB",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
       "tagline": "Three-pole molded case circuit breaker engineered for high-capacity feeder and commercial distribution.",
       "description": "3-pole Molded Case Circuit Breakers (63A to 250A, 25kA-36kA) for commercial main panels and heavy feeders across Havells Loadline & G-Frame, Anchor, Luminous, and V-Guard switchgear.",
       "manufacturer": "Havells · Anchor · Luminous · V-Guard",
@@ -2472,7 +2503,8 @@
         "dimensions": null,
         "material": "Flame-retardant thermoset molded housing with copper-alloy terminals",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "63A – 250A · 3-Pole · 25kA–36kA"
       },
       "warranty": {
         "duration": null,
@@ -2496,8 +2528,8 @@
       "isPlaceholder": false,
       "name": "4-Pole DIN-Rail Isolator",
       "displayName": "4-Pole DIN-Rail Isolator",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
       "tagline": "63A 4-pole modular DIN-rail main isolator switch with linked crimson toggle bar and label window.",
       "description": "40A, 63A & 100A 4-pole DIN-rail modular main isolator switches for three-phase plus neutral safe disconnection across Havells Euro-II, Anchor Uno, Goldmedal Trio, and GM.",
       "manufacturer": "Havells · Anchor · Goldmedal · GM",
@@ -2539,7 +2571,9 @@
         "dimensions": null,
         "material": "Polycarbonate modular casing with galvanized steel DIN clip",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "40A / 63A / 100A · 4-Pole",
+        "mounting": "DIN-rail three-phase + neutral isolator"
       },
       "warranty": {
         "duration": null,
@@ -2563,8 +2597,8 @@
       "isPlaceholder": false,
       "name": "Single-Pole MCB (1P)",
       "displayName": "Single-Pole MCB (1P)",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
       "tagline": "Slim 1-module DIN-rail single-pole miniature circuit breaker for lighting and sub-circuit protection.",
       "description": "Single-module (1M) 6A to 40A C-curve 1-pole DIN-rail MCBs for lighting, AC, and socket branch circuits across Havells Euro-II, Anchor Uno, Goldmedal Trio, and Anchor Penta.",
       "manufacturer": "Havells · Anchor · Goldmedal · Penta",
@@ -2606,7 +2640,9 @@
         "dimensions": null,
         "material": "Flame-retardant polycarbonate housing with steel DIN-rail clip",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "6A – 40A · Single-Pole (1M)",
+        "mounting": "C-curve DIN-rail"
       },
       "warranty": {
         "duration": null,
@@ -2630,8 +2666,8 @@
       "isPlaceholder": false,
       "name": "Four-Pole MCB (4P)",
       "displayName": "Four-Pole MCB (4P)",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
       "tagline": "4-module three-phase & neutral DIN-rail miniature circuit breaker with linked charcoal toggle bar.",
       "description": "4-module three-phase & neutral (4P / TPN) DIN-rail MCBs (20A to 63A, 10kA) with linked crossbar tripping across Havells Euro-II, Anchor Uno, Goldmedal Trio, and V-Guard.",
       "manufacturer": "Havells · Anchor · Goldmedal · V-Guard",
@@ -2670,10 +2706,11 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "4-module DIN-rail",
         "material": "Flame-retardant polycarbonate 4M housing with brass screw terminals",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "20A – 63A · Four-Pole (4P/TPN) · 10kA"
       },
       "warranty": {
         "duration": null,
@@ -2697,8 +2734,8 @@
       "isPlaceholder": false,
       "name": "Heavy-Frame Industrial MCCB",
       "displayName": "Heavy-Frame Industrial MCCB",
-      "category": "modular-switches",
-      "categoryLabel": "Modular Switches",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
       "tagline": "High-frame molded case circuit breaker with lower trip inspection window and push-to-trip safety button.",
       "description": "High-frame 250A to 630A industrial Molded Case Circuit Breakers with recessed cable tunnels, trip inspection window, and push-to-trip button from Havells Loadline, Anchor, and Luminous.",
       "manufacturer": "Havells · Anchor · Luminous · V-Guard",
@@ -2740,7 +2777,8 @@
         "dimensions": null,
         "material": "Heavy-duty thermoset industrial enclosure with recessed cable tunnels",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "currentRating": "250A – 630A industrial MCCB"
       },
       "warranty": {
         "duration": null,
@@ -2807,7 +2845,9 @@
         "dimensions": null,
         "material": "Powder-coated pearl-white drum housing with close-fit stainless lid",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "capacity": "1.8L / 2.2L",
+        "protection": "Automatic cook & keep-warm indicator"
       },
       "warranty": {
         "duration": null,
@@ -2874,7 +2914,9 @@
         "dimensions": null,
         "material": "Brushed stainless steel body with tempered glass lid",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "capacity": "1.8L / 2.2L / 2.8L",
+        "protection": "Automatic cook & keep-warm mode"
       },
       "warranty": {
         "duration": null,

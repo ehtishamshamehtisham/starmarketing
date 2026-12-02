@@ -4,10 +4,15 @@ const SPEC_LABELS = {
   power: "Power",
   motor: "Motor",
   bladeSize: "Blade Sweep",
-  dimensions: "Dimensions",
+  dimensions: "Dimensions / Sizes",
   material: "Material & Finish",
   voltage: "Voltage",
-  speed: "Speed Settings"
+  speed: "Speed Controls",
+  currentRating: "Current & Pole Rating",
+  capacity: "Capacity / Variants",
+  protection: "Safety & Protection",
+  mounting: "Mounting / Form Factor",
+  colorTemp: "Color Temperature"
 };
 
 export default function ProductSpecs({ product, brandNames = [] }) {

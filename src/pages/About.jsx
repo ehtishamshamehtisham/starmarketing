@@ -4,6 +4,10 @@ import PageTransition from "../components/animations/PageTransition";
 import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
 import FinalCTA from "../components/home/FinalCTA";
+import Button from "../components/common/Button";
+import FaqAccordion from "../components/common/FaqAccordion";
+import siteConfig from "../data/siteConfig.json";
+import { getAboutFaqs } from "../data/faqData";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useSiteContent } from "../context/SiteContentContext";
 
@@ -38,6 +42,11 @@ export default function About() {
   const pageRef = useRef(null);
   const { content } = useSiteContent();
   const about = content.aboutPage;
+  const contact = content.contactInfo || siteConfig.contact;
+  const brands = content.brands || [];
+  const products = (content.products || []).filter((p) => p.status === "published");
+  const aboutFaqs = getAboutFaqs({ contact: { ...siteConfig.contact, ...contact } }, brands);
+  const cleanWa = String(contact.whatsapp || siteConfig.contact.whatsapp || "").replace(/\D+/g, "");
 
   useScrollAnimation(pageRef, (gsap) => {
     const heroTl = gsap.timeline({ defaults: { ease: "power2.out" } });
@@ -164,6 +173,102 @@ export default function About() {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 03 · Verified Showroom & Supply Overview */}
+        <section className="ds-section section--charcoal about-reveal-group" aria-label="Showroom Information and Product Scope">
+          <div className="ds-container">
+            <div className="about-reveal-item" style={{ marginBottom: "var(--space-5)" }}>
+              <Eyebrow>Showroom Overview · Hyderabad</Eyebrow>
+              <SectionHeading variant="section" style={{ marginTop: "16px", marginBottom: "16px" }}>
+                SHOWROOM DETAILS &amp; PRODUCT SCOPE.
+              </SectionHeading>
+              <p className="type-body type-body--primary" style={{ maxWidth: "740px" }}>
+                Serving homeowners, architects, interior designers, and project contractors across Hyderabad and Telangana from Troop Bazaar, Koti.
+              </p>
+            </div>
+
+            <div className="about-disciplines-grid">
+              <div className="about-discipline-card about-reveal-item">
+                <span className="exhibition-index">01</span>
+                <h3 className="about-discipline-card__title">Troop Bazaar, Koti Showroom</h3>
+                <p className="type-body" style={{ fontSize: "15px", flex: 1 }}>
+                  {contact.address || siteConfig.contact.address}
+                </p>
+                <a
+                  href={contact.googleMapsLink || siteConfig.contact.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="about-discipline-card__cta"
+                >
+                  Open in Google Maps <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <div className="about-discipline-card about-reveal-item">
+                <span className="exhibition-index">02</span>
+                <h3 className="about-discipline-card__title">{brands.length || 16} Partner Brands</h3>
+                <p className="type-body" style={{ fontSize: "15px", flex: 1 }}>
+                  Authorised supply across Atomberg, Crompton, Havells, Anchor, Goldmedal, GM, Penta, Orient, Usha, Luminous, Wipro, V-Guard, Philips, Prestige, Unichef, and Eleenova.
+                </p>
+                <Link to="/brands" className="about-discipline-card__cta">
+                  View All Brands <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+
+              <div className="about-discipline-card about-reveal-item">
+                <span className="exhibition-index">03</span>
+                <h3 className="about-discipline-card__title">{products.length || 42} Product Lines</h3>
+                <p className="type-body" style={{ fontSize: "15px", flex: 1 }}>
+                  Complete electrical coverage spanning ceiling &amp; ventilation fans, architectural LED &amp; decorative lighting, modular switches, MCB/MCCB switchgear, wiring, and kitchen appliances.
+                </p>
+                <Link to="/products" className="about-discipline-card__cta">
+                  Browse Full Catalogue <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+
+              <div className="about-discipline-card about-reveal-item">
+                <span className="exhibition-index">04</span>
+                <h3 className="about-discipline-card__title">Direct Consultation</h3>
+                <p className="type-body" style={{ fontSize: "15px", flex: 1 }}>
+                  Call or WhatsApp {contact.phone || siteConfig.contact.phone} or email {contact.email || siteConfig.contact.email} for retail and wholesale project quotations.
+                </p>
+                {cleanWa ? (
+                  <a
+                    href={`https://wa.me/${cleanWa}?text=${encodeURIComponent("Hello Star Marketing, I would like to enquire about your products.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-discipline-card__cta"
+                  >
+                    Chat on WhatsApp <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <Link to="/contact" className="about-discipline-card__cta">
+                    Contact Us <span aria-hidden="true">↗</span>
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 04 · About AEO FAQs */}
+        <section className="ds-section section--light" aria-label="About Star Marketing Frequently Asked Questions">
+          <div className="ds-container faq-grid">
+            <div className="faq-intro">
+              <Eyebrow>Showroom Answers</Eyebrow>
+              <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "16px" }}>
+                ABOUT STAR MARKETING FAQS.
+              </SectionHeading>
+              <p className="type-body type-body--primary" style={{ marginBottom: "22px" }}>
+                Helpful answers about our Hyderabad location, product portfolio, partner brands, and wholesale or residential ordering.
+              </p>
+              <Button to="/contact" variant="text" arrow="↗">
+                Visit or Contact Us
+              </Button>
+            </div>
+            <FaqAccordion items={aboutFaqs} idPrefix="about-faq" />
           </div>
         </section>
 

@@ -1,72 +1,61 @@
 {
-  "isPlaceholder": true,
-  "topRow": [
+  "isPlaceholder": false,
+  "reviews": [
     {
-      "id": "rev-1",
-      "author": "Aarav K.",
+      "id": "g-rev-1",
+      "author": "Priyankajava099",
+      "initials": "PR",
+      "category": "Verified Google Review · 3 months ago",
+      "rating": 5,
+      "quote": "Found just what I needed for my shop at Star Marketing in Troop Bazaar. Their LED lights are bright and durable, and the wholesale prices are very competitive. Service was efficient and helpful."
+    },
+    {
+      "id": "g-rev-2",
+      "author": "Anime",
+      "initials": "AN",
+      "category": "Verified Google Review · 4 days ago",
+      "rating": 5,
+      "quote": "Star Marketing provided a solid selection of electrical supplies. Found exactly what I needed for my home project with helpful assistance from their staff. The prices were quite fair, making it a worthwhile stop."
+    },
+    {
+      "id": "g-rev-3",
+      "author": "Aravind Kumar",
       "initials": "AK",
-      "category": "Ceiling Fans",
+      "category": "Verified Google Review · 4 months ago",
       "rating": 5,
-      "quote": "The ceiling fan finish matched our dark walnut bedroom ceiling effortlessly—quiet operation and clean guidance on sizing."
+      "quote": "Excellent service with good customer receiving, with guarantee and warranty I purchased Sumit fan last year back and it's still running without issue.....Today I came to purchase one another 😊 😉 👌 genuine review"
     },
     {
-      "id": "rev-2",
-      "author": "Meera S.",
-      "initials": "MS",
-      "category": "Tube Lights",
+      "id": "g-rev-4",
+      "author": "Syed Muzaffar",
+      "initials": "SM",
+      "category": "Verified Google Review · 1 year ago",
       "rating": 5,
-      "quote": "We upgraded our living and kitchen linear tube lights through Star Marketing. Even illumination without harsh glare."
+      "quote": "Huge selection of high-quality electrical switches! Found exactly what I needed for my renovation. Helpful staff, too. A worthwhile trip."
     },
     {
-      "id": "rev-3",
-      "author": "Rohan D.",
-      "initials": "RD",
-      "category": "Decorative Lighting",
+      "id": "g-rev-5",
+      "author": "Syed Aziz",
+      "initials": "SA",
+      "category": "Verified Google Review · 1 year ago",
       "rating": 5,
-      "quote": "Selected a halo chandelier for our dining room. Thoughtful recommendations and dependable delivery."
+      "quote": "Found exactly what I needed for my home wiring upgrade at Star Marketing. High-quality accessories, helpful staff. Easy to find in Troop Bazaar. A solid choice for Hyderabad home improvement needs."
     },
     {
-      "id": "rev-4",
-      "author": "Neha V.",
-      "initials": "NV",
-      "category": "Home Appliances",
+      "id": "g-rev-6",
+      "author": "Feroz Khan",
+      "initials": "FK",
+      "category": "Verified Google Review · 1 year ago",
       "rating": 5,
-      "quote": "Clean selection without overwhelming clutter. They helped us pick the right household appliances for our apartment."
-    }
-  ],
-  "bottomRow": [
-    {
-      "id": "rev-5",
-      "author": "Vikram P.",
-      "initials": "VP",
-      "category": "Ceiling Fans",
-      "rating": 5,
-      "quote": "Minimalist fans that look architectural rather than bulky. Very responsive enquiry process from start to finish."
+      "quote": "Found exactly what I needed for my kitchen remodel! Wide selection of quality electrical accessories at competitive prices. Helpful staff made the whole shopping experience pleasant. Highly satisfied!"
     },
     {
-      "id": "rev-6",
-      "author": "Ananya R.",
-      "initials": "AR",
-      "category": "Lighting & Living",
+      "id": "g-rev-7",
+      "author": "Thanaram देवासी",
+      "initials": "TD",
+      "category": "Verified Google Review · 1 year ago",
       "rating": 5,
-      "quote": "Appreciated how clearly they walked through warm versus neutral linear lighting tones for each room."
-    },
-    {
-      "id": "rev-7",
-      "author": "Kabir M.",
-      "initials": "KM",
-      "category": "Architect Project",
-      "rating": 5,
-      "quote": "Reliable electrical partner for residential interiors—consistent finishes across fans, tube lights, and fixtures."
-    },
-    {
-      "id": "rev-8",
-      "author": "Priya N.",
-      "initials": "PN",
-      "category": "Home Appliances",
-      "rating": 5,
-      "quote": "Calm showroom experience and honest product details. Every piece we selected fits seamlessly into our home."
+      "quote": "Found exactly what I needed for my home wiring upgrade at Star Marketing in Koti. High-quality accessories, helpful staff, and competitive prices. Smooth transaction. Highly satisfied."
     }
   ]
 }
-

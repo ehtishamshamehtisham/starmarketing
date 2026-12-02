@@ -50,7 +50,10 @@ export const BRAND_IDS_BY_CATEGORY = {
   "ceiling-fans": ["atomberg", "crompton", "havells", "orient", "usha", "luminous", "v-guard", "anchor"],
   "fans-air": ["atomberg", "crompton", "havells", "orient", "usha", "luminous", "v-guard", "anchor"],
   "led-lighting": ["philips", "wipro", "havells", "crompton", "orient", "goldmedal", "gm"],
+  "decorative-lighting": ["goldmedal", "gm", "philips", "wipro", "havells"],
   "modular-switches": ["anchor", "goldmedal", "gm", "penta", "havells", "wipro"],
+  switchgear: ["havells", "anchor", "goldmedal", "gm", "penta", "luminous", "v-guard"],
+  "electrical-accessories": ["havells", "anchor", "goldmedal", "gm", "penta", "v-guard", "crompton"],
   "home-appliances": ["crompton", "usha", "havells", "orient", "v-guard", "prestige", "unichef", "eleenova"]
 };
 

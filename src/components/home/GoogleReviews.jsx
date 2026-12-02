@@ -1,8 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import reviewsData from "../../data/reviews.json";
 import Eyebrow from "../common/Eyebrow";
 import SectionHeading from "../common/SectionHeading";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 function GoogleGIcon({ size = 20 }) {
   return (
@@ -59,76 +58,19 @@ function ReviewCard({ item }) {
   );
 }
 
-function ReviewRow({ items, direction }) {
-  const [offset, setOffset] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reducedMotion = useReducedMotion();
-  const rowRef = useRef(null);
-
-  const nudge = (delta) => {
-    setOffset((prev) => {
-      const next = prev + delta;
-      if (next > 360) return -360;
-      if (next < -360) return 360;
-      return next;
-    });
-  };
-
-  const trackClass =
-    direction === "rtl" ? "reviews-track reviews-track--rtl" : "reviews-track reviews-track--ltr";
-
-  return (
-    <div
-      ref={rowRef}
-      className={`reviews-row ${paused || reducedMotion ? "is-paused" : ""}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <button
-        type="button"
-        className="reviews-arrow reviews-arrow--prev"
-        onClick={() => nudge(240)}
-        aria-label="Slide reviews left"
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M19 12H5" />
-          <path d="M11 6l-6 6 6 6" />
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        className="reviews-arrow reviews-arrow--next"
-        onClick={() => nudge(-240)}
-        aria-label="Slide reviews right"
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 12h14" />
-          <path d="M13 6l6 6-6 6" />
-        </svg>
-      </button>
-
-      <div
-        className="reviews-nudge-wrap"
-        style={{ transform: `translateX(${offset}px)` }}
-      >
-        <div className={trackClass}>
-          {[0, 1].map((dupIndex) => (
-            <div key={dupIndex} className="reviews-group" aria-hidden={dupIndex === 1}>
-              {items.map((item) => (
-                <ReviewCard key={`${item.id}-${dupIndex}`} item={item} />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const GOOGLE_REVIEWS_URL = "https://share.google/i1sDnzKByhjR7MQpW";
 
 export default function GoogleReviews() {
+  const scrollRef = useRef(null);
+  const reviews = reviewsData.reviews || [];
+
+  const slideBy = (delta) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: delta, behavior: "smooth" });
+  };
+
+  if (!reviews.length) return null;
+
   return (
     <section className="reviews-section section--charcoal" aria-label="Client Google Reviews">
       <div className="ds-container reviews-section__header">
@@ -144,7 +86,7 @@ export default function GoogleReviews() {
           target="_blank"
           rel="noopener noreferrer"
           className="reviews-google-summary"
-          aria-label="View all 345 Google reviews for Star Marketing"
+          aria-label="View Google reviews for Star Marketing"
         >
           <div className="reviews-google-summary__top">
             <GoogleGIcon size={22} />
@@ -157,18 +99,43 @@ export default function GoogleReviews() {
               ))}
             </div>
           </div>
-          <div className="reviews-google-summary__count">345 Google Reviews</div>
+          <div className="reviews-google-summary__count">Verified Customer Reviews</div>
           <div className="reviews-google-summary__cta">
             View all reviews on Google <span aria-hidden="true">↗</span>
           </div>
         </a>
       </div>
 
-      <div className="reviews-rows-stack">
-        {/* Top row moves Right -> Left */}
-        <ReviewRow items={reviewsData.topRow} direction="rtl" />
-        {/* Bottom row moves Left -> Right */}
-        <ReviewRow items={reviewsData.bottomRow} direction="ltr" />
+      <div className="reviews-row reviews-row--single">
+        <button
+          type="button"
+          className="reviews-arrow reviews-arrow--prev"
+          onClick={() => slideBy(-380)}
+          aria-label="Previous customer reviews"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M11 6l-6 6 6 6" />
+          </svg>
+        </button>
+
+        <div ref={scrollRef} className="reviews-scroll" role="region" aria-label="Verified customer testimonials">
+          {reviews.map((item) => (
+            <ReviewCard key={item.id} item={item} />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="reviews-arrow reviews-arrow--next"
+          onClick={() => slideBy(380)}
+          aria-label="Next customer reviews"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="M13 6l6 6-6 6" />
+          </svg>
+        </button>
       </div>
 
       <div className="ds-container reviews-section__footer">
@@ -178,11 +145,10 @@ export default function GoogleReviews() {
           rel="noopener noreferrer"
           className="ds-btn ds-btn--outline"
         >
-          <span className="ds-btn__label">Read all 345 Google Reviews</span>
+          <span className="ds-btn__label">Read Reviews on Google</span>
           <span className="ds-btn__arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
   );
 }
-

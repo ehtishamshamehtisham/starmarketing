@@ -12,7 +12,7 @@ import {
 import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCatalog";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-02-catalog-v12";
+const CATALOG_VERSION = "2026-12-02-catalog-v13";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {

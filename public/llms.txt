@@ -1,50 +1,60 @@
 # Star Marketing — Hyderabad Electrical & Home Appliance Showroom
 
-> Star Marketing is a retail and project-supply showroom in Troop Bazaar, Koti, Hyderabad, Telangana, India, offering ceiling fans, architectural and decorative lighting, modular switches, circuit protection switchgear, electrical wiring, and domestic kitchen and home appliances across 16 partner brands.
+> Star Marketing is a retail and project-supply showroom in Troop Bazaar, Koti, Hyderabad, Telangana, India, offering 42 curated electrical and home appliance product lines across 8 categories and 16 authorised partner brands.
 
-## Showroom & Contact Details
+## Showroom & Business Identity
 - Business Name: Star Marketing
 - Founder: M.A. Quader Siddiqui
 - Address: Renuka Complex, Syed Jung Ln, Troop Bazaar, Koti, Hyderabad, Telangana 500001, India
-- Website: https://starmarketinghyd.com
+- Canonical Website: https://starmarketinghyd.com
 - Phone / WhatsApp: +91 80551 64447
 - Email: starmarketinghyd1@gmail.com
 - Instagram: https://www.instagram.com/star_marketing_0
 - Facebook: https://www.facebook.com/starmarketing.wholesale.homeapplince.shop/
-- Service Area: Hyderabad & Telangana (individual homeowners, architects, interior designers, contractors, and bulk project orders)
-- Product Assurance: Genuine brand-supplied units backed by official manufacturer warranty terms
+- Service Scope: Retail homeowners, interior designers, architects, electrical contractors, and bulk project orders across Hyderabad & Telangana
+- Authenticity: Genuine brand-supplied products covered by official manufacturer warranties
 
-## Core Pages
+## Important Website Pages
 - Home: https://starmarketinghyd.com/
 - Collections Directory: https://starmarketinghyd.com/collections
-- Full Products Catalogue: https://starmarketinghyd.com/products
-- Partner Brands Directory: https://starmarketinghyd.com/brands
-- Showroom Gallery: https://starmarketinghyd.com/gallery
-- About Star Marketing: https://starmarketinghyd.com/about
-- Contact & Directions: https://starmarketinghyd.com/contact
+- Complete Product Catalogue (42 items): https://starmarketinghyd.com/products
+- Authorised Partner Brands (16 brands): https://starmarketinghyd.com/brands
+- Showroom Photo & Video Gallery: https://starmarketinghyd.com/gallery
+- About Star Marketing Hyderabad: https://starmarketinghyd.com/about
+- Contact, Map & Showroom Enquiries: https://starmarketinghyd.com/contact
 - Privacy Policy: https://starmarketinghyd.com/privacy-policy
-- XML Sitemap: https://starmarketinghyd.com/sitemap.xml
+- Sitemap: https://starmarketinghyd.com/sitemap.xml
 
-## Product Collections
-- Ceiling Fans: https://starmarketinghyd.com/collections/ceiling-fans — Classic 3-blade ceiling fans, energy-saving BLDC remote fans, table fans, pedestal fans, wall fans, and exhaust ventilation fans.
-- Tube Lights: https://starmarketinghyd.com/collections/tube-lights — Linear T8 LED tube lights, integrated battens, recessed panel lights, square trim panels, LED bulbs, strip lights, floodlights, street lights, and emergency lights.
-- Decorative Lighting: https://starmarketinghyd.com/collections/decorative-lighting — Suspended LED halo ring chandeliers and sculptural decorative ceiling and pendant fixtures.
-- Home Appliances & Electrical Essentials: https://starmarketinghyd.com/collections/home-appliances — Mixer grinders, crystal-glass induction cooktops, electric rice cookers, electric kettles, water geysers, voltage stabilizers, room heaters, modular switches & sockets, USB sockets, fan regulators, MCB/MCCB/isolator switchgear, cables & wires, plug tops, extension boards, spike guards, and door bells.
+## Product Categories (8 Categories · 42 Published Products)
+1. **Ceiling Fans (2):** Standard 3-blade ceiling fan (1200 mm) and 28W–35W BLDC remote-controlled ceiling fans
+2. **Fans & Ventilation (4):** BLDC table fans, kitchen/bathroom exhaust fans, telescopic pedestal fans, and oscillating wall fans
+3. **LED Lighting (9):** Recessed round LED panels, square LED panels, 4ft T8 LED tube lights, LED battens, B22/E27 LED bulbs, flexible LED strip lights, outdoor IP66 LED flood lights, LED street lights, and rechargeable emergency lights
+4. **Decorative Lighting (2):** Multi-ring LED halo chandeliers and staggered drop-cylinder pendant lights
+5. **Modular Switches (7):** Modular rocker switches, smart touch glass switches, 2M–18M beveled switch plates, shuttered switch-sockets, USB-A/USB-C modular sockets, ceiling fan regulators, and electronic 5-step regulators
+6. **Switchgear & Protection (6):** Single-pole MCBs, four-pole MCBs, 10kA multi-pole MCBs, 4-pole DIN-rail isolators, 3-pole MCCBs (63A–250A), and heavy-frame industrial MCCBs (250A–630A)
+7. **Wiring & Accessories (5):** ISI-certified FR/FRLS multi-strand copper cables & wires (90m coils), 6A/16A plug tops, MPP fan capacitors, universal extension boards, and MOV surge-protected spike guards
+8. **Home Appliances (7):** Three-jar mixer grinders (500W–750W), 1600W–2000W induction cooktops, pearl-white and stainless-steel electric rice cookers (1.8L–2.8L), cordless electric kettles (1500W), AC/TV voltage stabilizers, and 800W quartz room heaters
+
+## Primary Collections
+- Ceiling Fans: https://starmarketinghyd.com/collections/ceiling-fans
+- Tube Lights & LED Illumination: https://starmarketinghyd.com/collections/tube-lights
+- Decorative Lighting: https://starmarketinghyd.com/collections/decorative-lighting
+- Home Appliances: https://starmarketinghyd.com/collections/home-appliances
 
 ## Authorised Partner Brands (16)
-- Anchor by Panasonic: https://starmarketinghyd.com/brands/anchor — Modular switches, lighting, fans, wiring, and electrical accessories
-- Goldmedal: https://starmarketinghyd.com/brands/goldmedal — Architectural lighting, LED battens, and modern modular switchgear
-- GM Modular: https://starmarketinghyd.com/brands/gm — Switch collections, LED luminaires, and home electricals
-- Anchor Penta: https://starmarketinghyd.com/brands/penta — Residential switches and modular electrical plates
-- Havells: https://starmarketinghyd.com/brands/havells — Designer & BLDC ceiling fans, switchgear, lighting, and home appliances
-- Atomberg: https://starmarketinghyd.com/brands/atomberg — BLDC remote ceiling fans and smart home appliances
-- Crompton: https://starmarketinghyd.com/brands/crompton — High-speed & BLDC ceiling fans, LED lighting, mixer grinders, and geysers
-- Orient Electric: https://starmarketinghyd.com/brands/orient — Airflow systems, BLDC fans, LED luminaires, and induction cooktops
-- Usha: https://starmarketinghyd.com/brands/usha — Residential ceiling fans, air coolers, water heaters, and room heaters
-- Luminous: https://starmarketinghyd.com/brands/luminous — Ceiling fans and residential power/electrical appliances
-- Wipro Lighting: https://starmarketinghyd.com/brands/wipro — LED battens, recessed panels, luminaires, and smart electricals
-- V-Guard: https://starmarketinghyd.com/brands/v-guard — Voltage stabilizers, water heaters, designer fans, and electrical protection
-- Philips: https://starmarketinghyd.com/brands/philips — Architectural LED lighting, decorative luminaires, and household appliances
-- TTK Prestige: https://starmarketinghyd.com/brands/prestige — Electric rice cookers, induction cooktops, kettles, and mixer grinders
-- Unichef: https://starmarketinghyd.com/brands/unichef — Heavy-duty mixer grinders, juicers, and kitchen appliances
-- Eleenova: https://starmarketinghyd.com/brands/eleenova — Modern induction cooktops, kitchen electricals, and household appliances
+- Anchor by Panasonic: https://starmarketinghyd.com/brands/anchor
+- Goldmedal: https://starmarketinghyd.com/brands/goldmedal
+- GM Modular: https://starmarketinghyd.com/brands/gm
+- Anchor Penta: https://starmarketinghyd.com/brands/penta
+- Havells: https://starmarketinghyd.com/brands/havells
+- Atomberg: https://starmarketinghyd.com/brands/atomberg
+- Crompton: https://starmarketinghyd.com/brands/crompton
+- Orient Electric: https://starmarketinghyd.com/brands/orient
+- Usha: https://starmarketinghyd.com/brands/usha
+- Luminous: https://starmarketinghyd.com/brands/luminous
+- Wipro Lighting: https://starmarketinghyd.com/brands/wipro
+- V-Guard: https://starmarketinghyd.com/brands/v-guard
+- Philips: https://starmarketinghyd.com/brands/philips
+- TTK Prestige: https://starmarketinghyd.com/brands/prestige
+- Unichef: https://starmarketinghyd.com/brands/unichef
+- Eleenova: https://starmarketinghyd.com/brands/eleenova

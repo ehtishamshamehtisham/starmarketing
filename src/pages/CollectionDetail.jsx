@@ -22,9 +22,14 @@ export default function CollectionDetail() {
 
   if (!collection) return <NotFound />;
 
-  const items = productsData.products.filter(
-    (p) => p.status === "published" && p.category === collection.id
-  );
+  const items = productsData.products.filter((p) => {
+    if (p.status !== "published") return false;
+    if (Array.isArray(collection.productCategories) && collection.productCategories.includes(p.category)) {
+      return true;
+    }
+    if (p.category === collection.id) return true;
+    return Array.isArray(collection.productIds) && collection.productIds.includes(p.id);
+  });
   const featured =
     items.find((p) => p.id === collection.featuredProductId) || items[0];
   const galleryItems = items.filter((p) => p.id !== featured?.id);

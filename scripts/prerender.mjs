@@ -20,6 +20,7 @@ const products = readJson("src/data/products.json").products.filter(
 );
 
 const brands = readJson("src/data/brands.json").brands;
+const reviewsData = readJson("src/data/reviews.json");
 const siteConfig = readJson("src/data/siteConfig.json");
 const baseUrl = String(siteConfig.brand.website || "https://starmarketinghyd.com").replace(/\/+$/, "");
 
@@ -50,7 +51,8 @@ for (const route of routes) {
     siteConfig,
     collections,
     products,
-    brands
+    brands,
+    reviewsData
   });
 
   const escapedDesc = escapeAttr(meta.description);

@@ -1133,6 +1133,31 @@
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 
+.reviews-row--single {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.reviews-scroll {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding: 12px var(--page-padding) 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.reviews-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-scroll .review-card {
+  scroll-snap-align: start;
+}
+
 .reviews-nudge-wrap {
   transition: transform 600ms var(--ease-premium);
 }
@@ -1751,6 +1776,24 @@
 .about-discipline-card:hover .about-discipline-card__cta {
   color: #7D6641;
   gap: 12px;
+}
+
+.section--charcoal .about-discipline-card {
+  border-color: var(--border-dark);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.section--charcoal .about-discipline-card:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.section--charcoal .about-discipline-card__title {
+  color: var(--color-soft-ivory);
+}
+
+.section--charcoal .about-discipline-card__cta,
+.section--charcoal .about-discipline-card:hover .about-discipline-card__cta {
+  color: var(--color-champagne);
 }
 
 /* ==========================================================================

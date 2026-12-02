@@ -5,9 +5,12 @@ import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
 import Button from "../components/common/Button";
 import BrandLogoItem from "../components/brands/BrandLogoItem";
+import FaqAccordion from "../components/common/FaqAccordion";
 import NotFound from "./NotFound";
 import { useSiteContent } from "../context/SiteContentContext";
 import { BRAND_SHOWCASE_IMAGES, getProductsForBrand } from "../utils/brandCatalog";
+import { getBrandFaqs } from "../data/faqData";
+import siteConfig from "../data/siteConfig.json";
 
 export default function BrandDetail() {
   const { slug } = useParams();
@@ -39,6 +42,7 @@ export default function BrandDetail() {
     .join(" ");
 
   const cleanWa = String(contactInfo.whatsapp || "").replace(/\D+/g, "");
+  const brandFaqs = getBrandFaqs(brand, brandProducts, { contact: { ...siteConfig.contact, ...contactInfo } });
   const waUrl = cleanWa
     ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
         `Hello Star Marketing, I would like to enquire about ${brand.name} products and current model availability.`
@@ -156,6 +160,22 @@ export default function BrandDetail() {
           </div>
         </section>
       ) : null}
+
+      {/* 02B · Brand Buyer Questions (AEO FAQ) */}
+      <section className="ds-section section--light" aria-label={`${brand.name} Questions and Answers`}>
+        <div className="ds-container faq-grid">
+          <div className="faq-intro">
+            <Eyebrow>Brand Answers</Eyebrow>
+            <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "16px" }}>
+              {brand.name.toUpperCase()} IN HYDERABAD FAQS.
+            </SectionHeading>
+            <p className="type-body type-body--primary">
+              Verified answers on {brand.name} availability, authentic brand warranty, and enquiries at our Troop Bazaar, Koti showroom.
+            </p>
+          </div>
+          <FaqAccordion items={brandFaqs} idPrefix={`brand-${brand.slug}`} />
+        </div>
+      </section>
 
       {/* 03 · Other Partner Brands */}
       <section className="ds-section section--light section--white" aria-label="Other Partner Brands">

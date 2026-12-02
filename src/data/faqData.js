@@ -78,10 +78,15 @@ export function getProductFaqs(product, availableBrands = [], siteConfig) {
   if (product.specifications?.power) specParts.push(`Power: ${product.specifications.power}`);
   if (product.specifications?.motor) specParts.push(`Motor: ${product.specifications.motor}`);
   if (product.specifications?.bladeSize) specParts.push(`Blade Sweep: ${product.specifications.bladeSize}`);
+  if (product.specifications?.currentRating) specParts.push(`Rating: ${product.specifications.currentRating}`);
+  if (product.specifications?.capacity) specParts.push(`Capacity: ${product.specifications.capacity}`);
   if (product.specifications?.dimensions) specParts.push(`Dimensions: ${product.specifications.dimensions}`);
+  if (product.specifications?.colorTemp) specParts.push(`Color Temp: ${product.specifications.colorTemp}`);
+  if (product.specifications?.protection) specParts.push(`Protection: ${product.specifications.protection}`);
+  if (product.specifications?.mounting) specParts.push(`Mounting: ${product.specifications.mounting}`);
   if (product.specifications?.material) specParts.push(`Material: ${product.specifications.material}`);
   if (product.specifications?.voltage) specParts.push(`Voltage: ${product.specifications.voltage}`);
-  if (product.specifications?.speed) specParts.push(`Speed Settings: ${product.specifications.speed}`);
+  if (product.specifications?.speed) specParts.push(`Speed Controls: ${product.specifications.speed}`);
 
   const specSummary =
     specParts.length > 0
@@ -115,6 +120,58 @@ export function getProductFaqs(product, availableBrands = [], siteConfig) {
       id: `${product.slug}-buy`,
       question: `Where can I buy or enquire about ${product.name} in Hyderabad?`,
       answer: `Visit the Star Marketing showroom at ${siteConfig.contact.address}, or call / WhatsApp ${siteConfig.contact.phone} for current stock availability and pricing.`
+    }
+  ];
+}
+
+export function getAboutFaqs(siteConfig, brands = []) {
+  const brandCount = brands.length || 16;
+  return [
+    {
+      id: "about-location",
+      question: "Where is Star Marketing located in Hyderabad?",
+      answer: `Star Marketing is located at ${siteConfig.contact.address}, in the Troop Bazaar electrical market area of Koti, Hyderabad.`
+    },
+    {
+      id: "about-founder",
+      question: "Who founded Star Marketing and who assists with showroom enquiries?",
+      answer:
+        "Star Marketing is led by Founder M.A. Quader Siddiqui and our showroom team, providing direct guidance on ceiling fan selection, architectural lighting tones, modular switches, switchgear, and home appliances."
+    },
+    {
+      id: "about-brands-supplied",
+      question: "Which electrical and appliance brands does Star Marketing carry?",
+      answer: `We supply genuine products across ${brandCount} partner brands including Atomberg, Crompton, Havells, Anchor, Goldmedal, GM, Penta, Orient, Usha, Luminous, Wipro, V-Guard, Philips, Prestige, Unichef, and Eleenova.`
+    },
+    {
+      id: "about-project-supply",
+      question: "Does Star Marketing serve both homeowners and wholesale / project buyers?",
+      answer:
+        "Yes. We assist individual residential homeowners alongside interior designers, architects, electrical contractors, and bulk project buyers across Hyderabad and Telangana."
+    }
+  ];
+}
+
+export function getBrandFaqs(brand, brandProducts = [], siteConfig) {
+  const names = brandProducts.map((p) => p.name).filter(Boolean);
+  const categoriesText = (brand.categories || []).join(", ") || "electrical appliances and lighting";
+  return [
+    {
+      id: `${brand.slug}-products`,
+      question: `What ${brand.name} products are available at Star Marketing Hyderabad?`,
+      answer: names.length
+        ? `At our Troop Bazaar, Koti showroom in Hyderabad, we supply ${brand.name} across ${categoriesText}, including ${names.slice(0, 8).join(", ")}${names.length > 8 ? ", and additional electrical lines" : ""}.`
+        : `Star Marketing carries ${brand.name} across ${categoriesText} at our Troop Bazaar, Koti, Hyderabad showroom.`
+    },
+    {
+      id: `${brand.slug}-warranty`,
+      question: `Are ${brand.name} products at Star Marketing covered by official brand warranty?`,
+      answer: `Yes. All ${brand.name} appliances and electrical fittings supplied by Star Marketing are sourced through authentic channels with applicable official manufacturer warranty support.`
+    },
+    {
+      id: `${brand.slug}-enquiry`,
+      question: `How can I check live ${brand.name} stock and pricing in Hyderabad?`,
+      answer: `Call or WhatsApp ${siteConfig.contact.phone}, email ${siteConfig.contact.email}, or visit us at ${siteConfig.contact.address} for current model availability and pricing.`
     }
   ];
 }
