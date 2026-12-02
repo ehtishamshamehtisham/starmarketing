@@ -51,11 +51,13 @@ export default function BrandDetail() {
       <section className="ds-section section--light section--white brand-detail-hero">
         <div className="ds-container brand-detail-hero__grid">
           <div className="brand-detail-hero__info">
-            <div className="brand-detail-breadcrumb">
+            <nav className="brand-detail-breadcrumb" aria-label="Breadcrumb">
+              <Link to="/">Home</Link>
+              <span aria-hidden="true">/</span>
               <Link to="/brands">Our Brands</Link>
               <span aria-hidden="true">/</span>
-              <span>{brand.name}</span>
-            </div>
+              <span aria-current="page">{brand.name}</span>
+            </nav>
 
             {brand.logo && !brand.isLogoPlaceholder ? (
               <div className="brand-detail-hero__logo-wrap">

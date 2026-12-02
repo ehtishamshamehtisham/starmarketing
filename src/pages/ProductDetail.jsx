@@ -12,6 +12,9 @@ import NotFound from "./NotFound";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useSiteContent } from "../context/SiteContentContext";
 import { getBrandsForProduct, getSimilarProducts } from "../utils/brandCatalog";
+import collectionsData from "../data/collections.json";
+import { getProductFaqs } from "../data/faqData";
+import FaqAccordion from "../components/common/FaqAccordion";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -49,6 +52,10 @@ export default function ProductDetail() {
   const heroImage = activeFinish?.image || product.images.hero;
   const availableBrands = getBrandsForProduct(product, brandsList);
   const similarProducts = getSimilarProducts(product, 4, productsList);
+  const matchingCollection = collectionsData.collections.find(
+    (c) => c.id === product.category && c.status === "published"
+  );
+  const productFaqs = getProductFaqs(product, availableBrands, content.contactInfo ? { contact: content.contactInfo } : { contact: { phone: "+91 80551 64447", address: "Renuka Complex, Syed Jung Ln, Troop Bazaar, Koti, Hyderabad, Telangana 500001" } });
 
   return (
     <PageTransition>
@@ -58,18 +65,24 @@ export default function ProductDetail() {
           <div className="ratio-4x5 product-detail-hero__media">
             <img
               src={heroImage}
-              alt={product.name}
+              alt={`${product.name} in ${activeFinish?.name || "standard finish"} — Star Marketing Hyderabad`}
               className="cover-img finish-image"
               loading="eager"
             />
           </div>
 
           <div className="product-detail-hero__info">
-            <div className="product-detail-breadcrumb">
+            <nav className="product-detail-breadcrumb" aria-label="Breadcrumb">
+              <Link to="/">Home</Link>
+              <span aria-hidden="true">/</span>
               <Link to="/products">Products</Link>
               <span aria-hidden="true">/</span>
-              <span>{product.categoryLabel}</span>
-            </div>
+              <Link to={matchingCollection ? `/collections/${matchingCollection.slug}` : "/products"}>
+                {product.categoryLabel}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{product.name}</span>
+            </nav>
 
             <SectionHeading as="h1" variant="product" style={{ marginTop: "12px", marginBottom: "14px" }}>
               {product.name}
@@ -151,6 +164,22 @@ export default function ProductDetail() {
           <div>
             <ProductSpecs product={product} brandNames={availableBrands.map((b) => b.name)} />
           </div>
+        </div>
+      </section>
+
+      {/* 03B · Product Buyer Questions (AEO FAQ) */}
+      <section className="ds-section section--light section--white" aria-label={`${product.name} Questions and Answers`}>
+        <div className="ds-container faq-grid">
+          <div className="faq-intro">
+            <Eyebrow>Product Answers</Eyebrow>
+            <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "16px" }}>
+              COMMON QUESTIONS ABOUT {product.name.toUpperCase()}.
+            </SectionHeading>
+            <p className="type-body type-body--primary">
+              Direct answers on available brands, build options, warranty support, and showroom availability in Troop Bazaar, Koti, Hyderabad.
+            </p>
+          </div>
+          <FaqAccordion items={productFaqs} idPrefix={`prod-${product.slug}`} />
         </div>
       </section>
 

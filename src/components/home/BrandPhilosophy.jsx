@@ -43,12 +43,14 @@ export default function BrandPhilosophy() {
             <video
               key={philosophy.mediaUrl}
               src={philosophy.mediaUrl}
+              poster={philosophy.posterUrl || "/images/brand/philosophy-living-detail.jpg"}
               autoPlay
               loop
               muted
               playsInline
-              controls
+              preload="auto"
               className="cover-img"
+              style={{ display: "block" }}
               aria-label={philosophy.mediaAlt || "Star Marketing showroom feature video"}
             />
           </div>

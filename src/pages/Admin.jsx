@@ -1558,7 +1558,17 @@ function GalleryAdminTab({ content, updateSection }) {
         {items.map((item, idx) => (
           <div key={item.id || idx} className="admin-photo-card">
             <div className="admin-photo-card-top">
-              <img src={item.src} alt={item.title} className="admin-photo-card-img" />
+              {item.mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.src || "") ? (
+                <video
+                  src={item.src}
+                  muted
+                  loop
+                  playsInline
+                  className="admin-photo-card-img"
+                />
+              ) : (
+                <img src={item.src} alt={item.title} className="admin-photo-card-img" />
+              )}
               <span className="admin-photo-index">#{idx + 1}</span>
             </div>
             <div className="admin-photo-card-body">
@@ -1582,10 +1592,18 @@ function GalleryAdminTab({ content, updateSection }) {
                 </select>
               </div>
               <VisualMediaPicker
-                label="Replace Photo"
+                label={
+                  item.mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.src || "")
+                    ? "Replace Video / Media"
+                    : "Replace Photo"
+                }
                 value={item.src}
                 onChange={(v) => updateItem(idx, { src: v })}
-                mediaType="image"
+                mediaType={
+                  item.mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.src || "")
+                    ? "video"
+                    : "image"
+                }
                 compact
               />
               {items.length > 1 ? (

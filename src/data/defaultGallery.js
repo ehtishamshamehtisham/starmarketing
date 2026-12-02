@@ -84,6 +84,15 @@ export const DEFAULT_GALLERY_MOSAIC = [
     src: "/images/gallery/modular-switches-9x16.jpg",
     title: "Glass & Brushed Champagne Switch Plates",
     category: "Modular Switches"
+  },
+  {
+    id: "m10",
+    area: "tile-video-feature",
+    mediaType: "video",
+    src: "/videos/philosophy-living-experience.mp4",
+    poster: "/images/brand/philosophy-living-detail.jpg",
+    title: "Showroom Film · Walnut LED Ceiling Fan & Architectural Glow",
+    category: "Showroom Film"
   }
 ];
 

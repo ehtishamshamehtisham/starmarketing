@@ -35,6 +35,8 @@ export default function Gallery() {
   }, [lightboxIdx, allItems.length]);
 
   const activeLightbox = lightboxIdx !== null ? allItems[lightboxIdx] : null;
+  const isVideoItem = (item) =>
+    item?.mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item?.src || "");
   const openById = (id) => {
     const idx = allItems.findIndex((item) => item.id === id);
     if (idx !== -1) setLightboxIdx(idx);
@@ -43,6 +45,9 @@ export default function Gallery() {
   return (
     <PageTransition>
       <div ref={pageRef}>
+        <h1 className="sr-only">
+          Star Marketing Showroom Gallery — Ceiling Fans, Architectural Lighting, Switches &amp; Home Appliances in Hyderabad
+        </h1>
         {/* Full-Bleed Dark Bento Mosaic Right Below Navbar */}
         {mosaic.length ? (
           <section className="gallery-mosaic-wrap section--dark" aria-label="Curated Architectural Photo Mosaic">
@@ -61,12 +66,28 @@ export default function Gallery() {
                     onClick={() => openById(tile.id)}
                     aria-label={`Inspect ${tile.title}`}
                   >
-                    <img
-                      src={tile.src}
-                      alt={tile.title}
-                      className="mosaic-tile__img"
-                      loading="eager"
-                    />
+                    {isVideoItem(tile) ? (
+                      <video
+                        src={tile.src}
+                        poster={tile.poster || "/images/brand/philosophy-living-detail.jpg"}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="mosaic-tile__img"
+                        style={{ display: "block" }}
+                        aria-label={tile.title}
+                      />
+                    ) : (
+                      <img
+                        src={tile.src}
+                        alt={tile.title}
+                        className="mosaic-tile__img"
+                        loading="eager"
+                      />
+                    )}
+                    {isVideoItem(tile) ? <span className="mosaic-tile__badge">Film</span> : null}
                     <div className="mosaic-tile__vignette" />
                     <div className="mosaic-tile__caption">
                       <span className="mosaic-tile__cat">{tile.category}</span>
@@ -124,7 +145,19 @@ export default function Gallery() {
           </button>
 
           <div className="gallery-lightbox__inner" onClick={(e) => e.stopPropagation()}>
-            <img src={activeLightbox.src} alt={activeLightbox.title} />
+            {isVideoItem(activeLightbox) ? (
+              <video
+                src={activeLightbox.src}
+                poster={activeLightbox.poster || "/images/brand/philosophy-living-detail.jpg"}
+                controls
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            ) : (
+              <img src={activeLightbox.src} alt={activeLightbox.title} />
+            )}
             <div className="gallery-lightbox__caption">
               <span>{activeLightbox.category}</span>
               <span>{activeLightbox.title}</span>

@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import PageTransition from "../components/animations/PageTransition";
+import Eyebrow from "../components/common/Eyebrow";
+import SectionHeading from "../components/common/SectionHeading";
 import BrandLogoItem from "../components/brands/BrandLogoItem";
 import FinalCTA from "../components/home/FinalCTA";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
@@ -35,6 +37,15 @@ export default function Brands() {
           aria-label="Our Brands"
         >
           <div className="ds-container">
+            <div style={{ maxWidth: "740px", marginBottom: "var(--space-5)" }}>
+              <Eyebrow>Partner Brands · Hyderabad</Eyebrow>
+              <SectionHeading as="h1" variant="section" style={{ marginTop: "14px", marginBottom: "14px" }}>
+                TRUSTED ELECTRICAL &amp; APPLIANCE BRANDS IN HYDERABAD.
+              </SectionHeading>
+              <p className="type-body type-body--primary">
+                Explore authentic ceiling fans, LED lighting, modular switches, switchgear, and kitchen appliances from 16 leading brands at our Troop Bazaar, Koti showroom.
+              </p>
+            </div>
             <div className="brands-directory-grid">
               {brands.map((brand) => (
                 <div key={brand.id} className="brands-directory-card">

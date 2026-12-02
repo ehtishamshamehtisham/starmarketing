@@ -71,7 +71,17 @@ export default function FullscreenMenu({ isOpen, onClose }) {
       aria-hidden={!isOpen}
     >
       <div className="fullscreen-menu__top">
-        <span className="wordmark">STAR MARKETING</span>
+        <span className="wordmark">
+          <img
+            src="/images/brand/star-marketing-mark.jpg"
+            alt=""
+            className="wordmark__mark"
+            width="38"
+            height="38"
+            aria-hidden="true"
+          />
+          <span className="wordmark__text">STAR MARKETING</span>
+        </span>
         <button ref={closeBtnRef} type="button" className="menu-trigger" onClick={onClose}>
           <span>Close</span>
           <span aria-hidden="true">&times;</span>

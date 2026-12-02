@@ -8,6 +8,11 @@ import RevealImage from "../components/animations/RevealImage";
 import NotFound from "./NotFound";
 import collectionsData from "../data/collections.json";
 import productsData from "../data/products.json";
+import brandsData from "../data/brands.json";
+import siteConfig from "../data/siteConfig.json";
+import { getBrandIdsForProduct } from "../utils/brandCatalog";
+import { getCollectionFaqs } from "../data/faqData";
+import FaqAccordion from "../components/common/FaqAccordion";
 
 export default function CollectionDetail() {
   const { slug } = useParams();
@@ -26,12 +31,29 @@ export default function CollectionDetail() {
   const relatedCollections = collectionsData.collections.filter(
     (c) => c.status === "published" && c.slug !== collection.slug
   );
+  const collectionBrands = Array.from(
+    new Set(
+      items.flatMap((p) =>
+        getBrandIdsForProduct(p)
+          .map((id) => brandsData.brands.find((b) => b.id === id)?.name)
+          .filter(Boolean)
+      )
+    )
+  );
+  const collectionFaqs = getCollectionFaqs(collection, items, collectionBrands, siteConfig);
 
   return (
     <PageTransition>
       {/* DS-02 Sec 6.2: 01 Obsidian Collection Hero */}
       <section className="ds-section section--dark" style={{ paddingTop: "156px", paddingBottom: "96px" }}>
         <div className="ds-container">
+          <nav className="product-detail-breadcrumb" aria-label="Breadcrumb" style={{ marginBottom: "18px" }}>
+            <Link to="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/collections">Collections</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{collection.title}</span>
+          </nav>
           <RevealText>
             <Eyebrow>{collection.eyebrow}</Eyebrow>
           </RevealText>
@@ -119,6 +141,22 @@ export default function CollectionDetail() {
           </div>
         </section>
       ) : null}
+
+      {/* 04B · Collection Buyer Questions (AEO FAQ) */}
+      <section className="ds-section section--light section--white" aria-label={`${collection.title} Questions and Answers`}>
+        <div className="ds-container faq-grid">
+          <div className="faq-intro">
+            <Eyebrow>Category Answers</Eyebrow>
+            <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "16px" }}>
+              {collection.title.toUpperCase()} FAQS.
+            </SectionHeading>
+            <p className="type-body type-body--primary">
+              Clear answers on available models, partner brands, bulk project supply, and Hyderabad showroom enquiries.
+            </p>
+          </div>
+          <FaqAccordion items={collectionFaqs} idPrefix={`col-${collection.slug}`} />
+        </div>
+      </section>
 
       {/* 05 Obsidian Related Collections & Enquiry CTA */}
       <section className="ds-section section--dark">

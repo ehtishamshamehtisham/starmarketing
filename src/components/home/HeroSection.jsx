@@ -162,25 +162,31 @@ export default function HeroSection() {
       >
         <div className="hero-chapter__media">
           {heroSlides.map((slide, idx) => (
-            <img
-              key={slide.id}
-              ref={(el) => {
-                slideRefs.current[idx] = el;
-              }}
-              src={slide.image}
-              alt={slide.alt || slide.title}
-              className={`hero-slide-img ${idx === safeIndex ? "is-current" : ""}`}
-              style={{
-                objectPosition: slide.objectPosition || "center center"
-              }}
-              loading="eager"
-              decoding="async"
-            />
+            <picture key={slide.id} style={{ display: "contents" }}>
+              {slide.mobileImage ? (
+                <source media="(max-width: 1024px)" srcSet={slide.mobileImage} />
+              ) : null}
+              <img
+                ref={(el) => {
+                  slideRefs.current[idx] = el;
+                }}
+                src={slide.image}
+                alt={slide.alt || slide.title}
+                className={`hero-slide-img ${idx === safeIndex ? "is-current" : ""} ${
+                  slide.mobileFit === "contain" ? "hero-slide-img--contain-mobile" : ""
+                } ${slide.mobileTopInset ? "hero-slide-img--top-inset-mobile" : ""}`.trim()}
+                style={{
+                  "--hero-desktop-pos": slide.objectPosition || "center center",
+                  "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
+                }}
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           ))}
           <div
-            className={`hero-chapter__vignette ${
-              currentSlide.vignetteMode === "framed" ? "hero-chapter__vignette--framed" : ""
-            }`}
+            className={`hero-chapter__vignette ${currentSlide.vignetteMode === "framed" ? "hero-chapter__vignette--framed" : ""
+              }`}
           />
         </div>
 

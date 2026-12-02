@@ -37,7 +37,15 @@ export default function Header() {
       <header className={`site-header ${isIvoryBar ? "is-ivory" : "is-transparent"}`}>
         <div className="ds-container site-header__inner">
           <Link to="/" className="wordmark" aria-label="Star Marketing Home">
-            STAR MARKETING
+            <img
+              src="/images/brand/star-marketing-mark.jpg"
+              alt=""
+              className="wordmark__mark"
+              width="38"
+              height="38"
+              aria-hidden="true"
+            />
+            <span className="wordmark__text">STAR MARKETING</span>
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary Navigation">

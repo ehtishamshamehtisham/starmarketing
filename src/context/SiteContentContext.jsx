@@ -12,7 +12,7 @@ import {
 import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCatalog";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-02-catalog-v2";
+const CATALOG_VERSION = "2026-12-02-catalog-v12";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
@@ -41,10 +41,11 @@ function buildDefaultContent() {
       paragraph2:
         "Each product is chosen for reliable performance, modern design and a seamless fit for contemporary living spaces.",
       tagline: "QUALITY · TRUST · CHOICE",
-      mediaType: "image",
-      mediaUrl: "/images/brand/philosophy-living-detail.jpg",
+      mediaType: "video",
+      mediaUrl: "/videos/philosophy-living-experience.mp4",
+      posterUrl: "/images/brand/philosophy-living-detail.jpg",
       mediaAlt:
-        "Contemporary living room featuring walnut LED ceiling fan, warm cove lighting, and matte black modular switches"
+        "Contemporary living room featuring rotating walnut LED ceiling fan, warm cove lighting, and matte black modular switches"
     },
     homeGallery: DEFAULT_HOME_GALLERY,
     homeProfile: {
@@ -148,9 +149,32 @@ function mergeWithDefaults(defaults, parsed) {
     ...defaults,
     ...parsed,
     catalogVersion: CATALOG_VERSION,
+    heroSlides:
+      catalogUpToDate && Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0
+        ? parsed.heroSlides
+        : defaults.heroSlides,
     brands: mergedBrands,
     products: mergedProducts,
-    philosophy: { ...defaults.philosophy, ...(parsed.philosophy || {}) },
+    philosophy: (() => {
+      const parsedPhilosophy =
+        parsed.philosophy && typeof parsed.philosophy === "object" ? parsed.philosophy : {};
+      const applyDefaultMedia =
+        !catalogUpToDate &&
+        (!parsedPhilosophy.mediaUrl ||
+          parsedPhilosophy.mediaUrl === "/images/brand/philosophy-living-detail.jpg");
+      return {
+        ...defaults.philosophy,
+        ...parsedPhilosophy,
+        ...(applyDefaultMedia
+          ? {
+              mediaType: defaults.philosophy.mediaType,
+              mediaUrl: defaults.philosophy.mediaUrl,
+              posterUrl: defaults.philosophy.posterUrl,
+              mediaAlt: defaults.philosophy.mediaAlt
+            }
+          : {})
+      };
+    })(),
     homeProfile: { ...defaults.homeProfile, ...(parsed.homeProfile || {}) },
     galleryPage: catalogUpToDate
       ? {

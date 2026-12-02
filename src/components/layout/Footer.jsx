@@ -13,8 +13,15 @@ export default function Footer() {
       <div className="ds-container">
         <div className="footer-grid">
           <div>
-            <Link to="/" className="wordmark" style={{ display: "inline-block", marginBottom: "18px" }}>
-              {businessName}
+            <Link to="/" className="footer-logo-link" aria-label={businessName}>
+              <img
+                src="/images/brand/star-marketing-logo.jpg"
+                alt={businessName}
+                className="footer-logo"
+                width="180"
+                height="180"
+                loading="lazy"
+              />
             </Link>
             <p className="type-body" style={{ fontSize: "14px", maxWidth: "340px", marginBottom: "22px" }}>
               Stay Connected. Discover our products, latest collections and updates.
