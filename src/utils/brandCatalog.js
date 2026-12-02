@@ -14,7 +14,6 @@ export const BRAND_IDS_BY_SLUG = {
   "led-batten-light": ["philips", "wipro", "havells", "crompton", "orient", "goldmedal", "gm", "anchor"],
   "decorative-ceiling-light": ["goldmedal", "gm", "philips", "wipro", "havells"],
   "decorative-pendant-light": ["goldmedal", "gm", "philips", "wipro", "havells"],
-  "led-downlight": ["philips", "wipro", "havells", "crompton", "orient", "goldmedal", "gm"],
   "modular-switch": ["anchor", "goldmedal", "gm", "penta", "havells", "wipro"],
   "modular-switch-socket": ["anchor", "goldmedal", "gm", "penta", "havells", "wipro"],
   "smart-modular-switch": ["goldmedal", "gm", "anchor", "havells", "wipro"],
@@ -31,12 +30,19 @@ export const BRAND_IDS_BY_SLUG = {
   "extension-board": ["goldmedal", "gm", "anchor", "havells", "wipro", "v-guard"],
   "spike-guard": ["goldmedal", "gm", "anchor", "havells", "wipro", "v-guard"],
   "mcb-circuit-breaker": ["havells", "anchor", "goldmedal", "gm", "penta", "luminous", "v-guard"],
+  "mccb-3-pole": ["havells", "anchor", "goldmedal", "gm", "luminous", "v-guard"],
+  "din-rail-isolator-4p": ["havells", "anchor", "goldmedal", "gm", "penta", "luminous", "v-guard"],
+  "mcb-single-pole": ["havells", "anchor", "goldmedal", "gm", "penta", "luminous", "v-guard"],
+  "mcb-four-pole": ["havells", "anchor", "goldmedal", "gm", "penta", "luminous", "v-guard"],
+  "mccb-heavy-frame": ["havells", "anchor", "goldmedal", "luminous", "v-guard"],
   "rechargeable-emergency-light": ["philips", "wipro", "havells", "crompton", "orient", "luminous", "goldmedal", "gm", "anchor"],
   "led-bulb": ["philips", "wipro", "havells", "crompton", "orient", "goldmedal", "gm", "anchor"],
   "mixer-grinder": ["crompton", "usha", "havells", "orient", "unichef", "prestige", "eleenova", "philips"],
   "induction-cooktop": ["orient", "prestige", "usha", "havells", "crompton", "eleenova"],
   "voltage-stabilizer": ["v-guard", "luminous", "havells"],
   "electric-kettle": ["prestige", "havells", "crompton", "usha", "orient", "philips", "eleenova"],
+  "electric-rice-cooker": ["prestige", "usha", "crompton", "havells", "orient", "philips", "eleenova", "unichef"],
+  "stainless-electric-rice-cooker": ["prestige", "usha", "crompton", "havells", "orient", "philips", "eleenova", "unichef"],
   "room-heater": ["usha", "havells", "crompton", "orient", "v-guard"]
 };
 

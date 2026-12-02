@@ -183,7 +183,7 @@ Sitemap: ${siteConfig.brand.website.replace(/\/$/, "")}/sitemap.xml
 fs.writeFileSync(path.join(distDir, "robots.txt"), robots, "utf8");
 
 // Clean up temporary SSR directory
-fs.rmSync(ssrDir, { recursive: true, force: true });
+fs.rmSync(ssrDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 250 });
 
 console.log(`Prerendered ${routes.length} static routes + 404.html + sitemap.xml + robots.txt`);
 

@@ -91,7 +91,7 @@ export const DEFAULT_GALLERY_STUDIO = [
   {
     id: "s1",
     src: "/images/products/ceiling-fan.jpg",
-    title: "Ceiling Fan · Walnut & Champagne Gold",
+    title: "Ceiling Fan · Rose Copper & Matte Black",
     category: "Ceiling Fans"
   },
   {
@@ -123,12 +123,6 @@ export const DEFAULT_GALLERY_STUDIO = [
     src: "/images/products/decorative-ceiling-light.jpg",
     title: "Interlocking Brass Halo Chandelier",
     category: "Decorative Lighting"
-  },
-  {
-    id: "s7",
-    src: "/images/products/led-downlight.jpg",
-    title: "Surface & COB Architectural Downlights",
-    category: "LED Lighting"
   },
   {
     id: "s8",
@@ -178,7 +172,7 @@ export const DEFAULT_GALLERY_WIDESCREEN = [
   {
     id: "w3",
     src: "/images/hero-slides/led-collection-hero.jpg",
-    title: "LED Downlights, Panels & Outdoor Flood Fixtures",
+    title: "LED Panels, Tube Lights & Outdoor Flood Fixtures",
     category: "LED Lighting"
   },
   {

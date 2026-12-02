@@ -12,6 +12,8 @@ import {
 import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCatalog";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
+const CATALOG_VERSION = "2026-12-02-catalog-v2";
+const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
   const initialBrands = brandsData.brands.map((brand) => ({
@@ -28,6 +30,7 @@ function buildDefaultContent() {
   }));
 
   return {
+    catalogVersion: CATALOG_VERSION,
     heroSlides: DEFAULT_HERO_SLIDES,
     philosophy: {
       headingLine1: "THE DETAILS",
@@ -98,52 +101,64 @@ function buildDefaultContent() {
 }
 
 function mergeWithDefaults(defaults, parsed) {
+  const catalogUpToDate = parsed.catalogVersion === CATALOG_VERSION;
+
   const savedProducts = (Array.isArray(parsed.products) ? parsed.products : defaults.products).filter(
-    (p) => !String(p?.images?.hero || "").startsWith("/images/products/") || !String(p?.images?.hero || "").endsWith(".svg")
+    (p) =>
+      p &&
+      !REMOVED_DEFAULT_PRODUCT_IDS.has(p.id) &&
+      (!String(p?.images?.hero || "").startsWith("/images/products/") || !String(p?.images?.hero || "").endsWith(".svg"))
   );
-  const savedProductIds = new Set(savedProducts.map((p) => p.id));
-  const mergedProducts = [
-    ...savedProducts.map((p) => {
-      const defaultMatch = defaults.products.find((d) => d.id === p.id);
-      if (!defaultMatch) return p;
-      const updatedName = p.id === "street-light" && p.name === "Street Light" ? defaultMatch.name : p.name;
-      const updatedDisplayName =
-        p.id === "street-light" && p.displayName === "Street Light" ? defaultMatch.displayName : p.displayName;
-      const updatedBrandIds =
-        Array.isArray(p.brandIds) && p.brandIds.length > 0 ? p.brandIds : defaultMatch.brandIds;
-      return { ...p, name: updatedName, displayName: updatedDisplayName, brandIds: updatedBrandIds };
-    }),
-    ...defaults.products.filter((d) => !savedProductIds.has(d.id))
-  ];
+
+  const mergedProducts = catalogUpToDate
+    ? [
+        ...savedProducts.map((p) => {
+          const defaultMatch = defaults.products.find((d) => d.id === p.id);
+          if (!defaultMatch) return p;
+          const updatedBrandIds =
+            Array.isArray(p.brandIds) && p.brandIds.length > 0 ? p.brandIds : defaultMatch.brandIds;
+          return { ...p, brandIds: updatedBrandIds };
+        }),
+        ...defaults.products.filter((d) => !savedProducts.some((s) => s.id === d.id))
+      ]
+    : [
+        ...defaults.products,
+        ...savedProducts.filter((p) => !defaults.products.some((d) => d.id === p.id))
+      ];
 
   const savedBrands = Array.isArray(parsed.brands) ? parsed.brands : defaults.brands;
   const savedBrandIds = new Set(savedBrands.map((b) => b.id));
-  const mergedBrands = [
-    ...savedBrands.map((b) => {
-      const def = defaults.brands.find((d) => d.id === b.id);
-      return def
-        ? {
-            ...b,
-            logo: b.logo || def.logo,
-            lineupImage: b.lineupImage || def.lineupImage
-          }
-        : b;
-    }),
-    ...defaults.brands.filter((d) => !savedBrandIds.has(d.id))
-  ];
+  const mergedBrands = catalogUpToDate
+    ? [
+        ...savedBrands.map((b) => {
+          const def = defaults.brands.find((d) => d.id === b.id);
+          return def
+            ? {
+                ...b,
+                logo: b.logo || def.logo,
+                lineupImage: b.lineupImage || def.lineupImage
+              }
+            : b;
+        }),
+        ...defaults.brands.filter((d) => !savedBrandIds.has(d.id))
+      ]
+    : defaults.brands;
 
   return {
     ...defaults,
     ...parsed,
+    catalogVersion: CATALOG_VERSION,
     brands: mergedBrands,
     products: mergedProducts,
     philosophy: { ...defaults.philosophy, ...(parsed.philosophy || {}) },
     homeProfile: { ...defaults.homeProfile, ...(parsed.homeProfile || {}) },
+    galleryPage: catalogUpToDate
+      ? {
+          ...defaults.galleryPage,
+          ...(parsed.galleryPage || {})
+        }
+      : defaults.galleryPage,
     aboutPage: { ...defaults.aboutPage, ...(parsed.aboutPage || {}) },
-    galleryPage: {
-      ...defaults.galleryPage,
-      ...(parsed.galleryPage || {})
-    },
     contactInfo: { ...defaults.contactInfo, ...(parsed.contactInfo || {}) },
     enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : []
   };
