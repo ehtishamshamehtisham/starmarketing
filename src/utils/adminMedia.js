@@ -6,6 +6,14 @@ export function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
+const ALLOWED_RASTER_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+  "image/gif"
+]);
+
 export function readImageFileAsDataUrl(file, maxDimension = 1280) {
   return new Promise((resolve, reject) => {
     if (!file) {
@@ -13,11 +21,13 @@ export function readImageFileAsDataUrl(file, maxDimension = 1280) {
       return;
     }
 
-    if (file.type === "image/svg+xml") {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result || ""));
-      reader.onerror = () => reject(new Error("Failed to read SVG file"));
-      reader.readAsDataURL(file);
+    if (file.type === "image/svg+xml" || /\.svg$/i.test(file.name || "")) {
+      reject(new Error("SVG uploads are disabled for security. Please upload a PNG, JPG, or WebP image."));
+      return;
+    }
+
+    if (file.type && !ALLOWED_RASTER_TYPES.has(file.type)) {
+      reject(new Error("Unsupported image format. Please choose a PNG, JPG, WebP, or GIF file."));
       return;
     }
 

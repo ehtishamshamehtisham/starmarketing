@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSiteContent } from "../context/SiteContentContext";
 import {
@@ -6,6 +6,7 @@ import {
   readVideoFileAsDataUrl,
   slugify,
 } from "../utils/adminMedia";
+import { sanitizeGoogleMapsUrl, sanitizeSafeUrl } from "../utils/urlSecurity";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", hint: "Start here · All pages" },
@@ -106,6 +107,66 @@ function Field({
   );
 }
 
+function SafeUrlField({
+  label,
+  value,
+  onChange,
+  validator = (val) => sanitizeSafeUrl(val),
+  errorText = "Enter a valid https:// URL.",
+  placeholder = "https://...",
+}) {
+  const [draft, setDraft] = useState(value || "");
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    setDraft(value || "");
+    setErr("");
+  }, [value]);
+
+  const handleChange = (e) => {
+    const raw = e.target.value;
+    setDraft(raw);
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      setErr("");
+      onChange("");
+      return;
+    }
+    const safe = validator(trimmed);
+    if (safe) {
+      setErr("");
+      onChange(safe);
+    }
+  };
+
+  const handleBlur = () => {
+    const trimmed = draft.trim();
+    if (!trimmed) return;
+    const safe = validator(trimmed);
+    if (!safe) {
+      setErr(errorText);
+    } else {
+      setErr("");
+      setDraft(safe);
+    }
+  };
+
+  return (
+    <div className="admin-field">
+      <label className="admin-label">{label}</label>
+      <input
+        type="text"
+        className="admin-input"
+        value={draft}
+        onChange={handleChange}
+        onBlur={handleBlur}
+        placeholder={placeholder}
+      />
+      {err ? <p className="admin-inline-error">{err}</p> : null}
+    </div>
+  );
+}
+
 function VisualMediaPicker({
   label,
   help,
@@ -116,7 +177,13 @@ function VisualMediaPicker({
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [draftUrl, setDraftUrl] = useState(value?.startsWith("data:") ? "" : value || "");
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    setDraftUrl(value?.startsWith("data:") ? "" : value || "");
+    setError("");
+  }, [value]);
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
@@ -167,7 +234,11 @@ function VisualMediaPicker({
             <input
               ref={inputRef}
               type="file"
-              accept={mediaType === "video" ? "video/*" : "image/*"}
+              accept={
+                mediaType === "video"
+                  ? "video/mp4,video/webm,video/ogg"
+                  : "image/png,image/jpeg,image/webp,image/gif"
+              }
               onChange={handleFileChange}
               hidden
             />
@@ -186,12 +257,33 @@ function VisualMediaPicker({
         <input
           type="text"
           className="admin-input admin-input-subtle"
-          value={value?.startsWith("data:") ? "" : value || ""}
-          onChange={(e) => onChange(e.target.value)}
+          value={draftUrl}
+          onChange={(e) => {
+            const raw = e.target.value;
+            setDraftUrl(raw);
+            if (!raw.trim()) {
+              setError("");
+              onChange("");
+              return;
+            }
+            const safe = sanitizeSafeUrl(raw, { allowDataMedia: true });
+            if (safe) {
+              setError("");
+              onChange(safe);
+            }
+          }}
+          onBlur={() => {
+            const trimmed = draftUrl.trim();
+            if (!trimmed) return;
+            const safe = sanitizeSafeUrl(trimmed, { allowDataMedia: true });
+            if (!safe) {
+              setError("Enter a valid https:// URL or relative / path.");
+            }
+          }}
           placeholder={
             value?.startsWith("data:")
-              ? "Uploaded from your computer (or paste a web URL to replace)"
-              : `Or paste a ${mediaType} link / file path...`
+              ? "Uploaded from your computer (or paste a https:// URL to replace)"
+              : `Or paste a https:// ${mediaType} link or /images/... path`
           }
         />
 
@@ -1736,29 +1828,35 @@ function ContactAdminTab({ content, updateSection }) {
             rows={2}
           />
           <div className="admin-grid-2">
-            <Field
+            <SafeUrlField
               label="Instagram Link"
               value={contact.instagram}
               onChange={(v) => updateContact({ instagram: v })}
+              errorText="Social links must begin with https://"
             />
-            <Field
+            <SafeUrlField
               label="Facebook Link"
               value={contact.facebook}
               onChange={(v) => updateContact({ facebook: v })}
+              errorText="Social links must begin with https://"
             />
           </div>
           <details className="admin-advanced">
             <summary>Map Embed &amp; Directions Links</summary>
             <div className="admin-grid-2" style={{ marginTop: "12px" }}>
-              <Field
+              <SafeUrlField
                 label="Google Maps Embed URL"
                 value={contact.googleMapsUrl}
                 onChange={(v) => updateContact({ googleMapsUrl: v })}
+                validator={(v) => sanitizeGoogleMapsUrl(v, "")}
+                errorText="Must use an https:// Google Maps URL (maps.google.com or google.com/maps)."
               />
-              <Field
+              <SafeUrlField
                 label="Google Maps Clickable Directions Link"
                 value={contact.googleMapsLink}
                 onChange={(v) => updateContact({ googleMapsLink: v })}
+                validator={(v) => sanitizeGoogleMapsUrl(v, "")}
+                errorText="Must use an https:// Google Maps URL (maps.google.com or google.com/maps)."
               />
             </div>
           </details>
@@ -1930,7 +2028,7 @@ function EnquiriesAdminTab({ content, updateSection }) {
     <section className="admin-card">
       <SectionTop
         title="Customer Messages & Enquiries"
-        subtitle="Every submission from the Contact page appears here automatically."
+        subtitle="Submissions are stored locally in this browser's storage. Clear test or customer records on shared devices."
         liveTo="/contact"
         liveLabel="Open Contact Page"
         action={

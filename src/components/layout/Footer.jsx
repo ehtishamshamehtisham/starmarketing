@@ -39,7 +39,6 @@ export default function Footer() {
               <Link to="/gallery">Gallery</Link>
               <Link to="/contact">Contact</Link>
               <Link to="/privacy-policy">Privacy Policy</Link>
-              <Link to="/admin">Admin Panel</Link>
             </div>
           </div>
 

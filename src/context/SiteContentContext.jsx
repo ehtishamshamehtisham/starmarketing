@@ -10,6 +10,7 @@ import {
   DEFAULT_HOME_GALLERY
 } from "../data/defaultGallery";
 import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCatalog";
+import { sanitizeContentUrls } from "../utils/urlSecurity";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
 const CATALOG_VERSION = "2026-12-02-catalog-v13";
@@ -145,7 +146,7 @@ function mergeWithDefaults(defaults, parsed) {
       ]
     : defaults.brands;
 
-  return {
+  const merged = {
     ...defaults,
     ...parsed,
     catalogVersion: CATALOG_VERSION,
@@ -186,6 +187,7 @@ function mergeWithDefaults(defaults, parsed) {
     contactInfo: { ...defaults.contactInfo, ...(parsed.contactInfo || {}) },
     enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : []
   };
+  return sanitizeContentUrls(merged, defaults);
 }
 
 function loadSavedContent() {
@@ -251,7 +253,7 @@ export function SiteContentProvider({ children }) {
   const importContent = useCallback((incoming) => {
     if (!incoming || typeof incoming !== "object") return false;
     const defaults = buildDefaultContent();
-    setContent({
+    const merged = {
       ...defaults,
       ...incoming,
       philosophy: { ...defaults.philosophy, ...(incoming.philosophy || {}) },
@@ -260,24 +262,25 @@ export function SiteContentProvider({ children }) {
       galleryPage: { ...defaults.galleryPage, ...(incoming.galleryPage || {}) },
       contactInfo: { ...defaults.contactInfo, ...(incoming.contactInfo || {}) },
       enquiries: Array.isArray(incoming.enquiries) ? incoming.enquiries : []
-    });
+    };
+    setContent(sanitizeContentUrls(merged, defaults));
     return true;
   }, []);
 
   const addEnquiry = useCallback((entry) => {
     const record = {
       id: `enq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      name: String(entry?.name || "").trim(),
-      phone: String(entry?.phone || "").trim(),
-      email: String(entry?.email || "").trim(),
-      category: String(entry?.category || "General"),
-      message: String(entry?.message || "").trim(),
+      name: String(entry?.name || "").trim().slice(0, 120),
+      phone: String(entry?.phone || "").trim().slice(0, 24),
+      email: String(entry?.email || "").trim().slice(0, 120),
+      category: String(entry?.category || "General").trim().slice(0, 80) || "General",
+      message: String(entry?.message || "").trim().slice(0, 2000),
       createdAt: new Date().toISOString(),
       status: "unread"
     };
     setContent((prev) => ({
       ...prev,
-      enquiries: [record, ...(Array.isArray(prev.enquiries) ? prev.enquiries : [])]
+      enquiries: [record, ...(Array.isArray(prev.enquiries) ? prev.enquiries : [])].slice(0, 100)
     }));
     return record;
   }, []);

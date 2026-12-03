@@ -1,13 +1,14 @@
 import { useId } from "react";
 import { useSiteContent } from "../../context/SiteContentContext";
+import { sanitizeSafeUrl } from "../../utils/urlSecurity";
 
 export default function SocialLinks({ showLabels = false, compact = false, className = "" }) {
   const { content } = useSiteContent();
   const { contactInfo } = content;
   const cleanWa = String(contactInfo.whatsapp || "").replace(/\D+/g, "");
   const social = {
-    instagram: contactInfo.instagram,
-    facebook: contactInfo.facebook,
+    instagram: sanitizeSafeUrl(contactInfo.instagram),
+    facebook: sanitizeSafeUrl(contactInfo.facebook),
     whatsapp: cleanWa
       ? `https://wa.me/${cleanWa}?text=${encodeURIComponent("Hello Star Marketing, I would like to enquire about your electrical appliances and lighting.")}`
       : null

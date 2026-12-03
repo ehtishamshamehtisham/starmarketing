@@ -7,6 +7,7 @@ import Button from "../components/common/Button";
 import SocialLinks from "../components/common/SocialLinks";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useSiteContent } from "../context/SiteContentContext";
+import { sanitizeGoogleMapsUrl } from "../utils/urlSecurity";
 
 export default function Contact() {
   const pageRef = useRef(null);
@@ -122,9 +123,10 @@ export default function Contact() {
           }\nCategory: ${lastSubmitted.category}\n\nMessage:\n${lastSubmitted.message}`
         )}`
       : null;
-  const mapEmbedUrl =
-    contact.googleMapsUrl ||
+  const defaultMapEmbed =
     "https://maps.google.com/maps?q=Renuka+Complex,+Syed+Jung+Ln,+Troop+Bazaar,+Koti,+Hyderabad,+Telangana+500001&t=&z=16&ie=UTF8&iwloc=&output=embed";
+  const mapEmbedUrl = sanitizeGoogleMapsUrl(contact.googleMapsUrl, defaultMapEmbed);
+  const safeMapsLink = sanitizeGoogleMapsUrl(contact.googleMapsLink, mapEmbedUrl);
 
   return (
     <PageTransition>
@@ -196,7 +198,7 @@ export default function Contact() {
                   <div>
                     <div className="spec-row__key">Showroom Location</div>
                     <div className="spec-row__val" style={{ marginTop: "6px" }}>
-                      <a href={contact.googleMapsLink || mapEmbedUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                      <a href={safeMapsLink} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>
                         {contact.address}
                       </a>
                     </div>
@@ -225,6 +227,7 @@ export default function Contact() {
                     id="c-name"
                     className="contact-input"
                     required
+                    maxLength={120}
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     placeholder="Your full name"
@@ -238,6 +241,7 @@ export default function Contact() {
                     type="tel"
                     className="contact-input"
                     required
+                    maxLength={24}
                     value={formState.phone}
                     onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                     placeholder="Your contact number"
@@ -250,6 +254,7 @@ export default function Contact() {
                     id="c-email"
                     type="email"
                     className="contact-input"
+                    maxLength={120}
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     placeholder="name@example.com"
@@ -279,6 +284,7 @@ export default function Contact() {
                     rows="3"
                     className="contact-input"
                     required
+                    maxLength={2000}
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Tell us about your requirements..."
