@@ -495,7 +495,7 @@
   position: relative;
   width: 100%;
   min-height: 112vh;
-  padding: 440px 0 48px;
+  padding: 460px 0 56px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -525,7 +525,7 @@
 
 .sig-stage__bg-img--clean {
   object-fit: contain;
-  padding: 76px 24px 185px;
+  padding: 44px 28px 310px;
   transform: scale(1);
   filter: none;
 }
@@ -544,8 +544,15 @@
 }
 
 .sig-stage__scrim.is-light-clean {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.72) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 44%,
+    rgba(17, 17, 19, 0.16) 56%,
+    rgba(14, 14, 17, 0.72) 70%,
+    rgba(11, 11, 13, 0.96) 84%,
+    #0b0b0d 100%
+  );
 }
 
 .sig-stage__marquee {
@@ -553,7 +560,9 @@
   z-index: 2;
   width: 100%;
   overflow: hidden;
-  padding: 16px 0;
+  padding: 20px 0 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .sig-stage__track {
@@ -597,9 +606,11 @@
   text-align: inherit;
   overflow: hidden;
   border-radius: 0;
-  border: 1px solid rgba(17, 17, 17, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   background-color: #ffffff;
-  box-shadow: 0 14px 34px rgba(17, 17, 17, 0.1);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.56),
+    0 8px 20px rgba(0, 0, 0, 0.34);
   transition: transform 500ms var(--ease-premium),
     border-color 400ms var(--ease-premium),
     box-shadow 500ms var(--ease-premium);
@@ -608,8 +619,11 @@
 .sig-card:hover,
 .sig-card.is-active {
   border-color: var(--color-champagne);
-  transform: translateY(-6px);
-  box-shadow: 0 22px 46px rgba(17, 17, 17, 0.16);
+  transform: translateY(-8px);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.72),
+    0 0 0 1.5px var(--color-champagne),
+    0 0 28px rgba(180, 154, 112, 0.24);
 }
 
 .sig-card__media {
@@ -664,24 +678,23 @@
 }
 
 .sig-stage__pause {
-  position: absolute;
-  right: 28px;
-  bottom: 24px;
-  z-index: 3;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(17, 17, 17, 0.2);
-  background: rgba(255, 255, 255, 0.92);
-  color: #111111;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(17, 17, 19, 0.85);
+  color: var(--color-soft-ivory);
+  backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.1);
-  transition: border-color 300ms ease, background-color 300ms ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease;
 }
 
 .sig-stage__pause:hover {
   border-color: var(--color-champagne);
-  background: #ffffff;
+  background: rgba(11, 11, 13, 0.98);
+  color: var(--color-champagne);
 }
 
 .sig-stage__footer {
@@ -689,19 +702,22 @@
   z-index: 2;
   display: flex;
   justify-content: center;
-  margin-top: 84px;
-  padding: 0 68px;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+  padding: 0 24px;
 }
 
 .sig-stage__cta {
-  background-color: #111111;
-  color: var(--color-warm-ivory);
-  border-color: #111111;
+  background-color: var(--color-warm-ivory);
+  color: #111111;
+  border-color: var(--color-warm-ivory);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .sig-stage__cta:hover {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: var(--color-champagne);
+  color: #111111;
   border-color: var(--color-champagne);
 }
 
@@ -2778,25 +2794,32 @@
   }
 
   .sig-stage {
-    min-height: 86vh;
-    padding: 230px 0 44px;
+    min-height: 540px;
+    padding: 320px 0 36px;
   }
 
   .sig-stage__bg-img--clean {
-    padding: 44px 12px 148px;
+    padding: 24px 14px 250px;
+  }
+
+  .sig-stage__scrim.is-light-clean {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(17, 17, 19, 0.14) 60%,
+      rgba(14, 14, 17, 0.74) 72%,
+      rgba(11, 11, 13, 0.96) 85%,
+      #0b0b0d 100%
+    );
   }
 
   .sig-stage__footer {
-    margin-top: 52px;
+    margin-top: 26px;
   }
 
   .sig-card {
-    width: 175px;
-  }
-
-  .sig-stage__pause {
-    right: 16px;
-    bottom: 16px;
+    width: 168px;
   }
 
   .collections-intro {
@@ -4046,16 +4069,16 @@
   }
 
   .sig-stage {
-    min-height: clamp(540px, 68svh, 760px);
-    padding: 250px 0 48px;
+    min-height: clamp(560px, 70svh, 760px);
+    padding: 340px 0 48px;
   }
 
   .sig-stage__bg-img--clean {
-    padding: 64px 20px 168px;
+    padding: 36px 20px 260px;
   }
 
   .sig-stage__footer {
-    margin-top: 52px;
+    margin-top: 38px;
   }
 }
 
@@ -4120,16 +4143,16 @@
   }
 
   .sig-stage {
-    min-height: clamp(540px, 72svh, 760px);
-    padding: 250px 0 48px;
+    min-height: 580px;
+    padding: 360px 0 42px;
   }
 
   .sig-stage__bg-img--clean {
-    padding: 50px 18px 156px;
+    padding: 28px 20px 270px;
   }
 
   .sig-stage__footer {
-    margin-top: 44px;
+    margin-top: 32px;
   }
 
   .lighting-split__left {
@@ -4199,6 +4222,31 @@
   .philosophy-media {
     width: 100%;
     aspect-ratio: 16 / 10;
+  }
+
+  .sig-stage {
+    min-height: 540px;
+    padding: 320px 0 36px;
+  }
+
+  .sig-stage__bg-img--clean {
+    padding: 24px 14px 250px;
+  }
+
+  .sig-stage__scrim.is-light-clean {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(17, 17, 19, 0.14) 60%,
+      rgba(14, 14, 17, 0.74) 72%,
+      rgba(11, 11, 13, 0.96) 85%,
+      #0b0b0d 100%
+    );
+  }
+
+  .sig-stage__footer {
+    margin-top: 26px;
   }
 
   .type-hero {
@@ -4434,20 +4482,35 @@
   }
 
   .sig-stage {
-    min-height: 490px;
-    padding: 185px 0 36px;
+    min-height: 455px;
+    padding: 215px 0 32px;
   }
 
   .sig-stage__bg-img--clean {
-    padding: 36px 10px 136px;
+    padding: 18px 10px 210px;
+  }
+
+  .sig-stage__group {
+    gap: 14px;
+    padding-right: 14px;
   }
 
   .sig-card {
-    width: 148px;
+    width: 144px;
+  }
+
+  .sig-stage__footer {
+    margin-top: 22px;
+    padding: 0 18px;
+  }
+
+  .sig-stage__pause {
+    width: 40px;
+    height: 40px;
   }
 
   .sig-card__brand-bar {
-    min-height: 50px;
+    min-height: 48px;
     padding: 8px 10px;
   }
 

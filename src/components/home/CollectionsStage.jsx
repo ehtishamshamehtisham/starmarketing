@@ -198,32 +198,31 @@ export default function CollectionsStage() {
         </div>
       </div>
 
-      {/* View Products CTA linking to /products */}
+      {/* View Products CTA + Play / Pause Control */}
       <div className="sig-stage__footer">
         <Button to="/products" arrow="↗" className="sig-stage__cta">
           View Products
         </Button>
-      </div>
 
-      {/* Bottom-Right Play / Pause Control */}
-      <button
-        type="button"
-        className="sig-stage__pause"
-        onClick={() => setIsManuallyPaused((p) => !p)}
-        aria-label={isManuallyPaused ? "Resume showcase motion" : "Pause showcase motion"}
-        title={isManuallyPaused ? "Resume motion" : "Pause motion"}
-      >
-        {isManuallyPaused ? (
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="5" width="4" height="14" />
-            <rect x="14" y="5" width="4" height="14" />
-          </svg>
-        )}
-      </button>
+        <button
+          type="button"
+          className="sig-stage__pause"
+          onClick={() => setIsManuallyPaused((p) => !p)}
+          aria-label={isManuallyPaused ? "Resume showcase motion" : "Pause showcase motion"}
+          title={isManuallyPaused ? "Resume motion" : "Pause motion"}
+        >
+          {isManuallyPaused ? (
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" />
+              <rect x="14" y="5" width="4" height="14" />
+            </svg>
+          )}
+        </button>
+      </div>
     </section>
   );
 }

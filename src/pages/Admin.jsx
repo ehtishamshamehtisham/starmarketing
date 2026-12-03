@@ -40,8 +40,12 @@ const PRODUCT_CATEGORIES = [
 const GALLERY_CATEGORIES = [
   "Ceiling Fans",
   "Tube Lights",
+  "LED Lighting",
   "Decorative Lighting",
+  "Modular Switches",
+  "Switchgear & Wiring",
   "Home Appliances",
+  "Showroom Film",
   "Living Spaces",
 ];
 
@@ -244,8 +248,8 @@ function OverviewTab({ content, onNavigate }) {
       tab: "gallery",
       title: "Gallery Page",
       liveTo: "/gallery",
-      count: `${content.galleryPage?.mosaic?.length || 0} Gallery Photos`,
-      desc: "Add, replace, or remove showcase photos on the Gallery page.",
+      count: `${content.galleryPage?.mosaic?.length || 0} Gallery Items`,
+      desc: "Add, replace, or remove showcase photos and film tiles on the Gallery page.",
     },
     {
       tab: "contact",
@@ -332,11 +336,13 @@ function LandingAdminTab({ content, updateSection }) {
       ...slides,
       {
         id: `hero-${Date.now()}`,
-        image: "/assets/hero-ceiling-fan.jpg",
+        image: "/images/hero-slides/star-marketing-hero-fan.jpg",
+        mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.jpg",
         alt: "Star Marketing showcase",
         title: "Architectural Detail.",
         description: "Engineered for modern Hyderabad interiors.",
         objectPosition: "center center",
+        mobileObjectPosition: "50% 0%",
         vignetteMode: "default",
       },
     ];
@@ -366,7 +372,7 @@ function LandingAdminTab({ content, updateSection }) {
       {
         id: `home-gallery-${Date.now()}`,
         title: "New Showcase Photo",
-        image: "/assets/hero-ceiling-fan.jpg",
+        image: "/images/gallery/ceiling-fan-9x16.jpg",
       },
     ]);
   };
@@ -493,7 +499,16 @@ function LandingAdminTab({ content, updateSection }) {
                   />
                   <details className="admin-advanced">
                     <summary>Advanced Photo Options (Optional)</summary>
-                    <div className="admin-grid-2" style={{ marginTop: "12px" }}>
+                    <div style={{ marginTop: "12px", display: "grid", gap: "12px" }}>
+                      <VisualMediaPicker
+                        label="Mobile & iPad Portrait Photo (3:4, Optional)"
+                        help="Shown on phones and iPads; leave empty to reuse desktop photo."
+                        value={activeSlide.mobileImage || ""}
+                        onChange={(v) => updateSlide(safeIdx, { mobileImage: v })}
+                        mediaType="image"
+                        compact
+                      />
+                      <div className="admin-grid-2">
                       <Field
                         label="Photo Description (SEO Alt Text)"
                         value={activeSlide.alt}
@@ -515,6 +530,7 @@ function LandingAdminTab({ content, updateSection }) {
                           <option value="center 65%">Lower Center</option>
                         </select>
                       </div>
+                    </div>
                     </div>
                   </details>
                   {slides.length > 1 ? (
@@ -771,7 +787,7 @@ function BrandsAdminTab({ content, updateSection }) {
       route: `/brands/${slug}`,
       categories: ["Ceiling Fans", "LED Lighting"],
       summary: "Curated electrical solutions available at Star Marketing Hyderabad.",
-      lineupImage: "/assets/hero-ceiling-fan.jpg",
+      lineupImage: "/images/hero-slides/star-marketing-hero-fan.jpg",
     };
     updateSection("brands", [...brands, newBrand]);
     setSelectedId(newBrand.id);
@@ -1049,16 +1065,16 @@ function ProductsAdminTab({ content, updateSection }) {
       supportsRotation: false,
       supportsLightingModes: false,
       images: {
-        hero: "/assets/hero-ceiling-fan.jpg",
-        gallery: ["/assets/hero-ceiling-fan.jpg"],
-        details: ["/assets/hero-ceiling-fan.jpg"],
+        hero: "/images/products/ceiling-fan.jpg",
+        gallery: ["/images/products/ceiling-fan.jpg"],
+        details: ["/images/products/ceiling-fan.jpg"],
       },
       finishes: [
         {
           id: "obsidian",
           name: "Matte Black",
           color: "#1a1a1a",
-          image: "/assets/hero-ceiling-fan.jpg",
+          image: "/images/products/ceiling-fan.jpg",
           available: true,
         },
       ],
@@ -1069,8 +1085,9 @@ function ProductsAdminTab({ content, updateSection }) {
         },
       ],
       specifications: {
-        Dimensions: "Standard Fit",
-        "Power Supply": "230V ~ 50Hz AC",
+        material: "Standard build & finish",
+        dimensions: "Standard Fit",
+        voltage: "230V ~ 50Hz AC",
       },
       warranty: {
         duration: "2 Years",
@@ -1532,7 +1549,7 @@ function GalleryAdminTab({ content, updateSection }) {
       {
         id: `mosaic-${Date.now()}`,
         area: "g1",
-        src: "/assets/hero-ceiling-fan.jpg",
+        src: "/images/gallery/ceiling-fan-9x16.jpg",
         title: "New Showroom Photo",
         category: "Ceiling Fans",
       },
