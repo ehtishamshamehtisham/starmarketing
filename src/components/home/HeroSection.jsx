@@ -12,6 +12,7 @@ export default function HeroSection() {
 
   const heroRef = useRef(null);
   const slideRefs = useRef([]);
+  const videoRefs = useRef([]);
   const titleRef = useRef(null);
   const descRef = useRef(null);
   const slideTlRef = useRef(null);
@@ -20,7 +21,19 @@ export default function HeroSection() {
   const [prevIndex, setPrevIndex] = useState(null);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 1024px)").matches : false
+  );
   const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mq = window.matchMedia("(max-width: 1024px)");
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const safeIndex = activeIndex < heroSlides.length ? activeIndex : 0;
   const currentSlide = heroSlides[safeIndex] || heroSlides[0];
@@ -143,14 +156,35 @@ export default function HeroSection() {
     }
   }, [activeIndex, prevIndex, direction, reducedMotion]);
 
-  // Peaceful auto-advance every 7.5s
+  const currentHasVideo = Boolean(
+    !reducedMotion &&
+      (isMobileViewport && currentSlide.mobileVideo
+        ? currentSlide.mobileVideo
+        : currentSlide.video || currentSlide.mobileVideo)
+  );
+
+  // Sync video playback: restart active video from 0 and pause inactive videos
   useEffect(() => {
-    if (reducedMotion || isPaused) return undefined;
+    videoRefs.current.forEach((vid, idx) => {
+      if (!vid) return;
+      if (idx === safeIndex && !reducedMotion) {
+        vid.currentTime = 0;
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, [safeIndex, isMobileViewport, reducedMotion]);
+
+  // Peaceful auto-advance every 7.5s for image slides (video slides advance cleanly onEnded)
+  useEffect(() => {
+    if (reducedMotion || isPaused || currentHasVideo) return undefined;
     const timer = window.setInterval(() => {
       transitionTo(safeIndex + 1, 1);
     }, 7500);
     return () => window.clearInterval(timer);
-  }, [safeIndex, isPaused, reducedMotion, transitionTo]);
+  }, [safeIndex, isPaused, reducedMotion, currentHasVideo, transitionTo]);
 
   return (
     <>
@@ -161,29 +195,71 @@ export default function HeroSection() {
         onMouseLeave={() => setIsPaused(false)}
       >
         <div className="hero-chapter__media">
-          {heroSlides.map((slide, idx) => (
-            <picture key={slide.id} style={{ display: "contents" }}>
-              {slide.mobileImage ? (
-                <source media="(max-width: 1024px)" srcSet={slide.mobileImage} />
-              ) : null}
-              <img
-                ref={(el) => {
-                  slideRefs.current[idx] = el;
-                }}
-                src={slide.image}
-                alt={slide.alt || slide.title}
-                className={`hero-slide-img ${idx === safeIndex ? "is-current" : ""} ${
-                  slide.mobileFit === "contain" ? "hero-slide-img--contain-mobile" : ""
-                } ${slide.mobileTopInset ? "hero-slide-img--top-inset-mobile" : ""}`.trim()}
-                style={{
-                  "--hero-desktop-pos": slide.objectPosition || "center center",
-                  "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
-                }}
-                loading="eager"
-                decoding="async"
-              />
-            </picture>
-          ))}
+          {heroSlides.map((slide, idx) => {
+            const slideClasses = `hero-slide-img ${idx === safeIndex ? "is-current" : ""} ${
+              slide.mobileFit === "contain" ? "hero-slide-img--contain-mobile" : ""
+            } ${slide.mobileTopInset ? "hero-slide-img--top-inset-mobile" : ""}`.trim();
+            const videoSrc =
+              isMobileViewport && slide.mobileVideo
+                ? slide.mobileVideo
+                : slide.video || slide.mobileVideo;
+
+            if (videoSrc && !reducedMotion) {
+              return (
+                <div
+                  key={slide.id}
+                  ref={(el) => {
+                    slideRefs.current[idx] = el;
+                  }}
+                  className={`${slideClasses} hero-slide-video-wrap`}
+                >
+                  <video
+                    key={videoSrc}
+                    ref={(el) => {
+                      videoRefs.current[idx] = el;
+                    }}
+                    src={videoSrc}
+                    poster={isMobileViewport && slide.mobileImage ? slide.mobileImage : slide.image}
+                    className="hero-slide-video__el"
+                    style={{
+                      "--hero-desktop-pos": slide.objectPosition || "center center",
+                      "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
+                    }}
+                    autoPlay={idx === safeIndex}
+                    muted
+                    playsInline
+                    preload="auto"
+                    onEnded={() => {
+                      if (idx === safeIndex) handleNext();
+                    }}
+                    aria-label={slide.alt || slide.title}
+                  />
+                </div>
+              );
+            }
+
+            return (
+              <picture key={slide.id} style={{ display: "contents" }}>
+                {slide.mobileImage ? (
+                  <source media="(max-width: 1024px)" srcSet={slide.mobileImage} />
+                ) : null}
+                <img
+                  ref={(el) => {
+                    slideRefs.current[idx] = el;
+                  }}
+                  src={slide.image}
+                  alt={slide.alt || slide.title}
+                  className={slideClasses}
+                  style={{
+                    "--hero-desktop-pos": slide.objectPosition || "center center",
+                    "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
+                  }}
+                  loading="eager"
+                  decoding="async"
+                />
+              </picture>
+            );
+          })}
           <div
             className={`hero-chapter__vignette ${currentSlide.vignetteMode === "framed" ? "hero-chapter__vignette--framed" : ""
               }`}

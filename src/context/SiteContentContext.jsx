@@ -13,7 +13,7 @@ import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCata
 import { sanitizeContentUrls } from "../utils/urlSecurity";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-02-catalog-v13";
+const CATALOG_VERSION = "2026-12-04-hero-video-v17";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
@@ -152,7 +152,16 @@ function mergeWithDefaults(defaults, parsed) {
     catalogVersion: CATALOG_VERSION,
     heroSlides:
       catalogUpToDate && Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0
-        ? parsed.heroSlides
+        ? parsed.heroSlides.map((slide) => {
+            const def = defaults.heroSlides.find((d) => d.id === slide?.id);
+            return def
+              ? {
+                  ...slide,
+                  video: slide.video || def.video || "",
+                  mobileVideo: slide.mobileVideo || def.mobileVideo || ""
+                }
+              : slide;
+          })
         : defaults.heroSlides,
     brands: mergedBrands,
     products: mergedProducts,

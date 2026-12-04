@@ -65,7 +65,9 @@ export function sanitizeContentUrls(content, defaults) {
       ? content.heroSlides.map((slide, idx) => ({
           ...slide,
           image: sanitizeMedia(slide?.image, defaults.heroSlides?.[idx]?.image || "/images/hero-slides/star-marketing-hero-fan.jpg"),
-          mobileImage: sanitizeMedia(slide?.mobileImage, "")
+          mobileImage: sanitizeMedia(slide?.mobileImage, ""),
+          video: sanitizeMedia(slide?.video, defaults.heroSlides?.[idx]?.video || ""),
+          mobileVideo: sanitizeMedia(slide?.mobileVideo, defaults.heroSlides?.[idx]?.mobileVideo || "")
         }))
       : defaults.heroSlides,
     philosophy: {
