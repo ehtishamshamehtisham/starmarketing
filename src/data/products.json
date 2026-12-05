@@ -44,13 +44,14 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "50W – 75W (High-Speed Induction)",
         "motor": "Copper-wound high-torque induction motor",
         "bladeSize": "1200 mm",
         "dimensions": null,
         "material": "Metallic housing with moisture-resistant finished blades",
-        "voltage": null,
-        "speed": null
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "350 – 400 RPM (5-Step Regulator)",
+        "mounting": "Ceiling Downrod Mount"
       },
       "warranty": {
         "duration": null,
@@ -65,7 +66,17 @@
       "seo": {
         "title": "Ceiling Fan | Star Marketing",
         "description": "Balanced 3-blade 1200mm residential ceiling fans featuring copper-wound high-torque motors across leading models including Crompton Aura2 & HighSpeed, Havells Festiva, Orient Wendy, and Usha Striker."
-      }
+      },
+      "brandIds": [
+        "atomberg",
+        "crompton",
+        "havells",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard",
+        "anchor"
+      ]
     },
     {
       "id": "bldc-ceiling-fan",
@@ -120,11 +131,12 @@
       "specifications": {
         "power": "28W – 35W",
         "motor": "Brushless DC (BLDC) motor",
-        "bladeSize": null,
+        "bladeSize": "1200 mm (48 inch)",
         "dimensions": null,
         "material": "Slim BLDC hub with sculpted composite blades",
-        "voltage": null,
-        "speed": "RF/IR remote control with timer & boost mode"
+        "voltage": "165V – 285V AC, 50Hz (Wide Voltage)",
+        "speed": "RF/IR remote control with timer & boost mode",
+        "mounting": "Ceiling Downrod Mount"
       },
       "warranty": {
         "duration": null,
@@ -139,7 +151,16 @@
       "seo": {
         "title": "BLDC Ceiling Fan | Star Marketing",
         "description": "Energy-saving 28W-35W brushless DC ceiling fans with RF/IR remote control, timer, and boost mode — featuring top-selling models like Atomberg Renesa & Efficio, Crompton Energion, Orient Ecotech, and Havells Ambrose BLDC."
-      }
+      },
+      "brandIds": [
+        "atomberg",
+        "crompton",
+        "havells",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "led-panel-light",
@@ -197,9 +218,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Powder-coated aluminum rim & polycarbonate diffuser",
-        "voltage": null,
+        "voltage": "160V – 270V AC, 50Hz",
         "speed": null,
-        "mounting": "Recessed ceiling"
+        "mounting": "Recessed ceiling",
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool White",
+        "protection": "2.5kV – 4kV In-built Surge Protection"
       },
       "warranty": {
         "duration": null,
@@ -214,7 +237,17 @@
       "seo": {
         "title": "LED Panel Light | Star Marketing",
         "description": "Slim recessed round LED false-ceiling panel lights (6W to 22W) with anti-glare diffusers and surge-protected drivers across Philips AstraLine & Marcas, Wipro Garnet, Havells Trim, and Crompton Star Lord series."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm",
+        "anchor"
+      ]
     },
     {
       "id": "square-led-light",
@@ -272,9 +305,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Die-cast rim with frosted diffuser lens",
-        "voltage": null,
+        "voltage": "160V – 270V AC, 50Hz",
         "speed": null,
-        "mounting": "Recessed & surface ceiling"
+        "mounting": "Recessed & surface ceiling",
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool White",
+        "protection": "2.5kV – 4kV In-built Surge Protection"
       },
       "warranty": {
         "duration": null,
@@ -289,7 +324,16 @@
       "seo": {
         "title": "Square LED Light | Star Marketing",
         "description": "Architectural square recessed & surface LED ceiling panels (8W to 18W) with crisp ceiling bezels from Philips FullGlow, Wipro Garnet Square, Havells Trim, and Goldmedal G-Line ranges."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm"
+      ]
     },
     {
       "id": "modular-switch",
@@ -347,9 +391,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Flame-retardant polycarbonate with metallic inner bezel",
-        "voltage": null,
+        "voltage": "240V AC, 50Hz",
         "speed": null,
-        "currentRating": "6A / 10A / 16A / 20A"
+        "currentRating": "6A / 10A / 16A / 20A",
+        "mounting": "1M / 2M Flush Modular Box",
+        "protection": "IP20 Shuttered & Spark-Shielded Contacts"
       },
       "warranty": {
         "duration": null,
@@ -364,7 +410,15 @@
       "seo": {
         "title": "Modular Switch | Star Marketing",
         "description": "Precision-click flame-retardant polycarbonate modular switches (6A, 10A, 16A, 20A) and indicator modules across Anchor Roma Classic & Ziva, Goldmedal Curve, GM FourFive, and Anchor Penta Modular series."
-      }
+      },
+      "brandIds": [
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "havells",
+        "wipro"
+      ]
     },
     {
       "id": "mixer-grinder",
@@ -418,13 +472,14 @@
       ],
       "specifications": {
         "power": "500W – 750W",
-        "motor": null,
+        "motor": "100% Copper Heavy-Duty Motor",
         "bladeSize": null,
         "dimensions": null,
         "material": "ABS body with food-grade stainless steel jars",
-        "voltage": null,
-        "speed": null,
-        "capacity": "3 stainless steel jars (wet & dry grinding)"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "3-Speed Rotary Control with Incher / Pulse",
+        "capacity": "3 stainless steel jars (wet & dry grinding)",
+        "protection": "Automatic Overload Protector"
       },
       "warranty": {
         "duration": null,
@@ -439,7 +494,17 @@
       "seo": {
         "title": "Mixer Grinder | Star Marketing",
         "description": "Heavy-duty 500W to 750W three-jar stainless steel mixer grinders built for wet and dry grinding, featuring Crompton Ameo, Prestige Iris Plus, Usha Thunderbolt, Philips HL7756, and Unichef Pro series."
-      }
+      },
+      "brandIds": [
+        "crompton",
+        "usha",
+        "havells",
+        "orient",
+        "unichef",
+        "prestige",
+        "eleenova",
+        "philips"
+      ]
     },
     {
       "id": "induction-cooktop",
@@ -490,9 +555,10 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Micro-crystal glass surface with cool-touch body",
-        "voltage": null,
-        "speed": null,
-        "protection": "Auto voltage protection with preset menus"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "6 – 8 Preset Indian Cooking Modes + Timer",
+        "protection": "Auto voltage protection with preset menus",
+        "mounting": "Countertop Portable"
       },
       "warranty": {
         "duration": null,
@@ -507,7 +573,15 @@
       "seo": {
         "title": "Modular Switch Socket | Star Marketing",
         "description": "1600W-2000W polished crystal-glass touch induction cooktops with Indian preset cooking menus and auto voltage protection — stocking Prestige PIC 20.0 & 16.0+, Philips HD4928, Havells Insta Cook, and Usha CookJoy."
-      }
+      },
+      "brandIds": [
+        "orient",
+        "prestige",
+        "usha",
+        "havells",
+        "crompton",
+        "eleenova"
+      ]
     },
     {
       "id": "led-tube-light",
@@ -565,8 +639,11 @@
         "bladeSize": null,
         "dimensions": "4 ft T8 linear profile",
         "material": "Anodized aluminum body with optical polycarbonate diffuser",
-        "voltage": null,
-        "speed": null
+        "voltage": "160V – 270V AC, 50Hz",
+        "speed": null,
+        "colorTemp": "6500K Cool Daylight / 4000K Neutral",
+        "mounting": "Surface Wall / Ceiling Clip",
+        "protection": "2.5kV – 4kV Surge & Short-Circuit Protection"
       },
       "warranty": {
         "duration": null,
@@ -581,7 +658,16 @@
       "seo": {
         "title": "LED Tube Light | Star Marketing",
         "description": "Slim 4ft 20W-22W architectural linear LED tube battens with extruded housings and glare-free diffusers across Philips Essential T8, Wipro Garnet, Crompton Laser Ray, and Havells Pride series."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "anchor"
+      ]
     },
     {
       "id": "decorative-ceiling-light",
@@ -627,15 +713,16 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "12W – 48W Integrated LED",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Brushed metallic rings with frosted diffuser",
-        "voltage": null,
+        "voltage": "220V – 240V AC, 50Hz",
         "speed": null,
         "colorTemp": "Warm 3000K",
-        "mounting": "Suspended multi-ring ceiling chandelier"
+        "mounting": "Suspended multi-ring ceiling chandelier",
+        "protection": "Isolated Constant-Current LED Driver"
       },
       "warranty": {
         "duration": null,
@@ -650,7 +737,14 @@
       "seo": {
         "title": "Decorative Ceiling Light | Star Marketing",
         "description": "Multi-ring brushed champagne-gold LED ceiling chandeliers with warm 3000K acrylic diffusers curated across Goldmedal Aurelia, GM Lumina, Philips Decorative, and Havells architectural collections."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "philips",
+        "wipro",
+        "havells"
+      ]
     },
     {
       "id": "smart-modular-switch",
@@ -708,9 +802,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Toughened glass / brushed metallic frame & flame-retardant rockers",
-        "voltage": null,
+        "voltage": "220V – 240V AC, 50Hz",
         "speed": null,
-        "mounting": "Glass / brushed metallic plate with LED locators"
+        "mounting": "Glass / brushed metallic plate with LED locators",
+        "currentRating": "6A / 16A Wi-Fi & Touch Control",
+        "protection": "Overload & Surge Protected Capacitive Touch"
       },
       "warranty": {
         "duration": null,
@@ -725,7 +821,14 @@
       "seo": {
         "title": "Smart Modular Switch | Star Marketing",
         "description": "Toughened glass and brushed metallic smart and touch modular switch plates with subtle LED locators across Goldmedal Gifa & Air, GM G-Home, Anchor Roma Urban, and Wipro Smart series."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "anchor",
+        "havells",
+        "wipro"
+      ]
     },
     {
       "id": "decorative-pendant-light",
@@ -771,14 +874,15 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "7W – 18W LED / E27 Holder",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Anodized metal tubes with brushed brass-tone collars",
-        "voltage": null,
+        "voltage": "220V – 240V AC, 50Hz",
         "speed": null,
-        "mounting": "Suspended staggered drop-cylinder pendant"
+        "mounting": "Suspended staggered drop-cylinder pendant",
+        "colorTemp": "2700K – 3000K Warm Ambience"
       },
       "warranty": {
         "duration": null,
@@ -793,7 +897,14 @@
       "seo": {
         "title": "Decorative Pendant Light | Star Marketing",
         "description": "Staggered matte black and brushed brass drop-cylinder hanging pendant luminaires for dining islands and counters, curated from Goldmedal Verona, GM Arc, Philips Decorative, and Havells ranges."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "philips",
+        "wipro",
+        "havells"
+      ]
     },
     {
       "id": "modular-switch-plate",
@@ -866,7 +977,9 @@
         "dimensions": "2M to 18M modular frame sizes",
         "material": "Beveled toughened glass cover plate with chrome inner frame",
         "voltage": null,
-        "speed": null
+        "speed": null,
+        "mounting": "1M / 2M / 3M / 4M / 6M / 8M / 12M / 18M",
+        "protection": "UV-Stabilized & Scratch-Resistant Surface"
       },
       "warranty": {
         "duration": null,
@@ -881,7 +994,14 @@
       "seo": {
         "title": "Modular Switch Plate | Star Marketing",
         "description": "Architectural toughened-glass and metallic modular front cover plates (2M to 18M) in frosted silver, emerald, teal, and plum across Goldmedal Curve & Air, GM FourFive, Anchor Roma Allure, and Havells Crabtree."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "anchor",
+        "penta",
+        "havells"
+      ]
     },
     {
       "id": "modular-switch-socket",
@@ -939,9 +1059,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "UV-stabilized matte polycarbonate frame",
-        "voltage": null,
+        "voltage": "240V AC, 50Hz",
         "speed": null,
-        "currentRating": "6A / 16A shuttered 5-pin socket"
+        "currentRating": "6A / 16A shuttered 5-pin socket",
+        "mounting": "2M / 3M Flush Modular Box",
+        "protection": "Child-Safe Safety Shutter"
       },
       "warranty": {
         "duration": null,
@@ -956,7 +1078,15 @@
       "seo": {
         "title": "Modular Switch Socket | Star Marketing",
         "description": "Combined multi-switch and 6A/16A shuttered 5-pin modular power socket plates in charcoal matte and satin white from Anchor Roma, Goldmedal Curve, GM G-Nine, and Havells Fabio collections."
-      }
+      },
+      "brandIds": [
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "havells",
+        "wipro"
+      ]
     },
     {
       "id": "bldc-table-fan",
@@ -1002,13 +1132,14 @@
         }
       ],
       "specifications": {
-        "power": null,
-        "motor": null,
+        "power": "20W – 35W (BLDC / High-Speed)",
+        "motor": "Energy-efficient BLDC / Copper-wound motor",
         "bladeSize": "400 mm",
         "dimensions": null,
         "material": "ABS housing with fine-mesh protective guard",
-        "voltage": null,
-        "speed": "Multi-speed push control"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "Multi-speed push control",
+        "mounting": "Freestanding Tabletop"
       },
       "warranty": {
         "duration": null,
@@ -1023,7 +1154,16 @@
       "seo": {
         "title": "BLDC Table Fan | Star Marketing",
         "description": "400mm high-velocity desk and table fans with fine safety wire guards and multi-speed push controls — stocking Crompton HighFlo Wave Plus, Atomberg Renesa Desk, Usha Mist Air, and Orient Desk models."
-      }
+      },
+      "brandIds": [
+        "atomberg",
+        "crompton",
+        "havells",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "exhaust-fan",
@@ -1069,13 +1209,14 @@
         }
       ],
       "specifications": {
-        "power": null,
-        "motor": null,
+        "power": "25W – 45W",
+        "motor": "100% Copper high-speed ventilation motor",
         "bladeSize": null,
         "dimensions": "150 mm / 200 mm / 250 mm",
         "material": "Rust-proof polymer frame & precision-balanced blades",
-        "voltage": null,
-        "speed": null
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "1300 – 2200 RPM",
+        "mounting": "Wall / Window / Glass Cutout"
       },
       "warranty": {
         "duration": null,
@@ -1090,7 +1231,16 @@
       "seo": {
         "title": "Exhaust Fan | Star Marketing",
         "description": "High-RPM 150mm, 200mm & 250mm ventilation exhaust fans for kitchens and bathrooms across Crompton Brisk Air & Axial Air, Havells Ventil Air, Usha Crisp Air, and Orient Hill Air."
-      }
+      },
+      "brandIds": [
+        "crompton",
+        "havells",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard",
+        "anchor"
+      ]
     },
     {
       "id": "pedestal-fan",
@@ -1136,13 +1286,13 @@
         }
       ],
       "specifications": {
-        "power": null,
-        "motor": null,
+        "power": "55W – 115W",
+        "motor": "Thermal-overload protected copper motor",
         "bladeSize": "400 mm",
         "dimensions": null,
         "material": "Powder-coated metal guard & telescopic column",
-        "voltage": null,
-        "speed": null,
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "3-Speed Push Button (1350 – 2100 RPM)",
         "protection": "Thermal overload protection",
         "mounting": "Height-adjustable oscillating telescopic stand"
       },
@@ -1159,7 +1309,15 @@
       "seo": {
         "title": "Pedestal Fan | Star Marketing",
         "description": "400mm height-adjustable oscillating telescopic stand fans with weighted bases and thermal overload protection across Crompton Gale Plus, Usha Maxx Air, Orient Stand-32, and Havells Swing."
-      }
+      },
+      "brandIds": [
+        "crompton",
+        "havells",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "wall-fan",
@@ -1205,13 +1363,14 @@
         }
       ],
       "specifications": {
-        "power": null,
-        "motor": null,
+        "power": "50W – 60W",
+        "motor": "Copper-wound oscillating motor",
         "bladeSize": "400 mm",
         "dimensions": null,
         "material": "Reinforced wall mount with powder-coated safety guard",
-        "voltage": null,
-        "speed": "Oscillating pull-cord control"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "Oscillating pull-cord control",
+        "mounting": "Heavy-Duty Wall Bracket"
       },
       "warranty": {
         "duration": null,
@@ -1226,7 +1385,15 @@
       "seo": {
         "title": "Wall Fan | Star Marketing",
         "description": "400mm oscillating pull-cord wall-mounted fans for bedrooms, kitchens, and shops — featuring Crompton HighFlo Wave, Usha Mist Air Icy, Orient Wall-44, and Havells Platina models."
-      }
+      },
+      "brandIds": [
+        "crompton",
+        "havells",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "led-batten-light",
@@ -1275,11 +1442,13 @@
         "power": "20W – 24W",
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "2 ft (10W) / 4 ft (20W – 24W)",
         "material": "Extruded aluminum spine with polycarbonate diffuser",
-        "voltage": null,
+        "voltage": "160V – 270V AC, 50Hz",
         "speed": null,
-        "colorTemp": "3000K / 4000K / 6500K"
+        "colorTemp": "3000K / 4000K / 6500K",
+        "mounting": "Surface Wall / Ceiling Clip",
+        "protection": "2.5kV – 4kV In-built Surge Protection"
       },
       "warranty": {
         "duration": null,
@@ -1294,7 +1463,17 @@
       "seo": {
         "title": "LED Batten Light | Star Marketing",
         "description": "Extruded slim 20W & 24W wall and ceiling LED battens in 3000K/4000K/6500K across Philips AstraLine, Wipro Garnet, Crompton Lineo, and Orient Eternal series."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm",
+        "anchor"
+      ]
     },
     {
       "id": "usb-modular-socket",
@@ -1345,9 +1524,11 @@
         "bladeSize": null,
         "dimensions": "1M / 2M modular unit",
         "material": "Flame-retardant polycarbonate module with metallic trim",
-        "voltage": null,
+        "voltage": "240V AC Input · 5V / 9V / 12V DC USB Output",
         "speed": null,
-        "protection": "Dual USB-A & USB-C with surge protection"
+        "protection": "Dual USB-A & USB-C with surge protection",
+        "currentRating": "2.1A – 3.1A Fast Charge (Type-A & Type-C)",
+        "mounting": "1M / 2M Modular Grid"
       },
       "warranty": {
         "duration": null,
@@ -1362,7 +1543,15 @@
       "seo": {
         "title": "USB Modular Socket | Star Marketing",
         "description": "1M/2M dual USB-A and USB-C fast wall-charging modular sockets with surge protection across Goldmedal Curve, GM FourFive, Anchor Roma, and Havells Reo lines."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "anchor",
+        "havells",
+        "wipro",
+        "penta"
+      ]
     },
     {
       "id": "voltage-stabilizer",
@@ -1413,10 +1602,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "ABS cabinet with toughened dark front display panel",
-        "voltage": null,
+        "voltage": "Working Range: 90V–300V / 130V–280V / 170V–270V AC",
         "speed": null,
         "capacity": "1.5–2 Ton AC, Refrigerator & Smart TV models",
-        "protection": "Automatic digital voltage regulation"
+        "protection": "Automatic digital voltage regulation",
+        "mounting": "Wall-Mount / Floor-Standing"
       },
       "warranty": {
         "duration": null,
@@ -1431,7 +1621,12 @@
       "seo": {
         "title": "Voltage Stabilizer | Star Marketing",
         "description": "Digital automatic voltage stabilizers for 1.5-2 Ton ACs, refrigerators, and smart TVs featuring V-Guard Digi 200, VWI 400 & Crystal Plus, Luminous ToughX, and Havells series."
-      }
+      },
+      "brandIds": [
+        "v-guard",
+        "luminous",
+        "havells"
+      ]
     },
     {
       "id": "electric-kettle",
@@ -1482,10 +1677,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Food-grade brushed stainless steel with cool-touch handle",
-        "voltage": null,
+        "voltage": "220V – 240V AC, 50Hz",
         "speed": null,
         "capacity": "1.5L – 1.8L",
-        "protection": "360-degree swivel base with auto boil cut-off"
+        "protection": "360-degree swivel base with auto boil cut-off",
+        "mounting": "360° Cordless Swivel Power Base"
       },
       "warranty": {
         "duration": null,
@@ -1500,7 +1696,16 @@
       "seo": {
         "title": "Electric Kettle | Star Marketing",
         "description": "1.5L-1.8L 1500W brushed stainless cordless electric kettles with 360-degree swivel bases and auto boil cut-off across Prestige PKOSS, Philips HD9306, Havells Aqua Plus, and Usha ranges."
-      }
+      },
+      "brandIds": [
+        "prestige",
+        "havells",
+        "crompton",
+        "usha",
+        "orient",
+        "philips",
+        "eleenova"
+      ]
     },
     {
       "id": "room-heater",
@@ -1551,9 +1756,10 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Heat-resistant polymer & metallic safety mesh guard",
-        "voltage": null,
-        "speed": null,
-        "protection": "Dual-rod quartz & fan heater with tip-over safety cut-off"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "Dual Heat Settings (400W / 800W or 1000W / 2000W)",
+        "protection": "Dual-rod quartz & fan heater with tip-over safety cut-off",
+        "mounting": "Freestanding Floor / Tabletop"
       },
       "warranty": {
         "duration": null,
@@ -1568,7 +1774,14 @@
       "seo": {
         "title": "Room Heater | Star Marketing",
         "description": "Portable dual-rod 800W quartz and fan room heaters with tip-over safety cut-off and front mesh grilles from Usha QH 3002, Havells Cozio, Orient Areva, and Crompton."
-      }
+      },
+      "brandIds": [
+        "usha",
+        "havells",
+        "crompton",
+        "orient",
+        "v-guard"
+      ]
     },
     {
       "id": "ceiling-fan-regulator",
@@ -1614,13 +1827,15 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "100W Max Load",
         "motor": null,
         "bladeSize": null,
         "dimensions": "2M module",
         "material": "Flame-retardant polycarbonate module with brushed metallic collar",
-        "voltage": null,
-        "speed": "Hum-free 4-step / 5-step rotary"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "Hum-free 4-step / 5-step rotary",
+        "mounting": "1M / 2M Modular Grid",
+        "protection": "Hum-Free Step Capacitor Switching"
       },
       "warranty": {
         "duration": null,
@@ -1635,7 +1850,15 @@
       "seo": {
         "title": "Ceiling Fan Regulator | Star Marketing",
         "description": "Hum-free 2-module 4-step and 5-step rotary ceiling fan speed regulators engineered for Anchor Roma, Goldmedal Curve, GM G-Nine, and Anchor Penta switchboards."
-      }
+      },
+      "brandIds": [
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "havells",
+        "wipro"
+      ]
     },
     {
       "id": "rechargeable-emergency-light",
@@ -1681,14 +1904,16 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "5W – 15W High-Lumen LED",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "ABS matte housing with polycarbonate diffuser & folding carry handle",
-        "voltage": null,
+        "voltage": "220V – 240V AC Charging · Li-Ion / Lead-Acid Battery",
         "speed": null,
-        "protection": "Automatic power-cut activation with lithium/SMF battery backup"
+        "protection": "Automatic power-cut activation with lithium/SMF battery backup",
+        "colorTemp": "6500K Cool Daylight",
+        "mounting": "Portable Handle & Wall-Hang Slot"
       },
       "warranty": {
         "duration": null,
@@ -1703,7 +1928,18 @@
       "seo": {
         "title": "Rechargeable Emergency Light | Star Marketing",
         "description": "Portable dual-mode rechargeable SMD LED emergency lanterns with lithium/SMF battery backup and automatic power-cut activation across Philips Ojas, Wipro Coral, Crompton, and Havells."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "luminous",
+        "goldmedal",
+        "gm",
+        "anchor"
+      ]
     },
     {
       "id": "led-bulb",
@@ -1754,9 +1990,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Thermal polycarbonate body with B22/E27 metallic pin cap",
-        "voltage": null,
+        "voltage": "140V – 270V AC, 50Hz",
         "speed": null,
-        "protection": "4kV surge protection (B22 / E27 base)"
+        "protection": "4kV surge protection (B22 / E27 base)",
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool Daylight",
+        "mounting": "B22 Pin / E27 Screw Base"
       },
       "warranty": {
         "duration": null,
@@ -1771,7 +2009,17 @@
       "seo": {
         "title": "LED Bulb | Star Marketing",
         "description": "High-lumen 7W to 23W B22/E27 LED bulbs with glare-free opal diffusers and 4kV surge protection across Philips Ace Saver & Stellar Bright, Wipro Garnet, Havells, and Crompton."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm",
+        "anchor"
+      ]
     },
     {
       "id": "electronic-fan-regulator",
@@ -1817,13 +2065,15 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "100W – 120W Max Load",
         "motor": null,
         "bladeSize": null,
         "dimensions": "1M / 2M module",
         "material": "Flame-retardant polycarbonate module with precision rotary knob",
-        "voltage": null,
-        "speed": "5-step rotary control (0–5)"
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "5-step rotary control (0–5)",
+        "mounting": "1M / 2M Modular Grid",
+        "protection": "Spike-Protected Triac / Step Circuit"
       },
       "warranty": {
         "duration": null,
@@ -1838,7 +2088,15 @@
       "seo": {
         "title": "Electronic Fan Regulator | Star Marketing",
         "description": "Compact 1M and 2M modular 5-step electronic ceiling fan regulators with 0-5 rotary markings and silent stepped resistance from Anchor Roma, Goldmedal Air, GM FourFive, and Havells."
-      }
+      },
+      "brandIds": [
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "havells",
+        "wipro"
+      ]
     },
     {
       "id": "cable-electrical-wire",
@@ -1889,9 +2147,10 @@
         "bladeSize": null,
         "dimensions": "90m coils · 1.0 / 1.5 / 2.5 / 4.0 / 6.0 sq.mm",
         "material": "Annealed multi-strand copper conductor with FR/FRLS PVC insulation",
-        "voltage": null,
+        "voltage": "1100V Grade",
         "speed": null,
-        "protection": "ISI-certified FR / FRLS insulation"
+        "protection": "ISI-certified FR / FRLS insulation",
+        "currentRating": "1.0 / 1.5 / 2.5 / 4.0 / 6.0 sq.mm (ISI Marked)"
       },
       "warranty": {
         "duration": null,
@@ -1906,7 +2165,16 @@
       "seo": {
         "title": "Cable & Electrical Wire | Star Marketing",
         "description": "ISI-certified 90m coils of FR / FRLS multi-strand pure electrolytic copper building wires (1.0, 1.5, 2.5, 4.0 & 6.0 sq.mm) across Havells Life Line Plus, Anchor Advance, V-Guard, and Goldmedal."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "v-guard",
+        "crompton"
+      ]
     },
     {
       "id": "plug-top-3-pin-plug",
@@ -1957,9 +2225,10 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Unbreakable polycarbonate shell with solid brass pins",
-        "voltage": null,
+        "voltage": "240V AC, 50Hz",
         "speed": null,
-        "currentRating": "6A / 16A"
+        "currentRating": "6A / 16A",
+        "protection": "Solid Brass Pins with Cord Grip Clamp"
       },
       "warranty": {
         "duration": null,
@@ -1974,7 +2243,16 @@
       "seo": {
         "title": "Plug Top (3-Pin Plug) | Star Marketing",
         "description": "Heavy-duty 6A and 16A unbreakable polycarbonate 3-pin electrical plug tops with solid brass pins and cord clamps from Anchor, Goldmedal, GM, and Penta."
-      }
+      },
+      "brandIds": [
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "havells",
+        "wipro",
+        "v-guard"
+      ]
     },
     {
       "id": "fan-capacitor",
@@ -2023,11 +2301,12 @@
         "power": null,
         "motor": null,
         "bladeSize": null,
-        "dimensions": null,
+        "dimensions": "Compact Box / Cylindrical with Dual Leads",
         "material": "Flame-retardant cylinder casing with pre-stripped copper leads",
         "voltage": "440V AC",
         "speed": null,
-        "capacity": "2.25uF / 2.5uF / 3.15uF MPP"
+        "capacity": "2.25uF / 2.5uF / 3.15uF MPP",
+        "protection": "Self-Healing Metallized Polypropylene Film"
       },
       "warranty": {
         "duration": null,
@@ -2042,7 +2321,16 @@
       "seo": {
         "title": "Fan Capacitor | Star Marketing",
         "description": "Self-healing metallized polypropylene (MPP) AC ceiling fan motor run capacitors in 2.25uF, 2.5uF, and 3.15uF 440V ratings compatible with Crompton, Havells, Orient, Usha, and Anchor fans."
-      }
+      },
+      "brandIds": [
+        "crompton",
+        "havells",
+        "anchor",
+        "orient",
+        "usha",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "led-strip-light",
@@ -2088,15 +2376,16 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "4.8W – 14.4W per Meter",
         "motor": null,
         "bladeSize": null,
         "dimensions": "5m coil (120 LED/m)",
         "material": "Dual-layer copper PCB with silicone diffuser sleeve",
-        "voltage": null,
+        "voltage": "12V / 24V DC (with Adapter) or 220V AC Driverless",
         "speed": null,
         "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool",
-        "protection": "IP65 flexible silicone"
+        "protection": "IP65 flexible silicone",
+        "mounting": "3M Adhesive / Aluminum Profile Channel"
       },
       "warranty": {
         "duration": null,
@@ -2111,7 +2400,16 @@
       "seo": {
         "title": "LED Strip Light | Star Marketing",
         "description": "5m continuous 120-LED/m and IP65 flexible silicone LED cove and profile strips in Warm 3000K, Neutral 4000K, and Cool 6500K from Philips, Wipro Garnet, Goldmedal, and Havells."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "goldmedal",
+        "gm",
+        "crompton",
+        "orient"
+      ]
     },
     {
       "id": "led-flood-light",
@@ -2162,9 +2460,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Pressure die-cast aluminum body with toughened clear glass",
-        "voltage": null,
+        "voltage": "140V – 270V AC, 50Hz",
         "speed": null,
-        "protection": "IP66 outdoor weatherproof · 4kV–10kV surge"
+        "protection": "IP66 outdoor weatherproof · 4kV–10kV surge",
+        "colorTemp": "5700K – 6500K Cool White / 3000K Warm",
+        "mounting": "Adjustable U-Bracket Wall / Pole Mount"
       },
       "warranty": {
         "duration": null,
@@ -2179,7 +2479,16 @@
       "seo": {
         "title": "LED Flood Light | Star Marketing",
         "description": "IP66 die-cast aluminum outdoor LED floodlights (30W to 200W) with toughened glass and 4kV-10kV surge drivers across Philips SmartBright, Crompton Armor, Havells Jeta, and Orient."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "luminous"
+      ]
     },
     {
       "id": "street-light",
@@ -2230,9 +2539,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Die-cast aluminum housing with polycarbonate multi-lens cover",
-        "voltage": null,
+        "voltage": "140V – 270V AC, 50Hz",
         "speed": null,
-        "protection": "IP66 pole-mount outdoor optics"
+        "protection": "IP66 pole-mount outdoor optics",
+        "colorTemp": "5700K – 6500K Cool White",
+        "mounting": "Pole Arm Spigot Mount (38mm – 50mm)"
       },
       "warranty": {
         "duration": null,
@@ -2247,7 +2558,15 @@
       "seo": {
         "title": "Street Light | Star Marketing",
         "description": "IP66 pole-mount outdoor LED street luminaires (24W to 90W) with batwing roadway optics and spigot mount across Philips GreenLine, Crompton Starway, Havells Endura, and Wipro."
-      }
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "luminous"
+      ]
     },
     {
       "id": "extension-board",
@@ -2298,8 +2617,10 @@
         "bladeSize": null,
         "dimensions": "4-socket & 6-socket with 2m–5m copper cord",
         "material": "Heat-resistant polycarbonate body with heavy-duty copper cord",
-        "voltage": null,
-        "speed": null
+        "voltage": "240V AC, 50Hz",
+        "speed": null,
+        "currentRating": "6A – 10A (1500W – 2400W Max)",
+        "protection": "Master Switch, Fuse & Brass Contacts"
       },
       "warranty": {
         "duration": null,
@@ -2314,7 +2635,15 @@
       "seo": {
         "title": "Extension Board | Star Marketing",
         "description": "Heavy-duty 4-socket and 6-socket individual-switch universal power extension boards with 2m-5m copper cords across Goldmedal Curve 205104, GM 3060, Anchor, and V-Guard."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "anchor",
+        "havells",
+        "wipro",
+        "v-guard"
+      ]
     },
     {
       "id": "spike-guard",
@@ -2365,9 +2694,11 @@
         "bladeSize": null,
         "dimensions": "4-way & 6-way multi-socket strip",
         "material": "Fire-retardant ABS housing with brass socket bars & MOV protection",
-        "voltage": null,
+        "voltage": "240V AC, 50Hz",
         "speed": null,
-        "protection": "MOV surge protection & thermal overload fuse"
+        "protection": "MOV surge protection & thermal overload fuse",
+        "currentRating": "6A – 10A (2400W Max)",
+        "mounting": "Wall-Keyhole / Tabletop"
       },
       "warranty": {
         "duration": null,
@@ -2382,7 +2713,15 @@
       "seo": {
         "title": "Spike Guard | Star Marketing",
         "description": "MOV surge-protected 4-way and 6-way multi-socket spike buster strips with master reset rocker and thermal overload fuse from Goldmedal i-Strip, GM 3061, Anchor, and Havells."
-      }
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "anchor",
+        "havells",
+        "wipro",
+        "v-guard"
+      ]
     },
     {
       "id": "mcb-circuit-breaker",
@@ -2433,10 +2772,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Flame-retardant thermoset housing with silver-graphite contacts",
-        "voltage": null,
+        "voltage": "240V / 415V AC, 50Hz",
         "speed": null,
         "currentRating": "6A – 63A (SP, DP, TPN, FP & RCCB) · 10kA",
-        "mounting": "ISI-certified B & C-curve DIN-rail"
+        "mounting": "ISI-certified B & C-curve DIN-rail",
+        "protection": "Thermal Overload & Magnetic Short-Circuit (10kA)"
       },
       "warranty": {
         "duration": null,
@@ -2451,7 +2791,16 @@
       "seo": {
         "title": "MCB (Miniature Circuit Breaker) | Star Marketing",
         "description": "ISI-certified 10kA B & C-curve DIN-rail Miniature Circuit Breakers (SP, DP, TPN, FP & RCCB from 6A to 63A) stocked across Havells Euro-II, Anchor Uno, Goldmedal Trio, and V-Guard."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "mccb-3-pole",
@@ -2502,9 +2851,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Flame-retardant thermoset molded housing with copper-alloy terminals",
-        "voltage": null,
+        "voltage": "415V AC, 50/60Hz",
         "speed": null,
-        "currentRating": "63A – 250A · 3-Pole · 25kA–36kA"
+        "currentRating": "63A – 250A · 3-Pole · 25kA–36kA",
+        "mounting": "Panel / Enclosure Bolt-On Mount",
+        "protection": "25kA – 36kA Breaking Capacity"
       },
       "warranty": {
         "duration": null,
@@ -2519,7 +2870,15 @@
       "seo": {
         "title": "Compact 3-Pole MCCB | Star Marketing",
         "description": "3-pole Molded Case Circuit Breakers (63A to 250A, 25kA-36kA) for commercial main panels and heavy feeders across Havells Loadline & G-Frame, Anchor, Luminous, and V-Guard switchgear."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "din-rail-isolator-4p",
@@ -2570,10 +2929,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Polycarbonate modular casing with galvanized steel DIN clip",
-        "voltage": null,
+        "voltage": "415V AC, 50/60Hz",
         "speed": null,
         "currentRating": "40A / 63A / 100A · 4-Pole",
-        "mounting": "DIN-rail three-phase + neutral isolator"
+        "mounting": "DIN-rail three-phase + neutral isolator",
+        "protection": "Double-Break Positive Isolation (AC-22A)"
       },
       "warranty": {
         "duration": null,
@@ -2588,7 +2948,16 @@
       "seo": {
         "title": "4-Pole DIN-Rail Isolator | Star Marketing",
         "description": "40A, 63A & 100A 4-pole DIN-rail modular main isolator switches for three-phase plus neutral safe disconnection across Havells Euro-II, Anchor Uno, Goldmedal Trio, and GM."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "mcb-single-pole",
@@ -2639,10 +3008,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Flame-retardant polycarbonate housing with steel DIN-rail clip",
-        "voltage": null,
+        "voltage": "240V AC, 50Hz",
         "speed": null,
         "currentRating": "6A – 40A · Single-Pole (1M)",
-        "mounting": "C-curve DIN-rail"
+        "mounting": "C-curve DIN-rail",
+        "protection": "B / C-Curve 10kA Breaking Capacity"
       },
       "warranty": {
         "duration": null,
@@ -2657,7 +3027,16 @@
       "seo": {
         "title": "Single-Pole MCB (1P) | Star Marketing",
         "description": "Single-module (1M) 6A to 40A C-curve 1-pole DIN-rail MCBs for lighting, AC, and socket branch circuits across Havells Euro-II, Anchor Uno, Goldmedal Trio, and Anchor Penta."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "mcb-four-pole",
@@ -2708,9 +3087,11 @@
         "bladeSize": null,
         "dimensions": "4-module DIN-rail",
         "material": "Flame-retardant polycarbonate 4M housing with brass screw terminals",
-        "voltage": null,
+        "voltage": "415V AC, 50Hz",
         "speed": null,
-        "currentRating": "20A – 63A · Four-Pole (4P/TPN) · 10kA"
+        "currentRating": "20A – 63A · Four-Pole (4P/TPN) · 10kA",
+        "mounting": "35mm DIN-Rail Mount",
+        "protection": "10kA Short-Circuit & Overload Protection"
       },
       "warranty": {
         "duration": null,
@@ -2725,7 +3106,16 @@
       "seo": {
         "title": "Four-Pole MCB (4P) | Star Marketing",
         "description": "4-module three-phase & neutral (4P / TPN) DIN-rail MCBs (20A to 63A, 10kA) with linked crossbar tripping across Havells Euro-II, Anchor Uno, Goldmedal Trio, and V-Guard."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "mccb-heavy-frame",
@@ -2776,9 +3166,11 @@
         "bladeSize": null,
         "dimensions": null,
         "material": "Heavy-duty thermoset industrial enclosure with recessed cable tunnels",
-        "voltage": null,
+        "voltage": "415V AC, 50/60Hz",
         "speed": null,
-        "currentRating": "250A – 630A industrial MCCB"
+        "currentRating": "250A – 630A industrial MCCB",
+        "mounting": "Industrial Panel / Switchboard Mount",
+        "protection": "36kA – 50kA Breaking Capacity with Thermal-Magnetic Trip"
       },
       "warranty": {
         "duration": null,
@@ -2793,7 +3185,14 @@
       "seo": {
         "title": "Heavy-Frame Industrial MCCB | Star Marketing",
         "description": "High-frame 250A to 630A industrial Molded Case Circuit Breakers with recessed cable tunnels, trip inspection window, and push-to-trip button from Havells Loadline, Anchor, and Luminous."
-      }
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "luminous",
+        "v-guard"
+      ]
     },
     {
       "id": "electric-rice-cooker",
@@ -2839,15 +3238,16 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "400W – 700W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Powder-coated pearl-white drum housing with close-fit stainless lid",
-        "voltage": null,
+        "voltage": "220V – 240V AC, 50Hz",
         "speed": null,
         "capacity": "1.8L / 2.2L",
-        "protection": "Automatic cook & keep-warm indicator"
+        "protection": "Automatic cook & keep-warm indicator",
+        "mounting": "Countertop with Detachable Power Cord"
       },
       "warranty": {
         "duration": null,
@@ -2862,7 +3262,17 @@
       "seo": {
         "title": "Electric Rice Cooker (Pearl White) | Star Marketing",
         "description": "1.8L and 2.2L pearl-white automatic electric drum rice cookers with stainless lid and auto keep-warm across Prestige Delight, Usha, Crompton, and Havells."
-      }
+      },
+      "brandIds": [
+        "prestige",
+        "usha",
+        "crompton",
+        "havells",
+        "orient",
+        "philips",
+        "eleenova",
+        "unichef"
+      ]
     },
     {
       "id": "stainless-electric-rice-cooker",
@@ -2908,15 +3318,16 @@
         }
       ],
       "specifications": {
-        "power": null,
+        "power": "500W – 900W",
         "motor": null,
         "bladeSize": null,
         "dimensions": null,
         "material": "Brushed stainless steel body with tempered glass lid",
-        "voltage": null,
+        "voltage": "220V – 240V AC, 50Hz",
         "speed": null,
         "capacity": "1.8L / 2.2L / 2.8L",
-        "protection": "Automatic cook & keep-warm mode"
+        "protection": "Automatic cook & keep-warm mode",
+        "mounting": "Countertop with Cool-Touch Handles"
       },
       "warranty": {
         "duration": null,
@@ -2931,7 +3342,17 @@
       "seo": {
         "title": "Stainless Electric Rice Cooker | Star Marketing",
         "description": "1.8L-2.8L brushed stainless steel Electric Rice Cookers with tempered glass lid and keep-warm across Prestige, Usha, Philips, and Havells at Star Marketing."
-      }
+      },
+      "brandIds": [
+        "prestige",
+        "usha",
+        "crompton",
+        "havells",
+        "orient",
+        "philips",
+        "eleenova",
+        "unichef"
+      ]
     }
   ]
 }

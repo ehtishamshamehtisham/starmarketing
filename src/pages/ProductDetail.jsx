@@ -96,6 +96,25 @@ export default function ProductDetail() {
               {product.description}
             </p>
 
+            {(availableBrands.length || product.modelNumber) ? (
+              <div className="product-detail-highlights" style={{ marginBottom: "18px" }}>
+                {availableBrands.length ? (
+                  <div className="product-detail-highlight">
+                    <div className="product-detail-highlight__title">Available Brands</div>
+                    <p className="product-detail-highlight__copy">
+                      {availableBrands.map((b) => b.name).join(" · ")}
+                    </p>
+                  </div>
+                ) : null}
+                {product.modelNumber ? (
+                  <div className="product-detail-highlight">
+                    <div className="product-detail-highlight__title">Model Numbers</div>
+                    <p className="product-detail-highlight__copy">{product.modelNumber}</p>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
             {product.features?.length ? (
               <div className="product-detail-highlights">
                 {product.features.map((feat) => (

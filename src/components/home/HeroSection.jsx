@@ -8,7 +8,7 @@ import { DEFAULT_HERO_SLIDES } from "../../data/defaultHeroSlides";
 
 export default function HeroSection() {
   const { content } = useSiteContent();
-  const heroSlides = content.heroSlides?.length ? content.heroSlides : DEFAULT_HERO_SLIDES;
+  const rawSlides = content.heroSlides?.length ? content.heroSlides : DEFAULT_HERO_SLIDES;
 
   const heroRef = useRef(null);
   const slideRefs = useRef([]);
@@ -22,18 +22,25 @@ export default function HeroSection() {
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia("(max-width: 1024px)").matches : false
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false
   );
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
-    const mq = window.matchMedia("(max-width: 1024px)");
+    const mq = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobileViewport(mq.matches);
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
+
+  const heroSlides = rawSlides.filter((slide) => {
+    if (!Array.isArray(slide.platforms) || slide.platforms.length === 0) return true;
+    return isMobileViewport
+      ? slide.platforms.includes("mobile")
+      : slide.platforms.includes("desktop");
+  });
 
   const safeIndex = activeIndex < heroSlides.length ? activeIndex : 0;
   const currentSlide = heroSlides[safeIndex] || heroSlides[0];
@@ -66,8 +73,10 @@ export default function HeroSection() {
       gsapInstance.set(firstSlide, { opacity: 1, zIndex: 1 });
       tl.fromTo(firstSlide, { scale: 1.03 }, { scale: 1.0, duration: 1.0 });
     }
-    tl.from(titleRef.current, { y: 18, opacity: 0, duration: 0.85 }, "-=0.75")
-      .from(descRef.current, { y: 14, opacity: 0, duration: 0.75 }, "-=0.6");
+    if (titleRef.current && descRef.current) {
+      tl.from(titleRef.current, { y: 18, opacity: 0, duration: 0.85 }, "-=0.75")
+        .from(descRef.current, { y: 14, opacity: 0, duration: 0.75 }, "-=0.6");
+    }
 
     if (window.innerWidth >= 768) {
       gsapInstance.fromTo(
@@ -241,7 +250,7 @@ export default function HeroSection() {
             return (
               <picture key={slide.id} style={{ display: "contents" }}>
                 {slide.mobileImage ? (
-                  <source media="(max-width: 1024px)" srcSet={slide.mobileImage} />
+                  <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
                 ) : null}
                 <img
                   ref={(el) => {
@@ -260,10 +269,12 @@ export default function HeroSection() {
               </picture>
             );
           })}
-          <div
-            className={`hero-chapter__vignette ${currentSlide.vignetteMode === "framed" ? "hero-chapter__vignette--framed" : ""
-              }`}
-          />
+          {currentSlide.vignetteMode !== "none" && (currentSlide.title || currentSlide.description) ? (
+            <div
+              className={`hero-chapter__vignette ${currentSlide.vignetteMode === "framed" ? "hero-chapter__vignette--framed" : ""
+                }`}
+            />
+          ) : null}
         </div>
 
         {/* Crisp SVG Circular Carousel Arrows */}
@@ -291,18 +302,20 @@ export default function HeroSection() {
           </svg>
         </button>
 
-        <div className="ds-container hero-chapter__content">
-          <div className="hero-chapter__copy">
-            <div ref={titleRef}>
-              <SectionHeading as="h1" variant="hero" className="hero-title">
-                {currentSlide.title}
-              </SectionHeading>
+        {currentSlide.title || currentSlide.description ? (
+          <div className="ds-container hero-chapter__content">
+            <div className="hero-chapter__copy">
+              <div ref={titleRef}>
+                <SectionHeading as="h1" variant="hero" className="hero-title">
+                  {currentSlide.title}
+                </SectionHeading>
+              </div>
+              <p ref={descRef} className="type-body type-body--primary hero-subline">
+                {currentSlide.description}
+              </p>
             </div>
-            <p ref={descRef} className="type-body type-body--primary hero-subline">
-              {currentSlide.description}
-            </p>
           </div>
-        </div>
+        ) : null}
       </section>
 
       {/* Synchronized Warm Ivory Carousel Dot Strip */}
@@ -315,7 +328,7 @@ export default function HeroSection() {
               type="button"
               role="tab"
               aria-selected={isActive}
-              aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+              aria-label={`Show slide ${idx + 1}: ${slide.label || slide.title || slide.alt}`}
               className={`hero-dot ${isActive ? "is-active" : ""}`}
               onClick={() => transitionTo(idx)}
             />

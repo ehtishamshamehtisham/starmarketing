@@ -13,7 +13,7 @@ import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCata
 import { sanitizeContentUrls } from "../utils/urlSecurity";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-04-hero-video-v17";
+const CATALOG_VERSION = "2026-12-05-product-specs-v22";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
@@ -34,19 +34,18 @@ function buildDefaultContent() {
     catalogVersion: CATALOG_VERSION,
     heroSlides: DEFAULT_HERO_SLIDES,
     philosophy: {
-      headingLine1: "THE DETAILS",
-      headingLine2: "DEFINE THE",
-      headingLine3: "EXPERIENCE.",
+      headingLine1: "UNICHEF",
+      headingLine2: "PRECISION IN",
+      headingLine3: "EVERY KITCHEN.",
       paragraph1:
-        "Star Marketing brings together a carefully selected range of ceiling fans, lighting, switches, electrical accessories and home appliances.",
+        "Unichef brings reliable, everyday kitchen performance to modern homes—combining high-torque mixer grinders, juicers, and food preparation appliances built for Indian cooking.",
       paragraph2:
-        "Each product is chosen for reliable performance, modern design and a seamless fit for contemporary living spaces.",
-      tagline: "QUALITY · TRUST · CHOICE",
+        "Available at Star Marketing with genuine brand warranty, curated across compact daily models and heavy-duty culinary essentials.",
+      tagline: "UNICHEF · POWER · RELIABILITY",
       mediaType: "video",
-      mediaUrl: "/videos/philosophy-living-experience.mp4",
+      mediaUrl: "https://www.youtube.com/watch?v=ltgVzJY8ZYE",
       posterUrl: "/images/brand/philosophy-living-detail.jpg",
-      mediaAlt:
-        "Contemporary living room featuring rotating walnut LED ceiling fan, warm cove lighting, and matte black modular switches"
+      mediaAlt: "Unichef kitchen appliances official brand video showcase"
     },
     homeGallery: DEFAULT_HOME_GALLERY,
     homeProfile: {
@@ -168,22 +167,17 @@ function mergeWithDefaults(defaults, parsed) {
     philosophy: (() => {
       const parsedPhilosophy =
         parsed.philosophy && typeof parsed.philosophy === "object" ? parsed.philosophy : {};
-      const applyDefaultMedia =
+      const applyDefaultPhilosophy =
         !catalogUpToDate &&
         (!parsedPhilosophy.mediaUrl ||
-          parsedPhilosophy.mediaUrl === "/images/brand/philosophy-living-detail.jpg");
-      return {
-        ...defaults.philosophy,
-        ...parsedPhilosophy,
-        ...(applyDefaultMedia
-          ? {
-              mediaType: defaults.philosophy.mediaType,
-              mediaUrl: defaults.philosophy.mediaUrl,
-              posterUrl: defaults.philosophy.posterUrl,
-              mediaAlt: defaults.philosophy.mediaAlt
-            }
-          : {})
-      };
+          parsedPhilosophy.mediaUrl === "/images/brand/philosophy-living-detail.jpg" ||
+          parsedPhilosophy.mediaUrl === "/videos/philosophy-living-experience.mp4");
+      return applyDefaultPhilosophy
+        ? defaults.philosophy
+        : {
+            ...defaults.philosophy,
+            ...parsedPhilosophy
+          };
     })(),
     homeProfile: { ...defaults.homeProfile, ...(parsed.homeProfile || {}) },
     galleryPage: catalogUpToDate

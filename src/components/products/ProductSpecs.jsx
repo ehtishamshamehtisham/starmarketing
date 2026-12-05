@@ -83,7 +83,7 @@ export default function ProductSpecs({ product, brandNames = [] }) {
             <div
               className="spec-accordion-panel"
               style={{
-                maxHeight: isOpen ? "420px" : "0px",
+                maxHeight: isOpen ? "680px" : "0px",
                 opacity: isOpen ? 1 : 0
               }}
             >

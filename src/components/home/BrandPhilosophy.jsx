@@ -3,9 +3,34 @@ import RevealText from "../animations/RevealText";
 import ParallaxImage from "../animations/ParallaxImage";
 import { useSiteContent } from "../../context/SiteContentContext";
 
+function getYouTubeEmbedUrl(url) {
+  if (!url) return "";
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    let videoId = "";
+    if (host === "youtu.be") {
+      videoId = parsed.pathname.slice(1).split("/")[0];
+    } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname.startsWith("/embed/")) {
+        videoId = parsed.pathname.split("/embed/")[1]?.split("/")[0] || "";
+      } else if (parsed.pathname.startsWith("/shorts/")) {
+        videoId = parsed.pathname.split("/shorts/")[1]?.split("/")[0] || "";
+      } else {
+        videoId = parsed.searchParams.get("v") || "";
+      }
+    }
+    if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return "";
+    return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1`;
+  } catch {
+    return "";
+  }
+}
+
 export default function BrandPhilosophy() {
   const { content } = useSiteContent();
   const { philosophy } = content;
+  const youtubeEmbedUrl = getYouTubeEmbedUrl(philosophy.mediaUrl);
   const isVideo = philosophy.mediaType === "video" && Boolean(philosophy.mediaUrl);
 
   return (
@@ -38,7 +63,18 @@ export default function BrandPhilosophy() {
           </div>
         </div>
 
-        {isVideo ? (
+        {youtubeEmbedUrl ? (
+          <div className="philosophy-media ratio-philosophy">
+            <iframe
+              src={youtubeEmbedUrl}
+              title={philosophy.mediaAlt || "Unichef official brand showcase video"}
+              className="cover-img"
+              style={{ border: 0, width: "100%", height: "100%", display: "block" }}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        ) : isVideo ? (
           <div className="philosophy-media ratio-philosophy">
             <video
               key={philosophy.mediaUrl}
