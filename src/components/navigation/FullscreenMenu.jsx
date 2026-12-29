@@ -204,9 +204,26 @@ export default function FullscreenMenu({ isOpen, onClose }) {
                               key={brand.id}
                               to={`/brands/${brand.slug}`}
                               className="mobile-brand-chip"
+                              aria-label={`View ${brand.name} products`}
                               onClick={handleNavigate}
                             >
-                              <BrandLogoItem brand={brand} className="mobile-brand-chip__logo" />
+                              {brand.logo ? (
+                                <img
+                                  src={brand.logo}
+                                  alt={brand.name}
+                                  className={[
+                                    "mobile-brand-chip__logo",
+                                    brand.blendMultiply ? "brand-showcase-item__logo--multiply" : "",
+                                    brand.outlineContrast ? "brand-showcase-item__logo--contrast" : "",
+                                    brand.invertForLight ? "brand-showcase-item__logo--invert" : ""
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" ")}
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <span className="mobile-brand-chip__fallback">{brand.name}</span>
+                              )}
                             </Link>
                           ))}
                         </div>
