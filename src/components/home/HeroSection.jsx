@@ -250,7 +250,7 @@ export default function HeroSection() {
             }
 
             return (
-              <picture key={slide.id} style={{ display: "contents" }}>
+              <picture key={slide.id} className="hero-slide-picture">
                 {slide.mobileImage ? (
                   <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
                 ) : null}
@@ -265,7 +265,8 @@ export default function HeroSection() {
                     "--hero-desktop-pos": slide.objectPosition || "center center",
                     "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
                   }}
-                  loading="eager"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchpriority={idx === 0 ? "high" : "auto"}
                   decoding="async"
                 />
               </picture>
