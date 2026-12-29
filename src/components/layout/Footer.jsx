@@ -92,7 +92,8 @@ export default function Footer() {
             <Link to="/" className="footer-brand-header" aria-label={businessName}>
               <img
                 src="/images/brand/star-marketing-mark.jpg"
-                alt={businessName}
+                alt=""
+                aria-hidden="true"
                 className="footer-brand-mark"
                 width="44"
                 height="44"
@@ -205,7 +206,7 @@ export default function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Chat with Star Marketing on WhatsApp"
+                  aria-label="Star Marketing on WhatsApp"
                   className="footer-social-btn"
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

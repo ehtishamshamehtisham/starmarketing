@@ -20,6 +20,8 @@ export default function BrandShowcase() {
             <img
               src={profile.portraitImage}
               alt={`${profile.ownerName} — ${profile.ownerRole}`}
+              width="160"
+              height="160"
               loading="lazy"
             />
           </div>

@@ -45,6 +45,8 @@ export default function BrandPhilosophy() {
               src={posterSrc}
               alt={philosophy.mediaAlt || "Star Marketing showroom living interior"}
               className="cover-img"
+              width="1280"
+              height="720"
               loading="lazy"
             />
             <video

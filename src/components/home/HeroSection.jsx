@@ -265,6 +265,8 @@ export default function HeroSection() {
                     "--hero-desktop-pos": slide.objectPosition || "center center",
                     "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
                   }}
+                  width={isMobileViewport ? 800 : 1600}
+                  height={isMobileViewport ? 1200 : 900}
                   loading={idx === 0 ? "eager" : "lazy"}
                   fetchpriority={idx === 0 ? "high" : "auto"}
                   decoding="async"

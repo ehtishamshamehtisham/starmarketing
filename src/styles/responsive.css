@@ -38,7 +38,6 @@
   object-fit: cover;
   object-position: var(--hero-desktop-pos, center center);
   opacity: 0;
-  will-change: opacity;
 }
 
 .hero-slide-img.is-current {
@@ -169,7 +168,7 @@
 /* Hero Carousel Dot Bar */
 .hero-dots-bar {
   background-color: var(--color-warm-ivory);
-  padding: 22px 0 8px;
+  padding: 20px 0 6px;
   margin-bottom: -1px;
   box-shadow: 0 2px 0 0 var(--color-warm-ivory);
   position: relative;
@@ -177,32 +176,38 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 8px;
 }
 
 .hero-dot {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hero-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: 1.5px solid #111111;
   background-color: transparent;
-  padding: 0;
   transition: background-color 300ms var(--ease-premium),
     transform 300ms var(--ease-premium);
 }
 
-.hero-dot::after {
-  content: "";
-  position: absolute;
-  inset: -8px;
-}
-
-.hero-dot:hover {
+.hero-dot:hover::before {
   transform: scale(1.12);
 }
 
-.hero-dot.is-active {
+.hero-dot.is-active::before {
   background-color: #000000;
   border-color: #000000;
 }
@@ -4578,13 +4583,18 @@
   }
 
   .hero-dots-bar {
-    gap: 10px;
-    padding: 16px 0 6px;
+    gap: 6px;
+    padding: 14px 0 4px;
   }
 
   .hero-dot {
-    width: 11px;
-    height: 11px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-dot::before {
+    width: 10px;
+    height: 10px;
   }
 
   .sig-stage {
