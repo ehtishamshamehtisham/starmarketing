@@ -7171,14 +7171,14 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  padding: 8px 10px 8px 0;
+  padding: 10px 12px 10px 0;
 }
 
 .mobile-brand-chip {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
+  height: 60px;
   padding: 10px 14px;
   background: #faf8f5;
   border: 1px solid rgba(17, 17, 17, 0.1);
@@ -7189,11 +7189,12 @@
 
 .mobile-brand-chip__logo {
   display: block;
-  width: 100%;
-  max-width: 112px;
-  max-height: 30px;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 34px;
   object-fit: contain;
+  margin: auto;
 }
 
 /* ==========================================================================
