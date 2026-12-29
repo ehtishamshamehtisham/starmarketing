@@ -75,7 +75,7 @@ export default function Gallery() {
                     {isVideoItem(tile) ? (
                       <video
                         src={tile.src}
-                        poster={tile.poster || "/images/brand/philosophy-living-detail.jpg"}
+                        poster={tile.poster || "/images/brand/philosophy-living-detail.webp"}
                         autoPlay
                         loop
                         muted
@@ -154,7 +154,7 @@ export default function Gallery() {
             {isVideoItem(activeLightbox) ? (
               <video
                 src={activeLightbox.src}
-                poster={activeLightbox.poster || "/images/brand/philosophy-living-detail.jpg"}
+                poster={activeLightbox.poster || "/images/brand/philosophy-living-detail.webp"}
                 controls
                 autoPlay
                 loop

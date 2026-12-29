@@ -14,7 +14,7 @@ import { sanitizeContentUrls } from "../utils/urlSecurity";
 import { apiRequest, isApiConfigured } from "../utils/apiClient";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-29-cf-pages-ready-v58";
+const CATALOG_VERSION = "2026-12-29-cf-pages-ready-v59";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
@@ -45,7 +45,7 @@ function buildDefaultContent() {
       tagline: "UNICHEF · POWER · RELIABILITY",
       mediaType: "video",
       mediaUrl: "/videos/hero-culinary-desktop.mp4",
-      posterUrl: "/images/brand/philosophy-living-detail.jpg",
+      posterUrl: "/images/brand/philosophy-living-detail.webp",
       mediaAlt: "Unichef kitchen appliances official brand video showcase"
     },
     homeGallery: DEFAULT_HOME_GALLERY,
@@ -58,7 +58,7 @@ function buildDefaultContent() {
         "We help homeowners, interior designers, and project buyers choose reliable products backed by personal showroom guidance.",
       ownerName: "M.A. Quader Siddiqui",
       ownerRole: "Founder · Star Marketing",
-      portraitImage: "/images/brand/founder-portrait.jpg"
+      portraitImage: "/images/brand/founder-portrait.webp"
     },
     brands: initialBrands,
     products: initialProducts,
@@ -70,7 +70,7 @@ function buildDefaultContent() {
         "Our selection approach avoids visual excess—focusing on ceiling fans, linear tube lighting, statement fixtures, and household electricals that serve modern interiors with lasting dependability.",
       quote:
         "Every appliance inside a home should earn its place—quiet in motion, honest in material, and effortless to live with.",
-      portraitImage: "/images/brand/founder-portrait.jpg",
+      portraitImage: "/images/brand/founder-portrait.webp",
       founderLabel: "Founder & Direction",
       founderName: "M.A. Quader Siddiqui"
     },
@@ -83,7 +83,7 @@ function buildDefaultContent() {
       businessName: siteConfig.brand.name,
       ownerName: "M.A. Quader Siddiqui",
       ownerRole: "Founder · Star Marketing",
-      portraitImage: "/images/brand/founder-portrait.jpg",
+      portraitImage: "/images/brand/founder-portrait.webp",
       eyebrow: "Enquiries",
       heading: "Begin a Conversation.",
       introCopy:
@@ -171,7 +171,7 @@ function mergeWithDefaults(defaults, parsed) {
       const applyDefaultPhilosophy =
         !catalogUpToDate &&
         (!parsedPhilosophy.mediaUrl ||
-          parsedPhilosophy.mediaUrl === "/images/brand/philosophy-living-detail.jpg" ||
+          parsedPhilosophy.mediaUrl === "/images/brand/philosophy-living-detail.webp" ||
           parsedPhilosophy.mediaUrl === "/videos/philosophy-living-experience.mp4" ||
           /youtube\.com|youtu\.be/i.test(parsedPhilosophy.mediaUrl));
       return applyDefaultPhilosophy

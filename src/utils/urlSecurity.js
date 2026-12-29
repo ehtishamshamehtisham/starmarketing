@@ -64,7 +64,7 @@ export function sanitizeContentUrls(content, defaults) {
     heroSlides: Array.isArray(content.heroSlides)
       ? content.heroSlides.map((slide, idx) => ({
           ...slide,
-          image: sanitizeMedia(slide?.image, defaults.heroSlides?.[idx]?.image || "/images/hero-slides/star-marketing-hero-fan.jpg"),
+          image: sanitizeMedia(slide?.image, defaults.heroSlides?.[idx]?.image || "/images/hero-slides/star-marketing-hero-fan.webp"),
           mobileImage: sanitizeMedia(slide?.mobileImage, ""),
           video: sanitizeMedia(slide?.video, defaults.heroSlides?.[idx]?.video || ""),
           mobileVideo: sanitizeMedia(slide?.mobileVideo, defaults.heroSlides?.[idx]?.mobileVideo || "")
@@ -79,7 +79,7 @@ export function sanitizeContentUrls(content, defaults) {
     homeGallery: Array.isArray(content.homeGallery)
       ? content.homeGallery.map((item, idx) => ({
           ...item,
-          image: sanitizeMedia(item?.image, defaults.homeGallery?.[idx]?.image || "/images/gallery/ceiling-fan-9x16.jpg")
+          image: sanitizeMedia(item?.image, defaults.homeGallery?.[idx]?.image || "/images/gallery/ceiling-fan-9x16.webp")
         }))
       : defaults.homeGallery,
     homeProfile: {
@@ -100,7 +100,7 @@ export function sanitizeContentUrls(content, defaults) {
           ...prod,
           images: {
             ...(prod?.images || {}),
-            hero: sanitizeMedia(prod?.images?.hero, "/images/products/ceiling-fan.jpg"),
+            hero: sanitizeMedia(prod?.images?.hero, "/images/products/ceiling-fan.webp"),
             gallery: Array.isArray(prod?.images?.gallery)
               ? prod.images.gallery.map((img) => sanitizeMedia(img, "")).filter(Boolean)
               : [],
@@ -127,7 +127,7 @@ export function sanitizeContentUrls(content, defaults) {
       mosaic: Array.isArray(content.galleryPage?.mosaic)
         ? content.galleryPage.mosaic.map((tile) => ({
             ...tile,
-            src: sanitizeMedia(tile?.src, "/images/gallery/ceiling-fan-9x16.jpg"),
+            src: sanitizeMedia(tile?.src, "/images/gallery/ceiling-fan-9x16.webp"),
             poster: sanitizeMedia(tile?.poster, "")
           }))
         : defaults.galleryPage.mosaic

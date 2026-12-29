@@ -155,7 +155,7 @@ export default function Contact() {
               <div className="contact-owner-card contact-reveal">
                 <div className="contact-owner-card__img">
                   <img
-                    src={contact.portraitImage || "/images/brand/founder-portrait.jpg"}
+                    src={contact.portraitImage || "/images/brand/founder-portrait.webp"}
                     alt={`${contact.ownerName} — ${contact.ownerRole}`}
                     loading="eager"
                   />

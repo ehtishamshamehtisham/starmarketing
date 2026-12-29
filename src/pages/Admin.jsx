@@ -428,8 +428,8 @@ function LandingAdminTab({ content, updateSection }) {
       ...slides,
       {
         id: `hero-${Date.now()}`,
-        image: "/images/hero-slides/star-marketing-hero-fan.jpg",
-        mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.jpg",
+        image: "/images/hero-slides/star-marketing-hero-fan.webp",
+        mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.webp",
         alt: "Star Marketing showcase",
         title: "Architectural Detail.",
         description: "Engineered for modern Hyderabad interiors.",
@@ -464,7 +464,7 @@ function LandingAdminTab({ content, updateSection }) {
       {
         id: `home-gallery-${Date.now()}`,
         title: "New Showcase Photo",
-        image: "/images/gallery/ceiling-fan-9x16.jpg",
+        image: "/images/gallery/ceiling-fan-9x16.webp",
       },
     ]);
   };
@@ -879,7 +879,7 @@ function BrandsAdminTab({ content, updateSection }) {
       route: `/brands/${slug}`,
       categories: ["Ceiling Fans", "LED Lighting"],
       summary: "Curated electrical solutions available at Star Marketing Hyderabad.",
-      lineupImage: "/images/hero-slides/star-marketing-hero-fan.jpg",
+      lineupImage: "/images/hero-slides/star-marketing-hero-fan.webp",
     };
     updateSection("brands", [...brands, newBrand]);
     setSelectedId(newBrand.id);
@@ -1157,16 +1157,16 @@ function ProductsAdminTab({ content, updateSection }) {
       supportsRotation: false,
       supportsLightingModes: false,
       images: {
-        hero: "/images/products/ceiling-fan.jpg",
-        gallery: ["/images/products/ceiling-fan.jpg"],
-        details: ["/images/products/ceiling-fan.jpg"],
+        hero: "/images/products/ceiling-fan.webp",
+        gallery: ["/images/products/ceiling-fan.webp"],
+        details: ["/images/products/ceiling-fan.webp"],
       },
       finishes: [
         {
           id: "obsidian",
           name: "Matte Black",
           color: "#1a1a1a",
-          image: "/images/products/ceiling-fan.jpg",
+          image: "/images/products/ceiling-fan.webp",
           available: true,
         },
       ],
@@ -1641,7 +1641,7 @@ function GalleryAdminTab({ content, updateSection }) {
       {
         id: `mosaic-${Date.now()}`,
         area: "g1",
-        src: "/images/gallery/ceiling-fan-9x16.jpg",
+        src: "/images/gallery/ceiling-fan-9x16.webp",
         title: "New Showroom Photo",
         category: "Ceiling Fans",
       },

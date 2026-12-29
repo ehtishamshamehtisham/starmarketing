@@ -64,60 +64,60 @@ export const BRAND_IDS_BY_CATEGORY = {
 
 export const BRAND_SHOWCASE_IMAGES = {
   anchor: {
-    lineup: "/images/brands-stage/anchor-bg.jpg",
-    featured: "/images/brands-stage/anchor-card.jpg"
+    lineup: "/images/brands-stage/anchor-bg.webp",
+    featured: "/images/brands-stage/anchor-card.webp"
   },
   goldmedal: {
-    lineup: "/images/brands-stage/goldmedal-bg.jpg",
-    featured: "/images/brands-stage/goldmedal-card.jpg"
+    lineup: "/images/brands-stage/goldmedal-bg.webp",
+    featured: "/images/brands-stage/goldmedal-card.webp"
   },
   havells: {
-    lineup: "/images/brands-stage/havells-bg.jpg",
-    featured: "/images/brands-stage/havells-card.jpg"
+    lineup: "/images/brands-stage/havells-bg.webp",
+    featured: "/images/brands-stage/havells-card.webp"
   },
   atomberg: {
-    lineup: "/images/brands-stage/atomberg-bg.jpg",
-    featured: "/images/brands-stage/atomberg-card.jpg"
+    lineup: "/images/brands-stage/atomberg-bg.webp",
+    featured: "/images/brands-stage/atomberg-card.webp"
   },
   crompton: {
-    lineup: "/images/brands-stage/crompton-bg.jpg",
-    featured: "/images/brands-stage/crompton-card.jpg"
+    lineup: "/images/brands-stage/crompton-bg.webp",
+    featured: "/images/brands-stage/crompton-card.webp"
   },
   orient: {
-    lineup: "/images/brands-stage/orient-bg.jpg",
-    featured: "/images/brands-stage/orient-card.jpg"
+    lineup: "/images/brands-stage/orient-bg.webp",
+    featured: "/images/brands-stage/orient-card.webp"
   },
   usha: {
-    lineup: "/images/brands-stage/usha-bg.jpg",
-    featured: "/images/brands-stage/usha-card.jpg"
+    lineup: "/images/brands-stage/usha-bg.webp",
+    featured: "/images/brands-stage/usha-card.webp"
   },
   wipro: {
-    lineup: "/images/brands-stage/wipro-bg.jpg",
-    featured: "/images/brands-stage/wipro-card.jpg"
+    lineup: "/images/brands-stage/wipro-bg.webp",
+    featured: "/images/brands-stage/wipro-card.webp"
   },
   "v-guard": {
-    lineup: "/images/hero-slides/vguard-designer-fans-hero.jpg"
+    lineup: "/images/hero-slides/vguard-designer-fans-hero.webp"
   },
   gm: {
-    lineup: "/images/hero-slides/modular-switches-hero.jpg"
+    lineup: "/images/hero-slides/modular-switches-hero.webp"
   },
   penta: {
-    lineup: "/images/hero-slides/electrical-essentials-hero.jpg"
+    lineup: "/images/hero-slides/electrical-essentials-hero.webp"
   },
   luminous: {
-    lineup: "/images/hero-slides/showroom-spotlights-hero.jpg"
+    lineup: "/images/hero-slides/showroom-spotlights-hero.webp"
   },
   philips: {
-    lineup: "/images/hero-slides/led-collection-hero.jpg"
+    lineup: "/images/hero-slides/led-collection-hero.webp"
   },
   prestige: {
-    lineup: "/images/hero-slides/kitchen-appliances-hero.jpg"
+    lineup: "/images/hero-slides/kitchen-appliances-hero.webp"
   },
   eleenova: {
-    lineup: "/images/hero-slides/kitchen-appliances-hero.jpg"
+    lineup: "/images/hero-slides/kitchen-appliances-hero.webp"
   },
   unichef: {
-    lineup: "/images/hero-slides/kitchen-appliances-hero.jpg"
+    lineup: "/images/hero-slides/kitchen-appliances-hero.webp"
   }
 };
 

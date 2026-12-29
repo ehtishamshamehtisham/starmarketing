@@ -7,7 +7,7 @@ import { useSiteContent } from "../../context/SiteContentContext";
 export default function BrandPhilosophy() {
   const { content } = useSiteContent();
   const { philosophy } = content;
-  const posterSrc = philosophy.posterUrl || "/images/brand/philosophy-living-detail.jpg";
+  const posterSrc = philosophy.posterUrl || "/images/brand/philosophy-living-detail.webp";
   const isVideo = philosophy.mediaType === "video" && Boolean(philosophy.mediaUrl);
   const mediaRef = useRef(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);

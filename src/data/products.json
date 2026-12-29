@@ -16,12 +16,12 @@
       "supportsRotation": true,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/ceiling-fan.jpg",
+        "hero": "/images/products/ceiling-fan.webp",
         "gallery": [
-          "/images/products/ceiling-fan.jpg"
+          "/images/products/ceiling-fan.webp"
         ],
         "details": [
-          "/images/products/ceiling-fan.jpg"
+          "/images/products/ceiling-fan.webp"
         ]
       },
       "finishes": [
@@ -29,7 +29,7 @@
           "id": "rose-copper-obsidian",
           "name": "Rose Copper & Matte Black",
           "color": "#B87A5C",
-          "image": "/images/products/ceiling-fan.jpg",
+          "image": "/images/products/ceiling-fan.webp",
           "available": true
         }
       ],
@@ -83,33 +83,33 @@
           "id": "powerful-airflow",
           "title": "Powerful Airflow",
           "headline": "Feel the Difference in Every Breeze",
-          "image": "/images/products/ceiling-fan-feature-1.jpg",
+          "image": "/images/products/ceiling-fan-feature-1.webp",
           "alt": "Ceiling Fan — Feel the Difference in Every Breeze (Powerful Airflow)",
-          "mobileImage": "/images/products/ceiling-fan-mobile-1.jpg"
+          "mobileImage": "/images/products/ceiling-fan-mobile-1.webp"
         },
         {
           "id": "quiet-comfort",
           "title": "Quiet Comfort",
           "headline": "Comfort Without the Noise",
-          "image": "/images/products/ceiling-fan-feature-2.jpg",
+          "image": "/images/products/ceiling-fan-feature-2.webp",
           "alt": "Ceiling Fan — Comfort Without the Noise (Quiet Comfort)",
-          "mobileImage": "/images/products/ceiling-fan-mobile-2.jpg"
+          "mobileImage": "/images/products/ceiling-fan-mobile-2.webp"
         },
         {
           "id": "energy-performance",
           "title": "Energy Performance",
           "headline": "Efficient Performance, Everyday Comfort",
-          "image": "/images/products/ceiling-fan-feature-3.jpg",
+          "image": "/images/products/ceiling-fan-feature-3.webp",
           "alt": "Ceiling Fan — Efficient Performance, Everyday Comfort (Energy Performance)",
-          "mobileImage": "/images/products/ceiling-fan-mobile-3.jpg"
+          "mobileImage": "/images/products/ceiling-fan-mobile-3.webp"
         },
         {
           "id": "design-finish",
           "title": "Design & Finish",
           "headline": "Designed to Complement Your Space",
-          "image": "/images/products/ceiling-fan-feature-4.jpg",
+          "image": "/images/products/ceiling-fan-feature-4.webp",
           "alt": "Ceiling Fan — Designed to Complement Your Space (Design & Finish)",
-          "mobileImage": "/images/products/ceiling-fan-mobile-4.jpg"
+          "mobileImage": "/images/products/ceiling-fan-mobile-4.webp"
         }
       ]
     },
@@ -129,12 +129,12 @@
       "supportsRotation": true,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/bldc-ceiling-fan.jpg",
+        "hero": "/images/products/bldc-ceiling-fan.webp",
         "gallery": [
-          "/images/products/bldc-ceiling-fan.jpg"
+          "/images/products/bldc-ceiling-fan.webp"
         ],
         "details": [
-          "/images/products/bldc-ceiling-fan.jpg"
+          "/images/products/bldc-ceiling-fan.webp"
         ]
       },
       "finishes": [
@@ -142,14 +142,14 @@
           "id": "pearl-white-grey",
           "name": "Pearl White & Slate Grey",
           "color": "#D4D8DC",
-          "image": "/images/products/bldc-ceiling-fan.jpg",
+          "image": "/images/products/bldc-ceiling-fan.webp",
           "available": true
         },
         {
           "id": "cool-silver",
           "name": "Matte Silver",
           "color": "#9BA0A6",
-          "image": "/images/products/bldc-ceiling-fan.jpg",
+          "image": "/images/products/bldc-ceiling-fan.webp",
           "available": true
         }
       ],
@@ -202,28 +202,28 @@
           "id": "bldc-modern-design",
           "title": "Modern Design",
           "headline": "Designed for Modern Living",
-          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-1.jpg",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-1.webp",
           "alt": "BLDC Ceiling Fan — Designed for Modern Living (Modern Design)"
         },
         {
           "id": "bldc-airflow-comfort",
           "title": "Airflow & Comfort",
           "headline": "Comfort in Every Corner",
-          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-2.jpg",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-2.webp",
           "alt": "BLDC Ceiling Fan — Comfort in Every Corner (Airflow & Comfort)"
         },
         {
           "id": "bldc-technology",
           "title": "BLDC Technology",
           "headline": "Smarter Fan Technology",
-          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-3.jpg",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-3.webp",
           "alt": "BLDC Ceiling Fan — Smarter Fan Technology (BLDC Technology)"
         },
         {
           "id": "bldc-everyday-efficiency",
           "title": "Everyday Efficiency",
           "headline": "Comfort Made More Efficient",
-          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-4.jpg",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-4.webp",
           "alt": "BLDC Ceiling Fan — Comfort Made More Efficient (Everyday Efficiency)"
         }
       ]
@@ -244,12 +244,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-panel-light.jpg",
+        "hero": "/images/products/led-panel-light.webp",
         "gallery": [
-          "/images/products/led-panel-light.jpg"
+          "/images/products/led-panel-light.webp"
         ],
         "details": [
-          "/images/products/led-panel-light.jpg"
+          "/images/products/led-panel-light.webp"
         ]
       },
       "finishes": [
@@ -257,14 +257,14 @@
           "id": "clean-white-warm",
           "name": "White Frame Â· Warm Diffuser",
           "color": "#F5ECD4",
-          "image": "/images/products/led-panel-light.jpg",
+          "image": "/images/products/led-panel-light.webp",
           "available": true
         },
         {
           "id": "clean-white-daylight",
           "name": "White Frame Â· Daylight",
           "color": "#EAEFF5",
-          "image": "/images/products/led-panel-light.jpg",
+          "image": "/images/products/led-panel-light.webp",
           "available": true
         }
       ],
@@ -320,28 +320,28 @@
           "id": "led-panel-seamless-design",
           "title": "Seamless Architectural Design",
           "headline": "Clean Ceiling, Seamless Glow",
-          "mobileImage": "/images/products/led-panel-light-mobile-1.jpg",
+          "mobileImage": "/images/products/led-panel-light-mobile-1.webp",
           "alt": "LED Panel Light — Clean Ceiling, Seamless Glow"
         },
         {
           "id": "led-panel-glare-free",
           "title": "Glare-Free Everyday Comfort",
           "headline": "Smooth, Glare-Free Brightness",
-          "mobileImage": "/images/products/led-panel-light-mobile-2.jpg",
+          "mobileImage": "/images/products/led-panel-light-mobile-2.webp",
           "alt": "LED Panel Light — Smooth, Glare-Free Brightness"
         },
         {
           "id": "led-panel-reliability",
           "title": "Built-In Protection & Engineering",
           "headline": "Engineered for Everyday Reliability",
-          "mobileImage": "/images/products/led-panel-light-mobile-3.jpg",
+          "mobileImage": "/images/products/led-panel-light-mobile-3.webp",
           "alt": "LED Panel Light — Engineered for Everyday Reliability"
         },
         {
           "id": "led-panel-color-temps",
           "title": "Three Colour Temperatures",
           "headline": "Warm, Neutral, or Cool White",
-          "mobileImage": "/images/products/led-panel-light-mobile-4.jpg",
+          "mobileImage": "/images/products/led-panel-light-mobile-4.webp",
           "alt": "LED Panel Light — Warm, Neutral, or Cool White"
         }
       ]
@@ -362,12 +362,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/square-led-light.jpg",
+        "hero": "/images/products/square-led-light.webp",
         "gallery": [
-          "/images/products/square-led-light.jpg"
+          "/images/products/square-led-light.webp"
         ],
         "details": [
-          "/images/products/square-led-light.jpg"
+          "/images/products/square-led-light.webp"
         ]
       },
       "finishes": [
@@ -375,14 +375,14 @@
           "id": "white-champagne-bezel",
           "name": "White & Champagne Trim",
           "color": "#B49A70",
-          "image": "/images/products/square-led-light.jpg",
+          "image": "/images/products/square-led-light.webp",
           "available": true
         },
         {
           "id": "all-white-bezel",
           "name": "Satin White",
           "color": "#EFEFE9",
-          "image": "/images/products/square-led-light.jpg",
+          "image": "/images/products/square-led-light.webp",
           "available": true
         }
       ],
@@ -437,28 +437,28 @@
           "id": "square-led-geometry",
           "title": "Architectural Ceiling Geometry",
           "headline": "Crisp Lines, Clean Ceilings",
-          "mobileImage": "/images/products/square-led-light-mobile-1.jpg",
+          "mobileImage": "/images/products/square-led-light-mobile-1.webp",
           "alt": "Square LED Light — Crisp Lines, Clean Ceilings"
         },
         {
           "id": "square-led-glare-free",
           "title": "Soft Uniform Illumination",
           "headline": "Balanced Light, Zero Glare",
-          "mobileImage": "/images/products/square-led-light-mobile-2.jpg",
+          "mobileImage": "/images/products/square-led-light-mobile-2.webp",
           "alt": "Square LED Light — Balanced Light, Zero Glare"
         },
         {
           "id": "square-led-reliability",
           "title": "Die-Cast Build & Surge Protection",
           "headline": "Built for Steady Performance",
-          "mobileImage": "/images/products/square-led-light-mobile-3.jpg",
+          "mobileImage": "/images/products/square-led-light-mobile-3.webp",
           "alt": "Square LED Light — Built for Steady Performance"
         },
         {
           "id": "square-led-versatility",
           "title": "Recessed & Surface Versatility",
           "headline": "Made for Every Interior",
-          "mobileImage": "/images/products/square-led-light-mobile-4.jpg",
+          "mobileImage": "/images/products/square-led-light-mobile-4.webp",
           "alt": "Square LED Light — Made for Every Interior"
         }
       ]
@@ -479,12 +479,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/modular-switch.jpg",
+        "hero": "/images/products/modular-switch.webp",
         "gallery": [
-          "/images/products/modular-switch.jpg"
+          "/images/products/modular-switch.webp"
         ],
         "details": [
-          "/images/products/modular-switch.jpg"
+          "/images/products/modular-switch.webp"
         ]
       },
       "finishes": [
@@ -492,14 +492,14 @@
           "id": "satin-white-champagne",
           "name": "Satin White & Champagne Trim",
           "color": "#D7C9AE",
-          "image": "/images/products/modular-switch.jpg",
+          "image": "/images/products/modular-switch.webp",
           "available": true
         },
         {
           "id": "charcoal-slate",
           "name": "Charcoal Slate",
           "color": "#383A3E",
-          "image": "/images/products/modular-switch.jpg",
+          "image": "/images/products/modular-switch.webp",
           "available": true
         }
       ],
@@ -553,21 +553,21 @@
           "id": "modern-design",
           "title": "Modern Design",
           "headline": "A Better Look for Every Wall",
-          "mobileImage": "/images/products/modular-switch-mobile-1.jpg",
+          "mobileImage": "/images/products/modular-switch-mobile-1.webp",
           "alt": "Modular Switch — A Better Look for Every Wall (Modern Design)"
         },
         {
           "id": "everyday-control",
           "title": "Everyday Control",
           "headline": "Simple Control, Every Day",
-          "mobileImage": "/images/products/modular-switch-mobile-2.jpg",
+          "mobileImage": "/images/products/modular-switch-mobile-2.webp",
           "alt": "Modular Switch — Simple Control, Every Day (Everyday Control)"
         },
         {
           "id": "multiple-applications",
           "title": "Multiple Applications",
           "headline": "One System. Multiple Spaces.",
-          "mobileImage": "/images/products/modular-switch-mobile-4.jpg",
+          "mobileImage": "/images/products/modular-switch-mobile-4.webp",
           "alt": "Modular Switch — One System. Multiple Spaces. (Multiple Applications)"
         }
       ]
@@ -588,12 +588,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/mixer-grinder.jpg",
+        "hero": "/images/products/mixer-grinder.webp",
         "gallery": [
-          "/images/products/mixer-grinder.jpg"
+          "/images/products/mixer-grinder.webp"
         ],
         "details": [
-          "/images/products/mixer-grinder.jpg"
+          "/images/products/mixer-grinder.webp"
         ]
       },
       "finishes": [
@@ -601,14 +601,14 @@
           "id": "matte-black-steel",
           "name": "Matte Black & Brushed Steel",
           "color": "#232426",
-          "image": "/images/products/mixer-grinder.jpg",
+          "image": "/images/products/mixer-grinder.webp",
           "available": true
         },
         {
           "id": "warm-ivory-steel",
           "name": "Ivory White & Steel",
           "color": "#EAE8E1",
-          "image": "/images/products/mixer-grinder.jpg",
+          "image": "/images/products/mixer-grinder.webp",
           "available": true
         }
       ],
@@ -663,28 +663,28 @@
           "id": "mixer-kitchen-presence",
           "title": "Culinary Kitchen Presence",
           "headline": "Built for Everyday Indian Kitchens",
-          "mobileImage": "/images/products/mixer-grinder-mobile-1.jpg",
+          "mobileImage": "/images/products/mixer-grinder-mobile-1.webp",
           "alt": "Mixer Grinder — Built for Everyday Indian Kitchens"
         },
         {
           "id": "mixer-3-jar-versatility",
           "title": "Three-Jar Versatility",
           "headline": "Three Jars. Every Prep Covered.",
-          "mobileImage": "/images/products/mixer-grinder-mobile-2.jpg",
+          "mobileImage": "/images/products/mixer-grinder-mobile-2.webp",
           "alt": "Mixer Grinder — Three Jars. Every Prep Covered."
         },
         {
           "id": "mixer-tactile-speed",
           "title": "Precision Speed Control",
           "headline": "Precision Speed at Your Fingertips",
-          "mobileImage": "/images/products/mixer-grinder-mobile-3.jpg",
+          "mobileImage": "/images/products/mixer-grinder-mobile-3.webp",
           "alt": "Mixer Grinder — Precision Speed at Your Fingertips"
         },
         {
           "id": "mixer-copper-motor",
           "title": "Copper Motor & Protection",
           "headline": "Power That Lasts Every Meal",
-          "mobileImage": "/images/products/mixer-grinder-mobile-4.jpg",
+          "mobileImage": "/images/products/mixer-grinder-mobile-4.webp",
           "alt": "Mixer Grinder — Power That Lasts Every Meal"
         }
       ]
@@ -705,12 +705,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/induction-cooktop.jpg",
+        "hero": "/images/products/induction-cooktop.webp",
         "gallery": [
-          "/images/products/induction-cooktop.jpg"
+          "/images/products/induction-cooktop.webp"
         ],
         "details": [
-          "/images/products/induction-cooktop.jpg"
+          "/images/products/induction-cooktop.webp"
         ]
       },
       "finishes": [
@@ -718,7 +718,7 @@
           "id": "obsidian-crystal-glass",
           "name": "Black Crystal Glass",
           "color": "#191A1C",
-          "image": "/images/products/induction-cooktop.jpg",
+          "image": "/images/products/induction-cooktop.webp",
           "available": true
         }
       ],
@@ -771,28 +771,28 @@
           "id": "induction-modern-design",
           "title": "Modern Design",
           "headline": "A Modern Touch to Your Kitchen",
-          "mobileImage": "/images/products/induction-cooktop-mobile-1.jpg",
+          "mobileImage": "/images/products/induction-cooktop-mobile-1.webp",
           "alt": "Induction Cooktop — A Modern Touch to Your Kitchen"
         },
         {
           "id": "induction-precise-cooking",
           "title": "Precise Everyday Cooking",
           "headline": "Control Every Cooking Moment",
-          "mobileImage": "/images/products/induction-cooktop-mobile-2.jpg",
+          "mobileImage": "/images/products/induction-cooktop-mobile-2.webp",
           "alt": "Induction Cooktop — Control Every Cooking Moment"
         },
         {
           "id": "induction-easy-clean",
           "title": "Smooth Easy-to-Clean Surface",
           "headline": "A Cleaner Cooking Experience",
-          "mobileImage": "/images/products/induction-cooktop-mobile-3.jpg",
+          "mobileImage": "/images/products/induction-cooktop-mobile-3.webp",
           "alt": "Induction Cooktop — A Cleaner Cooking Experience"
         },
         {
           "id": "induction-everyday-kitchens",
           "title": "Made for Everyday Kitchens",
           "headline": "Ready for Everyday Cooking",
-          "mobileImage": "/images/products/induction-cooktop-mobile-4.jpg",
+          "mobileImage": "/images/products/induction-cooktop-mobile-4.webp",
           "alt": "Induction Cooktop — Ready for Everyday Cooking"
         }
       ]
@@ -813,12 +813,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-tube-light.jpg",
+        "hero": "/images/products/led-tube-light.webp",
         "gallery": [
-          "/images/products/led-tube-light.jpg"
+          "/images/products/led-tube-light.webp"
         ],
         "details": [
-          "/images/products/led-tube-light.jpg"
+          "/images/products/led-tube-light.webp"
         ]
       },
       "finishes": [
@@ -826,14 +826,14 @@
           "id": "satin-white-silver",
           "name": "Satin White & Brushed Silver",
           "color": "#E8E7E3",
-          "image": "/images/products/led-tube-light.jpg",
+          "image": "/images/products/led-tube-light.webp",
           "available": true
         },
         {
           "id": "brushed-champagne-trim",
           "name": "Brushed Champagne Trim",
           "color": "#B49A70",
-          "image": "/images/products/led-tube-light.jpg",
+          "image": "/images/products/led-tube-light.webp",
           "available": true
         }
       ],
@@ -888,28 +888,28 @@
           "id": "led-tube-clean-design",
           "title": "Clean Modern Design",
           "headline": "Simple Design. Brilliant Illumination.",
-          "mobileImage": "/images/products/led-tube-light-mobile-1.jpg",
+          "mobileImage": "/images/products/led-tube-light-mobile-1.webp",
           "alt": "LED Tube Light — Simple Design. Brilliant Illumination."
         },
         {
           "id": "led-tube-even-illumination",
           "title": "Bright Even Illumination",
           "headline": "Light That Fills Your Space",
-          "mobileImage": "/images/products/led-tube-light-mobile-2.jpg",
+          "mobileImage": "/images/products/led-tube-light-mobile-2.webp",
           "alt": "LED Tube Light — Light That Fills Your Space"
         },
         {
           "id": "led-tube-workspaces",
           "title": "Made for Workspaces",
           "headline": "See Clearly. Work Comfortably.",
-          "mobileImage": "/images/products/led-tube-light-mobile-3.jpg",
+          "mobileImage": "/images/products/led-tube-light-mobile-3.webp",
           "alt": "LED Tube Light — See Clearly. Work Comfortably."
         },
         {
           "id": "led-tube-versatility",
           "title": "Everyday Versatility",
           "headline": "One Light. Many Everyday Spaces.",
-          "mobileImage": "/images/products/led-tube-light-mobile-4.jpg",
+          "mobileImage": "/images/products/led-tube-light-mobile-4.webp",
           "alt": "LED Tube Light — One Light. Many Everyday Spaces."
         }
       ]
@@ -930,12 +930,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/decorative-ceiling-light.jpg",
+        "hero": "/images/products/decorative-ceiling-light.webp",
         "gallery": [
-          "/images/products/decorative-ceiling-light.jpg"
+          "/images/products/decorative-ceiling-light.webp"
         ],
         "details": [
-          "/images/products/decorative-ceiling-light.jpg"
+          "/images/products/decorative-ceiling-light.webp"
         ]
       },
       "finishes": [
@@ -943,7 +943,7 @@
           "id": "brushed-champagne-brass",
           "name": "Brushed Champagne Brass",
           "color": "#B49A70",
-          "image": "/images/products/decorative-ceiling-light.jpg",
+          "image": "/images/products/decorative-ceiling-light.webp",
           "available": true
         }
       ],
@@ -996,28 +996,28 @@
           "id": "decorative-ceiling-statement",
           "title": "Ceiling Statement",
           "headline": "Make Your Ceiling a Statement",
-          "mobileImage": "/images/products/decorative-ceiling-light-mobile-1.jpg",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-1.webp",
           "alt": "Decorative Ceiling Light — Make Your Ceiling a Statement"
         },
         {
           "id": "decorative-ceiling-mood",
           "title": "Ambient Warmth",
           "headline": "Set the Mood with Light",
-          "mobileImage": "/images/products/decorative-ceiling-light-mobile-2.jpg",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-2.webp",
           "alt": "Decorative Ceiling Light — Set the Mood with Light"
         },
         {
           "id": "decorative-ceiling-craft",
           "title": "Craft & Detail",
           "headline": "Designed to Be Admired",
-          "mobileImage": "/images/products/decorative-ceiling-light-mobile-3.jpg",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-3.webp",
           "alt": "Decorative Ceiling Light — Designed to Be Admired"
         },
         {
           "id": "decorative-ceiling-spaces",
           "title": "Interior Versatility",
           "headline": "The Finishing Touch to Your Interior",
-          "mobileImage": "/images/products/decorative-ceiling-light-mobile-4.jpg",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-4.webp",
           "alt": "Decorative Ceiling Light — The Finishing Touch to Your Interior"
         }
       ]
@@ -1038,12 +1038,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/smart-modular-switch.jpg",
+        "hero": "/images/products/smart-modular-switch.webp",
         "gallery": [
-          "/images/products/smart-modular-switch.jpg"
+          "/images/products/smart-modular-switch.webp"
         ],
         "details": [
-          "/images/products/smart-modular-switch.jpg"
+          "/images/products/smart-modular-switch.webp"
         ]
       },
       "finishes": [
@@ -1051,14 +1051,14 @@
           "id": "obsidian-glass-gold",
           "name": "Obsidian Glass & Brass",
           "color": "#1E1F22",
-          "image": "/images/products/smart-modular-switch.jpg",
+          "image": "/images/products/smart-modular-switch.webp",
           "available": true
         },
         {
           "id": "brushed-champagne-plate",
           "name": "Brushed Champagne",
           "color": "#C5A87E",
-          "image": "/images/products/smart-modular-switch.jpg",
+          "image": "/images/products/smart-modular-switch.webp",
           "available": true
         }
       ],
@@ -1111,21 +1111,21 @@
           "id": "smart-switch-modern-walls",
           "title": "Modern Wall Finishes",
           "headline": "A Smarter Look for Modern Walls",
-          "mobileImage": "/images/products/smart-modular-switch-mobile-1.jpg",
+          "mobileImage": "/images/products/smart-modular-switch-mobile-1.webp",
           "alt": "Smart Modular Switch — A Smarter Look for Modern Walls"
         },
         {
           "id": "smart-switch-control",
           "title": "Effortless Control",
           "headline": "Control Your Space with Ease",
-          "mobileImage": "/images/products/smart-modular-switch-mobile-2.jpg",
+          "mobileImage": "/images/products/smart-modular-switch-mobile-2.webp",
           "alt": "Smart Modular Switch — Control Your Space with Ease"
         },
         {
           "id": "smart-switch-detail",
           "title": "Refined Craftsmanship",
           "headline": "Every Detail, Thoughtfully Designed",
-          "mobileImage": "/images/products/smart-modular-switch-mobile-3.jpg",
+          "mobileImage": "/images/products/smart-modular-switch-mobile-3.webp",
           "alt": "Smart Modular Switch — Every Detail, Thoughtfully Designed"
         }
       ]
@@ -1146,12 +1146,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/decorative-pendant-light.jpg",
+        "hero": "/images/products/decorative-pendant-light.webp",
         "gallery": [
-          "/images/products/decorative-pendant-light.jpg"
+          "/images/products/decorative-pendant-light.webp"
         ],
         "details": [
-          "/images/products/decorative-pendant-light.jpg"
+          "/images/products/decorative-pendant-light.webp"
         ]
       },
       "finishes": [
@@ -1159,7 +1159,7 @@
           "id": "obsidian-brass-cylinder",
           "name": "Matte Black & Brushed Brass",
           "color": "#B49A70",
-          "image": "/images/products/decorative-pendant-light.jpg",
+          "image": "/images/products/decorative-pendant-light.webp",
           "available": true
         }
       ],
@@ -1223,12 +1223,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/modular-switch-plate.jpg",
+        "hero": "/images/products/modular-switch-plate.webp",
         "gallery": [
-          "/images/products/modular-switch-plate.jpg"
+          "/images/products/modular-switch-plate.webp"
         ],
         "details": [
-          "/images/products/modular-switch-plate.jpg"
+          "/images/products/modular-switch-plate.webp"
         ]
       },
       "finishes": [
@@ -1236,28 +1236,28 @@
           "id": "teal-glass",
           "name": "Teal Toughened Glass",
           "color": "#268098",
-          "image": "/images/products/modular-switch-plate.jpg",
+          "image": "/images/products/modular-switch-plate.webp",
           "available": true
         },
         {
           "id": "emerald-glass",
           "name": "Emerald Glass",
           "color": "#377B63",
-          "image": "/images/products/modular-switch-plate.jpg",
+          "image": "/images/products/modular-switch-plate.webp",
           "available": true
         },
         {
           "id": "plum-glass",
           "name": "Plum Glass",
           "color": "#8E5872",
-          "image": "/images/products/modular-switch-plate.jpg",
+          "image": "/images/products/modular-switch-plate.webp",
           "available": true
         },
         {
           "id": "silver-glass",
           "name": "Frosted Silver",
           "color": "#D4D7DC",
-          "image": "/images/products/modular-switch-plate.jpg",
+          "image": "/images/products/modular-switch-plate.webp",
           "available": true
         }
       ],
@@ -1321,12 +1321,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/modular-switch-socket.jpg",
+        "hero": "/images/products/modular-switch-socket.webp",
         "gallery": [
-          "/images/products/modular-switch-socket.jpg"
+          "/images/products/modular-switch-socket.webp"
         ],
         "details": [
-          "/images/products/modular-switch-socket.jpg"
+          "/images/products/modular-switch-socket.webp"
         ]
       },
       "finishes": [
@@ -1334,14 +1334,14 @@
           "id": "matte-charcoal-black",
           "name": "Matte Charcoal Black",
           "color": "#26282B",
-          "image": "/images/products/modular-switch-socket.jpg",
+          "image": "/images/products/modular-switch-socket.webp",
           "available": true
         },
         {
           "id": "satin-white",
           "name": "Satin White",
           "color": "#EFEFEF",
-          "image": "/images/products/modular-switch-socket.jpg",
+          "image": "/images/products/modular-switch-socket.webp",
           "available": true
         }
       ],
@@ -1407,12 +1407,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/bldc-table-fan.jpg",
+        "hero": "/images/products/bldc-table-fan.webp",
         "gallery": [
-          "/images/products/bldc-table-fan.jpg"
+          "/images/products/bldc-table-fan.webp"
         ],
         "details": [
-          "/images/products/bldc-table-fan.jpg"
+          "/images/products/bldc-table-fan.webp"
         ]
       },
       "finishes": [
@@ -1420,7 +1420,7 @@
           "id": "deep-maroon-black",
           "name": "Deep Maroon & Matte Black",
           "color": "#6E1B24",
-          "image": "/images/products/bldc-table-fan.jpg",
+          "image": "/images/products/bldc-table-fan.webp",
           "available": true
         }
       ],
@@ -1473,21 +1473,21 @@
           "id": "bldc-table-compact-design",
           "title": "Compact Design",
           "headline": "Small Footprint. Thoughtful Design.",
-          "mobileImage": "/images/products/bldc-table-fan-mobile-1.jpg",
+          "mobileImage": "/images/products/bldc-table-fan-mobile-1.webp",
           "alt": "BLDC Table Fan — Small Footprint. Thoughtful Design."
         },
         {
           "id": "bldc-table-personal-comfort",
           "title": "Personal Airflow",
           "headline": "Your Comfort, Right Where You Need It",
-          "mobileImage": "/images/products/bldc-table-fan-mobile-2.jpg",
+          "mobileImage": "/images/products/bldc-table-fan-mobile-2.webp",
           "alt": "BLDC Table Fan — Your Comfort, Right Where You Need It"
         },
         {
           "id": "bldc-table-motor",
           "title": "BLDC Efficiency",
           "headline": "Smarter Motor. Everyday Comfort.",
-          "mobileImage": "/images/products/bldc-table-fan-mobile-3.jpg",
+          "mobileImage": "/images/products/bldc-table-fan-mobile-3.webp",
           "alt": "BLDC Table Fan — Smarter Motor. Everyday Comfort."
         }
       ]
@@ -1508,12 +1508,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/exhaust-fan.jpg",
+        "hero": "/images/products/exhaust-fan.webp",
         "gallery": [
-          "/images/products/exhaust-fan.jpg"
+          "/images/products/exhaust-fan.webp"
         ],
         "details": [
-          "/images/products/exhaust-fan.jpg"
+          "/images/products/exhaust-fan.webp"
         ]
       },
       "finishes": [
@@ -1521,7 +1521,7 @@
           "id": "satin-white",
           "name": "Satin White",
           "color": "#F1F1EE",
-          "image": "/images/products/exhaust-fan.jpg",
+          "image": "/images/products/exhaust-fan.webp",
           "available": true
         }
       ],
@@ -1586,12 +1586,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/pedestal-fan.jpg",
+        "hero": "/images/products/pedestal-fan.webp",
         "gallery": [
-          "/images/products/pedestal-fan.jpg"
+          "/images/products/pedestal-fan.webp"
         ],
         "details": [
-          "/images/products/pedestal-fan.jpg"
+          "/images/products/pedestal-fan.webp"
         ]
       },
       "finishes": [
@@ -1599,7 +1599,7 @@
           "id": "brushed-silver-chrome",
           "name": "Brushed Silver & Chrome",
           "color": "#B8BDC2",
-          "image": "/images/products/pedestal-fan.jpg",
+          "image": "/images/products/pedestal-fan.webp",
           "available": true
         }
       ],
@@ -1652,21 +1652,21 @@
           "id": "pedestal-fan-design",
           "title": "Everyday Presence",
           "headline": "Comfort That Stands Out",
-          "mobileImage": "/images/products/pedestal-fan-mobile-1.jpg",
+          "mobileImage": "/images/products/pedestal-fan-mobile-1.webp",
           "alt": "Pedestal Fan — Comfort That Stands Out"
         },
         {
           "id": "pedestal-fan-airflow",
           "title": "Wide Airflow",
           "headline": "Feel the Breeze Across Your Space",
-          "mobileImage": "/images/products/pedestal-fan-mobile-2.jpg",
+          "mobileImage": "/images/products/pedestal-fan-mobile-2.webp",
           "alt": "Pedestal Fan — Feel the Breeze Across Your Space"
         },
         {
           "id": "pedestal-fan-height",
           "title": "Adjustable Height",
           "headline": "Comfort at the Right Height",
-          "mobileImage": "/images/products/pedestal-fan-mobile-3.jpg",
+          "mobileImage": "/images/products/pedestal-fan-mobile-3.webp",
           "alt": "Pedestal Fan — Comfort at the Right Height"
         }
       ]
@@ -1687,12 +1687,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/wall-fan.jpg",
+        "hero": "/images/products/wall-fan.webp",
         "gallery": [
-          "/images/products/wall-fan.jpg"
+          "/images/products/wall-fan.webp"
         ],
         "details": [
-          "/images/products/wall-fan.jpg"
+          "/images/products/wall-fan.webp"
         ]
       },
       "finishes": [
@@ -1700,7 +1700,7 @@
           "id": "deep-maroon-gloss-black",
           "name": "Deep Maroon & Gloss Black",
           "color": "#6E1B24",
-          "image": "/images/products/wall-fan.jpg",
+          "image": "/images/products/wall-fan.webp",
           "available": true
         }
       ],
@@ -1764,12 +1764,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-batten-light.jpg",
+        "hero": "/images/products/led-batten-light.webp",
         "gallery": [
-          "/images/products/led-batten-light.jpg"
+          "/images/products/led-batten-light.webp"
         ],
         "details": [
-          "/images/products/led-batten-light.jpg"
+          "/images/products/led-batten-light.webp"
         ]
       },
       "finishes": [
@@ -1777,7 +1777,7 @@
           "id": "satin-white-batten",
           "name": "Satin White Â· Neutral Glow",
           "color": "#EFECE4",
-          "image": "/images/products/led-batten-light.jpg",
+          "image": "/images/products/led-batten-light.webp",
           "available": true
         }
       ],
@@ -1845,12 +1845,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/usb-modular-socket.jpg",
+        "hero": "/images/products/usb-modular-socket.webp",
         "gallery": [
-          "/images/products/usb-modular-socket.jpg"
+          "/images/products/usb-modular-socket.webp"
         ],
         "details": [
-          "/images/products/usb-modular-socket.jpg"
+          "/images/products/usb-modular-socket.webp"
         ]
       },
       "finishes": [
@@ -1858,7 +1858,7 @@
           "id": "white-champagne-usb",
           "name": "Satin White & Champagne Trim",
           "color": "#DCD2BF",
-          "image": "/images/products/usb-modular-socket.jpg",
+          "image": "/images/products/usb-modular-socket.webp",
           "available": true
         }
       ],
@@ -1924,12 +1924,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/voltage-stabilizer.jpg",
+        "hero": "/images/products/voltage-stabilizer.webp",
         "gallery": [
-          "/images/products/voltage-stabilizer.jpg"
+          "/images/products/voltage-stabilizer.webp"
         ],
         "details": [
-          "/images/products/voltage-stabilizer.jpg"
+          "/images/products/voltage-stabilizer.webp"
         ]
       },
       "finishes": [
@@ -1937,7 +1937,7 @@
           "id": "pearl-white-black-glass",
           "name": "Pearl White & Black Front Display",
           "color": "#E6E6E2",
-          "image": "/images/products/voltage-stabilizer.jpg",
+          "image": "/images/products/voltage-stabilizer.webp",
           "available": true
         }
       ],
@@ -2021,13 +2021,13 @@
           "id": "obsidian-gold",
           "name": "Matte Black & Champagne Gold",
           "color": "#2b2520",
-          "image": "/images/appliances/dry-iron.jpg"
+          "image": "/images/appliances/dry-iron.webp"
         }
       ],
       "images": {
-        "hero": "/images/appliances/dry-iron.jpg",
+        "hero": "/images/appliances/dry-iron.webp",
         "gallery": [
-          "/images/appliances/dry-iron.jpg"
+          "/images/appliances/dry-iron.webp"
         ]
       },
       "brandIds": [
@@ -2054,28 +2054,28 @@
           "id": "dry-iron-modern-design",
           "title": "Modern Design",
           "headline": "A Better Way to Get Ready",
-          "mobileImage": "/images/products/dry-iron-mobile-1.jpg",
+          "mobileImage": "/images/products/dry-iron-mobile-1.webp",
           "alt": "Dry Iron — A Better Way to Get Ready"
         },
         {
           "id": "dry-iron-smooth-experience",
           "title": "Smooth Ironing Experience",
           "headline": "Smooth Moves. Neater Clothes.",
-          "mobileImage": "/images/products/dry-iron-mobile-2.jpg",
+          "mobileImage": "/images/products/dry-iron-mobile-2.webp",
           "alt": "Dry Iron — Smooth Moves. Neater Clothes."
         },
         {
           "id": "dry-iron-practical-details",
           "title": "Designed with Practical Details",
           "headline": "The Details Behind Everyday Ease",
-          "mobileImage": "/images/products/dry-iron-mobile-3.jpg",
+          "mobileImage": "/images/products/dry-iron-mobile-3.webp",
           "alt": "Dry Iron — The Details Behind Everyday Ease"
         },
         {
           "id": "dry-iron-every-occasion",
           "title": "Ready for Every Occasion",
           "headline": "A Neater Look, Every Day",
-          "mobileImage": "/images/products/dry-iron-mobile-4.jpg",
+          "mobileImage": "/images/products/dry-iron-mobile-4.webp",
           "alt": "Dry Iron — A Neater Look, Every Day"
         }
       ]
@@ -2096,12 +2096,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/electric-kettle.jpg",
+        "hero": "/images/products/electric-kettle.webp",
         "gallery": [
-          "/images/products/electric-kettle.jpg"
+          "/images/products/electric-kettle.webp"
         ],
         "details": [
-          "/images/products/electric-kettle.jpg"
+          "/images/products/electric-kettle.webp"
         ]
       },
       "finishes": [
@@ -2109,7 +2109,7 @@
           "id": "brushed-steel-black",
           "name": "Brushed Stainless & Black",
           "color": "#B8BCC0",
-          "image": "/images/products/electric-kettle.jpg",
+          "image": "/images/products/electric-kettle.webp",
           "available": true
         }
       ],
@@ -2164,28 +2164,28 @@
           "id": "kettle-modern-kitchen",
           "title": "Modern Kitchen Design",
           "headline": "A Modern Essential for Your Kitchen",
-          "mobileImage": "/images/products/electric-kettle-mobile-1.jpg",
+          "mobileImage": "/images/products/electric-kettle-mobile-1.webp",
           "alt": "Electric Kettle — A Modern Essential for Your Kitchen"
         },
         {
           "id": "kettle-easy-pouring",
           "title": "Easy Pouring Experience",
           "headline": "Pour with Ease. Enjoy Every Moment.",
-          "mobileImage": "/images/products/electric-kettle-mobile-2.jpg",
+          "mobileImage": "/images/products/electric-kettle-mobile-2.webp",
           "alt": "Electric Kettle — Pour with Ease. Enjoy Every Moment."
         },
         {
           "id": "kettle-details",
           "title": "Details That Matter",
           "headline": "Designed Around the Details",
-          "mobileImage": "/images/products/electric-kettle-mobile-3.jpg",
+          "mobileImage": "/images/products/electric-kettle-mobile-3.webp",
           "alt": "Electric Kettle — Designed Around the Details"
         },
         {
           "id": "kettle-everyday-rituals",
           "title": "Everyday Kitchen Moments",
           "headline": "Ready for Your Everyday Rituals",
-          "mobileImage": "/images/products/electric-kettle-mobile-4.jpg",
+          "mobileImage": "/images/products/electric-kettle-mobile-4.webp",
           "alt": "Electric Kettle — Ready for Your Everyday Rituals"
         }
       ]
@@ -2206,12 +2206,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/room-heater.jpg",
+        "hero": "/images/products/room-heater.webp",
         "gallery": [
-          "/images/products/room-heater.jpg"
+          "/images/products/room-heater.webp"
         ],
         "details": [
-          "/images/products/room-heater.jpg"
+          "/images/products/room-heater.webp"
         ]
       },
       "finishes": [
@@ -2219,7 +2219,7 @@
           "id": "obsidian-champagne-heater",
           "name": "Obsidian & Brushed Titanium",
           "color": "#262628",
-          "image": "/images/products/room-heater.jpg",
+          "image": "/images/products/room-heater.webp",
           "available": true
         }
       ],
@@ -2283,12 +2283,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/ceiling-fan-regulator.jpg",
+        "hero": "/images/products/ceiling-fan-regulator.webp",
         "gallery": [
-          "/images/products/ceiling-fan-regulator.jpg"
+          "/images/products/ceiling-fan-regulator.webp"
         ],
         "details": [
-          "/images/products/ceiling-fan-regulator.jpg"
+          "/images/products/ceiling-fan-regulator.webp"
         ]
       },
       "finishes": [
@@ -2296,7 +2296,7 @@
           "id": "satin-white-silver-dial",
           "name": "Satin White & Brushed Silver",
           "color": "#EAE8E2",
-          "image": "/images/products/ceiling-fan-regulator.jpg",
+          "image": "/images/products/ceiling-fan-regulator.webp",
           "available": true
         }
       ],
@@ -2361,12 +2361,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/rechargeable-emergency-light.jpg",
+        "hero": "/images/products/rechargeable-emergency-light.webp",
         "gallery": [
-          "/images/products/rechargeable-emergency-light.jpg"
+          "/images/products/rechargeable-emergency-light.webp"
         ],
         "details": [
-          "/images/products/rechargeable-emergency-light.jpg"
+          "/images/products/rechargeable-emergency-light.webp"
         ]
       },
       "finishes": [
@@ -2374,7 +2374,7 @@
           "id": "white-slate-lantern",
           "name": "Satin White & Slate Charcoal",
           "color": "#D9DBD8",
-          "image": "/images/products/rechargeable-emergency-light.jpg",
+          "image": "/images/products/rechargeable-emergency-light.webp",
           "available": true
         }
       ],
@@ -2443,12 +2443,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-bulb.jpg",
+        "hero": "/images/products/led-bulb.webp",
         "gallery": [
-          "/images/products/led-bulb.jpg"
+          "/images/products/led-bulb.webp"
         ],
         "details": [
-          "/images/products/led-bulb.jpg"
+          "/images/products/led-bulb.webp"
         ]
       },
       "finishes": [
@@ -2456,7 +2456,7 @@
           "id": "opal-white-bulb",
           "name": "Frosted Opal & Satin White",
           "color": "#F2F0E5",
-          "image": "/images/products/led-bulb.jpg",
+          "image": "/images/products/led-bulb.webp",
           "available": true
         }
       ],
@@ -2512,28 +2512,28 @@
           "id": "led-bulb-clean-design",
           "title": "Clean Modern Design",
           "headline": "A Simple Upgrade. A Brighter Space.",
-          "mobileImage": "/images/products/led-bulb-mobile-1.jpg",
+          "mobileImage": "/images/products/led-bulb-mobile-1.webp",
           "alt": "LED Bulb — A Simple Upgrade. A Brighter Space."
         },
         {
           "id": "led-bulb-comfortable-illumination",
           "title": "Comfortable Illumination",
           "headline": "Let Every Corner Feel Brighter",
-          "mobileImage": "/images/products/led-bulb-mobile-2.jpg",
+          "mobileImage": "/images/products/led-bulb-mobile-2.webp",
           "alt": "LED Bulb — Let Every Corner Feel Brighter"
         },
         {
           "id": "led-bulb-details",
           "title": "Built Around the Details",
           "headline": "Small Details. Thoughtful Design.",
-          "mobileImage": "/images/products/led-bulb-mobile-3.jpg",
+          "mobileImage": "/images/products/led-bulb-mobile-3.webp",
           "alt": "LED Bulb — Small Details. Thoughtful Design."
         },
         {
           "id": "led-bulb-everyday-spaces",
           "title": "Lighting for Everyday Spaces",
           "headline": "One Bulb. Many Everyday Moments.",
-          "mobileImage": "/images/products/led-bulb-mobile-4.jpg",
+          "mobileImage": "/images/products/led-bulb-mobile-4.webp",
           "alt": "LED Bulb — One Bulb. Many Everyday Moments."
         }
       ]
@@ -2554,12 +2554,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/electronic-fan-regulator.jpg",
+        "hero": "/images/products/electronic-fan-regulator.webp",
         "gallery": [
-          "/images/products/electronic-fan-regulator.jpg"
+          "/images/products/electronic-fan-regulator.webp"
         ],
         "details": [
-          "/images/products/electronic-fan-regulator.jpg"
+          "/images/products/electronic-fan-regulator.webp"
         ]
       },
       "finishes": [
@@ -2567,7 +2567,7 @@
           "id": "satin-white-silver-dial",
           "name": "Satin White & Brushed Silver",
           "color": "#EAEAE6",
-          "image": "/images/products/electronic-fan-regulator.jpg",
+          "image": "/images/products/electronic-fan-regulator.webp",
           "available": true
         }
       ],
@@ -2620,28 +2620,28 @@
           "id": "regulator-modern-wall",
           "title": "Modern Wall Design",
           "headline": "A Smarter Detail for Modern Walls",
-          "mobileImage": "/images/products/electronic-fan-regulator-mobile-1.jpg",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-1.webp",
           "alt": "Electronic Fan Regulator — A Smarter Detail for Modern Walls"
         },
         {
           "id": "regulator-convenient-control",
           "title": "Convenient Fan Control",
           "headline": "Your Comfort. Your Control.",
-          "mobileImage": "/images/products/electronic-fan-regulator-mobile-2.jpg",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-2.webp",
           "alt": "Electronic Fan Regulator — Your Comfort. Your Control."
         },
         {
           "id": "regulator-precision-detail",
           "title": "Precision in Every Detail",
           "headline": "Thoughtful Design. Simple Operation.",
-          "mobileImage": "/images/products/electronic-fan-regulator-mobile-3.jpg",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-3.webp",
           "alt": "Electronic Fan Regulator — Thoughtful Design. Simple Operation."
         },
         {
           "id": "regulator-everyday-spaces",
           "title": "Fits Your Everyday Spaces",
           "headline": "Designed to Belong in Every Room",
-          "mobileImage": "/images/products/electronic-fan-regulator-mobile-4.jpg",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-4.webp",
           "alt": "Electronic Fan Regulator — Designed to Belong in Every Room"
         }
       ]
@@ -2662,12 +2662,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/cable-electrical-wire.jpg",
+        "hero": "/images/products/cable-electrical-wire.webp",
         "gallery": [
-          "/images/products/cable-electrical-wire.jpg"
+          "/images/products/cable-electrical-wire.webp"
         ],
         "details": [
-          "/images/products/cable-electrical-wire.jpg"
+          "/images/products/cable-electrical-wire.webp"
         ]
       },
       "finishes": [
@@ -2675,7 +2675,7 @@
           "id": "frls-multi-color",
           "name": "Black, Red, Ivory & Yellow Coils",
           "color": "#9B4B36",
-          "image": "/images/products/cable-electrical-wire.jpg",
+          "image": "/images/products/cable-electrical-wire.webp",
           "available": true
         }
       ],
@@ -2729,21 +2729,21 @@
           "id": "cable-design-construction",
           "title": "Cable Design & Construction",
           "headline": "Quality Begins Beneath the Surface",
-          "mobileImage": "/images/products/cable-electrical-wire-mobile-1.jpg",
+          "mobileImage": "/images/products/cable-electrical-wire-mobile-1.webp",
           "alt": "Cable & Electrical Wire — Quality Begins Beneath the Surface"
         },
         {
           "id": "cable-flexibility-handling",
           "title": "Flexibility & Handling",
           "headline": "Designed to Work Around Your Space",
-          "mobileImage": "/images/products/cable-electrical-wire-mobile-2.jpg",
+          "mobileImage": "/images/products/cable-electrical-wire-mobile-2.webp",
           "alt": "Cable & Electrical Wire — Designed to Work Around Your Space"
         },
         {
           "id": "cable-inside-details",
           "title": "Inside the Details",
           "headline": "Strength You Can See in Every Layer",
-          "mobileImage": "/images/products/cable-electrical-wire-mobile-3.jpg",
+          "mobileImage": "/images/products/cable-electrical-wire-mobile-3.webp",
           "alt": "Cable & Electrical Wire — Strength You Can See in Every Layer"
         }
       ]
@@ -2764,12 +2764,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/plug-top-3-pin-plug.jpg",
+        "hero": "/images/products/plug-top-3-pin-plug.webp",
         "gallery": [
-          "/images/products/plug-top-3-pin-plug.jpg"
+          "/images/products/plug-top-3-pin-plug.webp"
         ],
         "details": [
-          "/images/products/plug-top-3-pin-plug.jpg"
+          "/images/products/plug-top-3-pin-plug.webp"
         ]
       },
       "finishes": [
@@ -2777,7 +2777,7 @@
           "id": "ivory-charcoal-brass",
           "name": "Satin Ivory, Charcoal & Solid Brass",
           "color": "#DDD8CE",
-          "image": "/images/products/plug-top-3-pin-plug.jpg",
+          "image": "/images/products/plug-top-3-pin-plug.webp",
           "available": true
         }
       ],
@@ -2843,12 +2843,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/fan-capacitor.jpg",
+        "hero": "/images/products/fan-capacitor.webp",
         "gallery": [
-          "/images/products/fan-capacitor.jpg"
+          "/images/products/fan-capacitor.webp"
         ],
         "details": [
-          "/images/products/fan-capacitor.jpg"
+          "/images/products/fan-capacitor.webp"
         ]
       },
       "finishes": [
@@ -2856,7 +2856,7 @@
           "id": "pearl-white-capacitor",
           "name": "Matte Pearl White",
           "color": "#EFECE4",
-          "image": "/images/products/fan-capacitor.jpg",
+          "image": "/images/products/fan-capacitor.webp",
           "available": true
         }
       ],
@@ -2922,12 +2922,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-strip-light.jpg",
+        "hero": "/images/products/led-strip-light.webp",
         "gallery": [
-          "/images/products/led-strip-light.jpg"
+          "/images/products/led-strip-light.webp"
         ],
         "details": [
-          "/images/products/led-strip-light.jpg"
+          "/images/products/led-strip-light.webp"
         ]
       },
       "finishes": [
@@ -2935,7 +2935,7 @@
           "id": "warm-3000k-strip",
           "name": "Warm Glow 3000K Â· Silicone",
           "color": "#E6D2A8",
-          "image": "/images/products/led-strip-light.jpg",
+          "image": "/images/products/led-strip-light.webp",
           "available": true
         }
       ],
@@ -2989,17 +2989,17 @@
         {
           "id": "ambient-design",
           "alt": "Transform the Way Your Space Feels - LED Strip Light modern ceiling cove accent lighting",
-          "mobileImage": "/images/products/led-strip-light-mobile-1.jpg"
+          "mobileImage": "/images/products/led-strip-light-mobile-1.webp"
         },
         {
           "id": "flexible-installation",
           "alt": "Light That Follows Your Design - Flexible LED Strip Light along shelf edge",
-          "mobileImage": "/images/products/led-strip-light-mobile-2.jpg"
+          "mobileImage": "/images/products/led-strip-light-mobile-2.webp"
         },
         {
           "id": "detail-view",
           "alt": "A Closer Look at Every Detail - Smooth silicone diffuser and flexible strip connector",
-          "mobileImage": "/images/products/led-strip-light-mobile-3.jpg"
+          "mobileImage": "/images/products/led-strip-light-mobile-3.webp"
         }
       ]
     },
@@ -3019,12 +3019,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-flood-light.jpg",
+        "hero": "/images/products/led-flood-light.webp",
         "gallery": [
-          "/images/products/led-flood-light.jpg"
+          "/images/products/led-flood-light.webp"
         ],
         "details": [
-          "/images/products/led-flood-light.jpg"
+          "/images/products/led-flood-light.webp"
         ]
       },
       "finishes": [
@@ -3032,7 +3032,7 @@
           "id": "obsidian-diecast-flood",
           "name": "Die-Cast Matte Black & Brass Bracket",
           "color": "#1C1C1F",
-          "image": "/images/products/led-flood-light.jpg",
+          "image": "/images/products/led-flood-light.webp",
           "available": true
         }
       ],
@@ -3099,12 +3099,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/street-light.jpg",
+        "hero": "/images/products/street-light.webp",
         "gallery": [
-          "/images/products/street-light.jpg"
+          "/images/products/street-light.webp"
         ],
         "details": [
-          "/images/products/street-light.jpg"
+          "/images/products/street-light.webp"
         ]
       },
       "finishes": [
@@ -3112,7 +3112,7 @@
           "id": "graphite-outdoor-street",
           "name": "Matte Graphite & Brushed Spigot",
           "color": "#26282C",
-          "image": "/images/products/street-light.jpg",
+          "image": "/images/products/street-light.webp",
           "available": true
         }
       ],
@@ -3178,12 +3178,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/extension-board.jpg",
+        "hero": "/images/products/extension-board.webp",
         "gallery": [
-          "/images/products/extension-board.jpg"
+          "/images/products/extension-board.webp"
         ],
         "details": [
-          "/images/products/extension-board.jpg"
+          "/images/products/extension-board.webp"
         ]
       },
       "finishes": [
@@ -3191,7 +3191,7 @@
           "id": "satin-white-charcoal-ext",
           "name": "Satin Warm White & Charcoal",
           "color": "#EFECE4",
-          "image": "/images/products/extension-board.jpg",
+          "image": "/images/products/extension-board.webp",
           "available": true
         }
       ],
@@ -3256,12 +3256,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/spike-guard.jpg",
+        "hero": "/images/products/spike-guard.webp",
         "gallery": [
-          "/images/products/spike-guard.jpg"
+          "/images/products/spike-guard.webp"
         ],
         "details": [
-          "/images/products/spike-guard.jpg"
+          "/images/products/spike-guard.webp"
         ]
       },
       "finishes": [
@@ -3269,7 +3269,7 @@
           "id": "obsidian-champagne-spike",
           "name": "Obsidian Charcoal & Champagne Trim",
           "color": "#212124",
-          "image": "/images/products/spike-guard.jpg",
+          "image": "/images/products/spike-guard.webp",
           "available": true
         }
       ],
@@ -3335,12 +3335,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/mcb-circuit-breaker.jpg",
+        "hero": "/images/products/mcb-circuit-breaker.webp",
         "gallery": [
-          "/images/products/mcb-circuit-breaker.jpg"
+          "/images/products/mcb-circuit-breaker.webp"
         ],
         "details": [
-          "/images/products/mcb-circuit-breaker.jpg"
+          "/images/products/mcb-circuit-breaker.webp"
         ]
       },
       "finishes": [
@@ -3348,7 +3348,7 @@
           "id": "satin-white-charcoal-mcb",
           "name": "Satin White & Charcoal Toggle",
           "color": "#ECE9E1",
-          "image": "/images/products/mcb-circuit-breaker.jpg",
+          "image": "/images/products/mcb-circuit-breaker.webp",
           "available": true
         }
       ],
@@ -3415,12 +3415,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/mccb-3-pole.jpg",
+        "hero": "/images/products/mccb-3-pole.webp",
         "gallery": [
-          "/images/products/mccb-3-pole.jpg"
+          "/images/products/mccb-3-pole.webp"
         ],
         "details": [
-          "/images/products/mccb-3-pole.jpg"
+          "/images/products/mccb-3-pole.webp"
         ]
       },
       "finishes": [
@@ -3428,7 +3428,7 @@
           "id": "light-grey-crimson-mccb",
           "name": "Matte Light Grey & Crimson Trim",
           "color": "#E5E6E4",
-          "image": "/images/products/mccb-3-pole.jpg",
+          "image": "/images/products/mccb-3-pole.webp",
           "available": true
         }
       ],
@@ -3494,12 +3494,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/din-rail-isolator-4p.jpg",
+        "hero": "/images/products/din-rail-isolator-4p.webp",
         "gallery": [
-          "/images/products/din-rail-isolator-4p.jpg"
+          "/images/products/din-rail-isolator-4p.webp"
         ],
         "details": [
-          "/images/products/din-rail-isolator-4p.jpg"
+          "/images/products/din-rail-isolator-4p.webp"
         ]
       },
       "finishes": [
@@ -3507,7 +3507,7 @@
           "id": "grey-crimson-isolator",
           "name": "Matte Grey & Crimson Lever",
           "color": "#C9332B",
-          "image": "/images/products/din-rail-isolator-4p.jpg",
+          "image": "/images/products/din-rail-isolator-4p.webp",
           "available": true
         }
       ],
@@ -3574,12 +3574,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/mcb-single-pole.jpg",
+        "hero": "/images/products/mcb-single-pole.webp",
         "gallery": [
-          "/images/products/mcb-single-pole.jpg"
+          "/images/products/mcb-single-pole.webp"
         ],
         "details": [
-          "/images/products/mcb-single-pole.jpg"
+          "/images/products/mcb-single-pole.webp"
         ]
       },
       "finishes": [
@@ -3587,7 +3587,7 @@
           "id": "light-grey-charcoal-1p",
           "name": "Light Grey & Charcoal Toggle",
           "color": "#D8D9D6",
-          "image": "/images/products/mcb-single-pole.jpg",
+          "image": "/images/products/mcb-single-pole.webp",
           "available": true
         }
       ],
@@ -3654,12 +3654,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/mcb-four-pole.jpg",
+        "hero": "/images/products/mcb-four-pole.webp",
         "gallery": [
-          "/images/products/mcb-four-pole.jpg"
+          "/images/products/mcb-four-pole.webp"
         ],
         "details": [
-          "/images/products/mcb-four-pole.jpg"
+          "/images/products/mcb-four-pole.webp"
         ]
       },
       "finishes": [
@@ -3667,7 +3667,7 @@
           "id": "light-grey-charcoal-4p",
           "name": "Light Grey & Charcoal Bar",
           "color": "#2B2C2E",
-          "image": "/images/products/mcb-four-pole.jpg",
+          "image": "/images/products/mcb-four-pole.webp",
           "available": true
         }
       ],
@@ -3734,12 +3734,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/mccb-heavy-frame.jpg",
+        "hero": "/images/products/mccb-heavy-frame.webp",
         "gallery": [
-          "/images/products/mccb-heavy-frame.jpg"
+          "/images/products/mccb-heavy-frame.webp"
         ],
         "details": [
-          "/images/products/mccb-heavy-frame.jpg"
+          "/images/products/mccb-heavy-frame.webp"
         ]
       },
       "finishes": [
@@ -3747,7 +3747,7 @@
           "id": "industrial-grey-black-paddle",
           "name": "Industrial Grey & Black Paddle",
           "color": "#D5D6D2",
-          "image": "/images/products/mccb-heavy-frame.jpg",
+          "image": "/images/products/mccb-heavy-frame.webp",
           "available": true
         }
       ],
@@ -3812,12 +3812,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/electric-rice-cooker-white.jpg",
+        "hero": "/images/products/electric-rice-cooker-white.webp",
         "gallery": [
-          "/images/products/electric-rice-cooker-white.jpg"
+          "/images/products/electric-rice-cooker-white.webp"
         ],
         "details": [
-          "/images/products/electric-rice-cooker-white.jpg"
+          "/images/products/electric-rice-cooker-white.webp"
         ]
       },
       "finishes": [
@@ -3825,7 +3825,7 @@
           "id": "pearl-white-floral-steel",
           "name": "Pearl White Floral & Steel Lid",
           "color": "#F5EFEF",
-          "image": "/images/products/electric-rice-cooker-white.jpg",
+          "image": "/images/products/electric-rice-cooker-white.webp",
           "available": true
         }
       ],
@@ -3880,22 +3880,22 @@
         {
           "id": "modern-kitchen-design",
           "alt": "A Thoughtful Addition to Your Kitchen - Pearl White Electric Rice Cooker on modern countertop",
-          "mobileImage": "/images/products/electric-rice-cooker-mobile-1.jpg"
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-1.webp"
         },
         {
           "id": "everyday-cooking-convenience",
           "alt": "Make Every Meal a Little Easier - Electric Rice Cooker with freshly steamed rice",
-          "mobileImage": "/images/products/electric-rice-cooker-mobile-2.jpg"
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-2.webp"
         },
         {
           "id": "details-that-matter",
           "alt": "Designed Around Everyday Convenience - Stainless-steel lid, cool-touch handles, and dual indicator control",
-          "mobileImage": "/images/products/electric-rice-cooker-mobile-3.jpg"
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-3.webp"
         },
         {
           "id": "everyday-meals",
           "alt": "From the Kitchen to the Dining Table - Electric Rice Cooker for morning, lunch, and evening dining",
-          "mobileImage": "/images/products/electric-rice-cooker-mobile-4.jpg"
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-4.webp"
         }
       ]
     },
@@ -3915,12 +3915,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/electric-rice-cooker.jpg",
+        "hero": "/images/products/electric-rice-cooker.webp",
         "gallery": [
-          "/images/products/electric-rice-cooker.jpg"
+          "/images/products/electric-rice-cooker.webp"
         ],
         "details": [
-          "/images/products/electric-rice-cooker.jpg"
+          "/images/products/electric-rice-cooker.webp"
         ]
       },
       "finishes": [
@@ -3928,7 +3928,7 @@
           "id": "brushed-steel-black",
           "name": "Brushed Stainless & Matte Black",
           "color": "#A8AAAD",
-          "image": "/images/products/electric-rice-cooker.jpg",
+          "image": "/images/products/electric-rice-cooker.webp",
           "available": true
         }
       ],
@@ -4014,13 +4014,13 @@
           "id": "obsidian-champagne",
           "name": "Matte Black & Champagne Bezel",
           "color": "#262320",
-          "image": "/images/lighting/led-cob-light.jpg"
+          "image": "/images/lighting/led-cob-light.webp"
         }
       ],
       "images": {
-        "hero": "/images/lighting/led-cob-light.jpg",
+        "hero": "/images/lighting/led-cob-light.webp",
         "gallery": [
-          "/images/lighting/led-cob-light.jpg"
+          "/images/lighting/led-cob-light.webp"
         ]
       },
       "brandIds": [
@@ -4076,13 +4076,13 @@
           "id": "black-brass",
           "name": "Matte Black & Brushed Brass",
           "color": "#2b241d",
-          "image": "/images/lighting/wall-light.jpg"
+          "image": "/images/lighting/wall-light.webp"
         }
       ],
       "images": {
-        "hero": "/images/lighting/wall-light.jpg",
+        "hero": "/images/lighting/wall-light.webp",
         "gallery": [
-          "/images/lighting/wall-light.jpg"
+          "/images/lighting/wall-light.webp"
         ]
       },
       "brandIds": [
@@ -4136,13 +4136,13 @@
           "id": "matte-black-brass",
           "name": "Matte Black & Brass Joint",
           "color": "#242220",
-          "image": "/images/lighting/desk-lamp.jpg"
+          "image": "/images/lighting/desk-lamp.webp"
         }
       ],
       "images": {
-        "hero": "/images/lighting/desk-lamp.jpg",
+        "hero": "/images/lighting/desk-lamp.webp",
         "gallery": [
-          "/images/lighting/desk-lamp.jpg"
+          "/images/lighting/desk-lamp.webp"
         ]
       },
       "brandIds": [
@@ -4196,13 +4196,13 @@
           "id": "black-bronze",
           "name": "Matte Black & Bronze Ring",
           "color": "#211f1d",
-          "image": "/images/lighting/led-spot-light.jpg"
+          "image": "/images/lighting/led-spot-light.webp"
         }
       ],
       "images": {
-        "hero": "/images/lighting/led-spot-light.jpg",
+        "hero": "/images/lighting/led-spot-light.webp",
         "gallery": [
-          "/images/lighting/led-spot-light.jpg"
+          "/images/lighting/led-spot-light.webp"
         ]
       },
       "brandIds": [
@@ -4240,12 +4240,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/crompton-2in1-highspeed-fan.jpg",
+        "hero": "/images/products/crompton-2in1-highspeed-fan.webp",
         "gallery": [
-          "/images/products/crompton-2in1-highspeed-fan.jpg"
+          "/images/products/crompton-2in1-highspeed-fan.webp"
         ],
         "details": [
-          "/images/products/crompton-2in1-highspeed-fan.jpg"
+          "/images/products/crompton-2in1-highspeed-fan.webp"
         ]
       },
       "finishes": [
@@ -4253,7 +4253,7 @@
           "id": "matte-black-cito-pro",
           "name": "Matte Black",
           "color": "#1A1A1A",
-          "image": "/images/products/crompton-2in1-highspeed-fan.jpg",
+          "image": "/images/products/crompton-2in1-highspeed-fan.webp",
           "available": true
         }
       ],
@@ -4300,28 +4300,28 @@
           "id": "cito-pro-modern-design",
           "title": "Powerful Modern Design",
           "headline": "Powerful Cooling. Flexible Design.",
-          "mobileImage": "/images/products/cito-pro-2in1-mobile-1.jpg",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-1.webp",
           "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — Powerful Cooling. Flexible Design."
         },
         {
           "id": "cito-pro-airflow",
           "title": "High-Speed Airflow",
           "headline": "Feel the Power of Every Breeze",
-          "mobileImage": "/images/products/cito-pro-2in1-mobile-2.jpg",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-2.webp",
           "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — Feel the Power of Every Breeze"
         },
         {
           "id": "cito-pro-versatility",
           "title": "2-in-1 Versatility",
           "headline": "Two Ways to Bring Comfort",
-          "mobileImage": "/images/products/cito-pro-2in1-mobile-3.jpg",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-3.webp",
           "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — Two Ways to Bring Comfort"
         },
         {
           "id": "cito-pro-spaces",
           "title": "Comfort Across Your Spaces",
           "headline": "One Fan. More Ways to Stay Comfortable.",
-          "mobileImage": "/images/products/cito-pro-2in1-mobile-4.jpg",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-4.webp",
           "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — One Fan. More Ways to Stay Comfortable."
         }
       ]
@@ -4342,12 +4342,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/crompton-mini-clip-fan.jpg",
+        "hero": "/images/products/crompton-mini-clip-fan.webp",
         "gallery": [
-          "/images/products/crompton-mini-clip-fan.jpg"
+          "/images/products/crompton-mini-clip-fan.webp"
         ],
         "details": [
-          "/images/products/crompton-mini-clip-fan.jpg"
+          "/images/products/crompton-mini-clip-fan.webp"
         ]
       },
       "finishes": [
@@ -4355,7 +4355,7 @@
           "id": "pure-white-clip-fan",
           "name": "Matte White",
           "color": "#F4F4F0",
-          "image": "/images/products/crompton-mini-clip-fan.jpg",
+          "image": "/images/products/crompton-mini-clip-fan.webp",
           "available": true
         }
       ],
@@ -4414,12 +4414,12 @@
       "supportsRotation": false,
       "supportsLightingModes": false,
       "images": {
-        "hero": "/images/products/rccb.jpg",
+        "hero": "/images/products/rccb.webp",
         "gallery": [
-          "/images/products/rccb.jpg"
+          "/images/products/rccb.webp"
         ],
         "details": [
-          "/images/products/rccb.jpg"
+          "/images/products/rccb.webp"
         ]
       },
       "finishes": [
@@ -4427,7 +4427,7 @@
           "id": "satin-white-blue-rccb",
           "name": "Satin White & Blue Toggle",
           "color": "#ECE9E1",
-          "image": "/images/products/rccb.jpg",
+          "image": "/images/products/rccb.webp",
           "available": true
         }
       ],
@@ -4494,12 +4494,12 @@
       "supportsRotation": false,
       "supportsLightingModes": true,
       "images": {
-        "hero": "/images/products/led-downlight.jpg",
+        "hero": "/images/products/led-downlight.webp",
         "gallery": [
-          "/images/products/led-downlight.jpg"
+          "/images/products/led-downlight.webp"
         ],
         "details": [
-          "/images/products/led-downlight.jpg"
+          "/images/products/led-downlight.webp"
         ]
       },
       "finishes": [
@@ -4507,7 +4507,7 @@
           "id": "white-warm-downlight",
           "name": "Matte White Trim · Warm / Neutral / Cool",
           "color": "#F5F3EE",
-          "image": "/images/products/led-downlight.jpg",
+          "image": "/images/products/led-downlight.webp",
           "available": true
         }
       ],

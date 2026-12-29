@@ -9,7 +9,7 @@ export default function HomeAppliances() {
     <section className="ds-section section--light">
       <div className="ds-container chapter-split">
         <RevealImage
-          src="/images/home-appliances/home-appliance-light.jpg"
+          src="/images/home-appliances/home-appliance-light.webp"
           alt="Curated household climate and air care appliance"
           ratio="4x5"
         />

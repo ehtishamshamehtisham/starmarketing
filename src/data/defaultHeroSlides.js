@@ -2,8 +2,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "star-marketing-showroom",
     platforms: ["desktop", "mobile"],
-    image: "/images/hero-slides/star-marketing-shop-desktop.jpg",
-    mobileImage: "/images/hero-slides/star-marketing-shop-mobile.jpg",
+    image: "/images/hero-slides/star-marketing-shop-desktop.webp",
+    mobileImage: "/images/hero-slides/star-marketing-shop-mobile.webp",
     alt: "Star Marketing wholesale electricals showroom in Troop Bazar, Hyderabad featuring Orient Electric, Crompton, Atomberg, Goldmedal, and Havells",
     label: "Star Marketing Showroom",
     title: "",
@@ -16,8 +16,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "atomberg-fans",
     platforms: ["desktop", "mobile"],
-    image: "/images/hero-slides/star-marketing-hero-fan.jpg",
-    mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.jpg",
+    image: "/images/hero-slides/star-marketing-hero-fan.webp",
+    mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.webp",
     video: "/videos/sm14.mp4",
     mobileVideo: "/videos/sm14.mp4",
     alt: "Atomberg BLDC ceiling fan showcase",
@@ -31,8 +31,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "orient-fan",
     platforms: ["desktop", "mobile"],
-    image: "/images/hero-slides/star-marketing-hero-fan.jpg",
-    mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.jpg",
+    image: "/images/hero-slides/star-marketing-hero-fan.webp",
+    mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.webp",
     video: "/videos/sm8.mp4",
     mobileVideo: "/videos/sm3.mp4",
     alt: "Orient Electric BLDC Pro ceiling fan showcase",
@@ -46,8 +46,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "crompton-mixer",
     platforms: ["desktop", "mobile"],
-    image: "/images/hero-slides/kitchen-appliances-hero.jpg",
-    mobileImage: "/images/hero-slides/kitchen-appliances-hero-mobile.jpg",
+    image: "/images/hero-slides/kitchen-appliances-hero.webp",
+    mobileImage: "/images/hero-slides/kitchen-appliances-hero-mobile.webp",
     video: "/videos/sm9.mp4",
     mobileVideo: "/videos/sm2.mp4",
     alt: "Crompton mixer grinder kitchen appliance showcase",
@@ -61,7 +61,7 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "goldmedal-oryzo",
     platforms: ["desktop"],
-    image: "/images/hero-slides/walnut-led-fan-detail-hero.jpg",
+    image: "/images/hero-slides/walnut-led-fan-detail-hero.webp",
     video: "/videos/sm7.mp4",
     alt: "Goldmedal Oryzo BLDC ceiling fan showcase",
     label: "Goldmedal Oryzo BLDC Fan",
@@ -73,7 +73,7 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "goldmedal-led-fan",
     platforms: ["desktop"],
-    image: "/images/hero-slides/walnut-led-fan-detail-hero.jpg",
+    image: "/images/hero-slides/walnut-led-fan-detail-hero.webp",
     video: "/videos/sm4.mp4",
     alt: "Goldmedal anti-dust remote ceiling fan with integrated LED light",
     label: "Goldmedal LED Ceiling Fan",
@@ -85,7 +85,7 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "havells-water-heater",
     platforms: ["desktop"],
-    image: "/images/hero-slides/star-marketing-hero-fan.jpg",
+    image: "/images/hero-slides/star-marketing-hero-fan.webp",
     video: "/videos/sm10.mp4",
     alt: "Havells Puro Turbo DX storage water heater showcase",
     label: "Havells Water Heater",
@@ -97,7 +97,7 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "goldmedal-switches",
     platforms: ["desktop"],
-    image: "/images/hero-slides/electrical-essentials-hero.jpg",
+    image: "/images/hero-slides/electrical-essentials-hero.webp",
     video: "/videos/sm12.mp4",
     alt: "Goldmedal GIFA Z9 glass-finish modular switches showcase",
     label: "Goldmedal GIFA Z9 Switches",
@@ -109,7 +109,7 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "goldmedal-magicline",
     platforms: ["desktop"],
-    image: "/images/hero-slides/electrical-essentials-hero.jpg",
+    image: "/images/hero-slides/electrical-essentials-hero.webp",
     video: "/videos/sm13.mp4",
     alt: "Goldmedal Magicline Neo linear LED batten showcase",
     label: "Goldmedal Magicline Neo LED",
@@ -121,7 +121,7 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "goldmedal-oryzo-feature",
     platforms: ["desktop"],
-    image: "/images/hero-slides/star-marketing-hero-fan.jpg",
+    image: "/images/hero-slides/star-marketing-hero-fan.webp",
     video: "/videos/sm11.mp4",
     alt: "Goldmedal Oryzo BLDC ceiling fan engineering showcase",
     label: "Goldmedal BLDC Engineering",
@@ -133,8 +133,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "orient-kettle",
     platforms: ["mobile"],
-    image: "/images/hero-slides/kitchen-appliances-hero.jpg",
-    mobileImage: "/images/hero-slides/kitchen-appliances-hero-mobile.jpg",
+    image: "/images/hero-slides/kitchen-appliances-hero.webp",
+    mobileImage: "/images/hero-slides/kitchen-appliances-hero-mobile.webp",
     mobileVideo: "/videos/sm1.mp4",
     alt: "Orient Electric kettle showcase",
     label: "Orient Electric Kettle",
@@ -147,8 +147,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "goldmedal-wires",
     platforms: ["mobile"],
-    image: "/images/hero-slides/electrical-essentials-hero.jpg",
-    mobileImage: "/images/hero-slides/electrical-essentials-mobile.jpg",
+    image: "/images/hero-slides/electrical-essentials-hero.webp",
+    mobileImage: "/images/hero-slides/electrical-essentials-mobile.webp",
     mobileVideo: "/videos/sm5.mp4",
     alt: "Goldmedal FR flame-retardant house wires showcase",
     label: "Goldmedal FR Wires",
@@ -161,8 +161,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: "unichef-juicer",
     platforms: ["mobile"],
-    image: "/images/hero-slides/kitchen-appliances-hero.jpg",
-    mobileImage: "/images/hero-slides/kitchen-appliances-hero-mobile.jpg",
+    image: "/images/hero-slides/kitchen-appliances-hero.webp",
+    mobileImage: "/images/hero-slides/kitchen-appliances-hero-mobile.webp",
     mobileVideo: "/videos/sm16.mp4",
     alt: "Unichef Juice-O-Magic juicer kitchen appliance showcase",
     label: "Unichef Juicer",
