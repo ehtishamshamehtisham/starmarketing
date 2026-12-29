@@ -1,7 +1,7 @@
 import { getAboutFaqs, getBrandFaqs, getCollectionFaqs, getHomeFaqs, getProductFaqs } from "../data/faqData.js";
 
 function toAbsUrl(baseUrl, assetPath) {
-  if (!assetPath) return `${baseUrl}/images/hero-slides/star-marketing-hero-fan.jpg`;
+  if (!assetPath) return `${baseUrl}/images/hero-slides/electrical-essentials-hero.jpg`;
   if (/^https?:\/\//i.test(assetPath)) return assetPath;
   return `${baseUrl}${assetPath.startsWith("/") ? assetPath : `/${assetPath}`}`;
 }
