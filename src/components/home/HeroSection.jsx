@@ -65,16 +65,11 @@ export default function HeroSection() {
     transitionTo(safeIndex - 1, -1);
   }, [safeIndex, transitionTo]);
 
-  // Peaceful initial entrance + subtle scroll parallax on media wrapper (never conflicts with slide img tweens)
+  // Subtle entrance for hero copy + scroll parallax on media wrapper (never touch Slide 0 img to protect LCP)
   useScrollAnimation(heroRef, (gsapInstance) => {
-    const firstSlide = slideRefs.current[0];
     const tl = gsapInstance.timeline({ defaults: { ease: "power3.out" } });
-    if (firstSlide) {
-      gsapInstance.set(firstSlide, { opacity: 1, zIndex: 1 });
-      tl.fromTo(firstSlide, { scale: 1.03 }, { scale: 1.0, duration: 1.0 });
-    }
     if (titleRef.current && descRef.current) {
-      tl.from(titleRef.current, { y: 18, opacity: 0, duration: 0.85 }, "-=0.75")
+      tl.from(titleRef.current, { y: 18, opacity: 0, duration: 0.85 })
         .from(descRef.current, { y: 14, opacity: 0, duration: 0.75 }, "-=0.6");
     }
 
@@ -265,8 +260,6 @@ export default function HeroSection() {
                     "--hero-desktop-pos": slide.objectPosition || "center center",
                     "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
                   }}
-                  width={isMobileViewport ? 800 : 1600}
-                  height={isMobileViewport ? 1200 : 900}
                   loading={idx === 0 ? "eager" : "lazy"}
                   fetchpriority={idx === 0 ? "high" : "auto"}
                   decoding="async"

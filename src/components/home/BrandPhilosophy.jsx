@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import SectionHeading from "../common/SectionHeading";
 import RevealText from "../animations/RevealText";
 import ParallaxImage from "../animations/ParallaxImage";
@@ -8,6 +9,28 @@ export default function BrandPhilosophy() {
   const { philosophy } = content;
   const posterSrc = philosophy.posterUrl || "/images/brand/philosophy-living-detail.jpg";
   const isVideo = philosophy.mediaType === "video" && Boolean(philosophy.mediaUrl);
+  const mediaRef = useRef(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    if (!isVideo || shouldLoadVideo) return;
+    const node = mediaRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShouldLoadVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVideo, shouldLoadVideo]);
 
   return (
     <section className="ds-section section--light">
@@ -40,7 +63,7 @@ export default function BrandPhilosophy() {
         </div>
 
         {isVideo ? (
-          <div className="philosophy-media">
+          <div ref={mediaRef} className="philosophy-media">
             <img
               src={posterSrc}
               alt={philosophy.mediaAlt || "Star Marketing showroom living interior"}
@@ -49,23 +72,25 @@ export default function BrandPhilosophy() {
               height="720"
               loading="lazy"
             />
-            <video
-              key={philosophy.mediaUrl}
-              src={philosophy.mediaUrl}
-              poster={posterSrc}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="none"
-              className="cover-img"
-              aria-label={philosophy.mediaAlt || "Star Marketing showroom feature video"}
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            >
-              <track kind="captions" />
-            </video>
+            {shouldLoadVideo ? (
+              <video
+                key={philosophy.mediaUrl}
+                src={philosophy.mediaUrl}
+                poster={posterSrc}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="cover-img"
+                aria-label={philosophy.mediaAlt || "Star Marketing showroom feature video"}
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              >
+                <track kind="captions" />
+              </video>
+            ) : null}
           </div>
         ) : (
           <ParallaxImage
