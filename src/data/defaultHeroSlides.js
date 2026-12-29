@@ -1,19 +1,5 @@
 export const DEFAULT_HERO_SLIDES = [
   {
-    id: "star-marketing-showroom",
-    platforms: ["desktop", "mobile"],
-    image: "/images/hero-slides/star-marketing-shop-desktop.jpg",
-    mobileImage: "/images/hero-slides/star-marketing-shop-mobile.jpg",
-    alt: "Star Marketing wholesale electricals showroom in Troop Bazar, Hyderabad featuring Orient Electric, Crompton, Atomberg, Goldmedal, and Havells",
-    label: "Star Marketing Showroom",
-    title: "",
-    description: "",
-    objectPosition: "center center",
-    mobileObjectPosition: "50% 0%",
-    mobileTopInset: true,
-    vignetteMode: "none"
-  },
-  {
     id: "atomberg-fans",
     platforms: ["desktop", "mobile"],
     image: "/images/hero-slides/star-marketing-hero-fan.jpg",

@@ -208,7 +208,7 @@ export default function HeroSection() {
                 ? slide.mobileVideo
                 : slide.video || slide.mobileVideo;
 
-            if (videoSrc && !reducedMotion && idx === safeIndex) {
+            if (videoSrc && !reducedMotion) {
               return (
                 <div
                   key={slide.id}
@@ -229,10 +229,10 @@ export default function HeroSection() {
                       "--hero-desktop-pos": slide.objectPosition || "center center",
                       "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
                     }}
-                    autoPlay
+                    autoPlay={idx === safeIndex}
                     muted
                     playsInline
-                    preload="metadata"
+                    preload={idx === safeIndex ? "auto" : "none"}
                     onEnded={() => {
                       if (idx === safeIndex) handleNext();
                     }}

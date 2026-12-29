@@ -14,7 +14,7 @@ import { sanitizeContentUrls } from "../utils/urlSecurity";
 import { apiRequest, isApiConfigured } from "../utils/apiClient";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-29-cf-pages-ready-v56";
+const CATALOG_VERSION = "2026-12-29-cf-pages-ready-v57";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
