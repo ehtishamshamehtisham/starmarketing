@@ -148,18 +148,17 @@ export default function CollectionDetail() {
       ) : null}
 
       {/* 04B · Collection Buyer Questions (AEO FAQ) */}
-      <section className="ds-section section--light section--white" aria-label={`${collection.title} Questions and Answers`}>
-        <div className="ds-container faq-grid">
-          <div className="faq-intro">
-            <Eyebrow>Category Answers</Eyebrow>
-            <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "16px" }}>
+      <section className="ds-section section--light section--white product-faq-section" aria-label={`${collection.title} Questions and Answers`}>
+        <div className="ds-container">
+          <div className="product-faq-header">
+            <SectionHeading variant="section" style={{ marginBottom: "14px" }}>
               {collection.title.toUpperCase()} FAQS.
             </SectionHeading>
-            <p className="type-body type-body--primary">
+            <p className="type-body product-faq-subtitle">
               Clear answers on available models, partner brands, bulk project supply, and Hyderabad showroom enquiries.
             </p>
           </div>
-          <FaqAccordion items={collectionFaqs} idPrefix={`col-${collection.slug}`} />
+          <FaqAccordion items={collectionFaqs} idPrefix={`col-${collection.slug}`} defaultOpenIndex={null} variant="cards" />
         </div>
       </section>
 

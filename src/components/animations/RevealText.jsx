@@ -5,18 +5,23 @@ export default function RevealText({ children, delay = 0, className = "" }) {
   const ref = useRef(null);
 
   useScrollAnimation(ref, (gsap) => {
-    gsap.from(ref.current, {
-      y: 42,
-      opacity: 0,
-      duration: 0.9,
-      delay,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ref.current,
-        start: "top 82%",
-        once: true
+    gsap.fromTo(
+      ref.current,
+      { y: 28, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 86%",
+          once: true
+        }
       }
-    });
+    );
   });
 
   return (

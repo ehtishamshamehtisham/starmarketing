@@ -18,7 +18,7 @@ export const DEFAULT_HERO_SLIDES = [
     platforms: ["desktop", "mobile"],
     image: "/images/hero-slides/star-marketing-hero-fan.jpg",
     mobileImage: "/images/hero-slides/star-marketing-hero-fan-mobile.jpg",
-    video: "/videos/sm15.mp4",
+    video: "/videos/sm14.mp4",
     mobileVideo: "/videos/sm14.mp4",
     alt: "Atomberg BLDC ceiling fan showcase",
     label: "Atomberg BLDC Fans",

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import PageTransition from "../components/animations/PageTransition";
 import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
@@ -23,6 +23,7 @@ export default function Contact() {
     message: ""
   });
   const [formError, setFormError] = useState("");
+  const [agreedToPolicy, setAgreedToPolicy] = useState(false);
   const [lastSubmitted, setLastSubmitted] = useState(null);
 
   const presetCategories = [
@@ -93,6 +94,10 @@ export default function Contact() {
       setFormError("Please enter your product or enquiry details.");
       return;
     }
+    if (!agreedToPolicy) {
+      setFormError("Please agree to our Privacy Policy & Terms before submitting your enquiry.");
+      return;
+    }
 
     setFormError("");
     const saved = addEnquiry({
@@ -103,6 +108,7 @@ export default function Contact() {
       message: cleanMessage
     });
     setLastSubmitted(saved);
+    setAgreedToPolicy(false);
     setFormState({
       name: "",
       phone: "",
@@ -290,6 +296,25 @@ export default function Contact() {
                     placeholder="Tell us about your requirements..."
                   />
                 </div>
+
+                <label className="auth-consent-row" style={{ marginTop: "4px" }}>
+                  <input
+                    type="checkbox"
+                    checked={agreedToPolicy}
+                    onChange={(e) => setAgreedToPolicy(e.target.checked)}
+                  />
+                  <span>
+                    I consent to Star Marketing using my contact details to respond to this enquiry per the{" "}
+                    <Link to="/privacy-policy" target="_blank" className="auth-consent-link">
+                      Privacy Policy
+                    </Link>{" "}
+                    &amp;{" "}
+                    <Link to="/terms-and-conditions" target="_blank" className="auth-consent-link">
+                      Terms
+                    </Link>
+                    .
+                  </span>
+                </label>
 
                 {formError ? (
                   <p role="alert" style={{ color: "#b91c1c", fontSize: "13.5px", margin: "4px 0 0" }}>

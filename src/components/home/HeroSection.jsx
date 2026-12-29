@@ -237,7 +237,11 @@ export default function HeroSection() {
                     autoPlay={idx === safeIndex}
                     muted
                     playsInline
-                    preload="auto"
+                    preload={
+                      idx === safeIndex || idx === (safeIndex + 1) % heroSlides.length
+                        ? "auto"
+                        : "none"
+                    }
                     onEnded={() => {
                       if (idx === safeIndex) handleNext();
                     }}

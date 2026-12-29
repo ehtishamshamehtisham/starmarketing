@@ -11,7 +11,9 @@ if (typeof window !== "undefined") {
 }
 
 /**
- * Single Lenis instance driven by GSAP's ticker clock (per DS-01 Sec 7.2).
+ * Central Lenis + GSAP ScrollTrigger coordinator.
+ * Runs Lenis on fine-pointer desktop devices while preserving native touch
+ * momentum on mobile/tablets and bypassing modals, menus, and form controls.
  */
 export default function SmoothScroll() {
   const { pathname } = useLocation();
@@ -20,7 +22,8 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
-    if (reducedMotion) {
+    const isTouchPrimary = window.matchMedia?.("(pointer: coarse)").matches;
+    if (reducedMotion || isTouchPrimary) {
       window.__lenis = null;
       return undefined;
     }
@@ -30,9 +33,15 @@ export default function SmoothScroll() {
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.05,
       smoothWheel: true,
-      wheelMultiplier: 0.85
+      wheelMultiplier: 0.9,
+      prevent: (node) =>
+        Boolean(
+          node?.closest?.(
+            '[role="dialog"], .fullscreen-menu, .mega-menu, .navbar-search-panel, .site-chatbot__panel, select, textarea'
+          )
+        )
     });
 
     window.__lenis = lenis;
@@ -47,6 +56,7 @@ export default function SmoothScroll() {
 
     return () => {
       gsap.ticker.remove(update);
+      lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
       window.__lenis = null;
     };
@@ -78,4 +88,3 @@ export default function SmoothScroll() {
 
   return null;
 }
-

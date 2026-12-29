@@ -1,0 +1,11 @@
+name = "starmarketing-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://starmarketinghyd.com,https://www.starmarketinghyd.com,http://localhost:5173,http://localhost:5174"
+
+# Set secrets via Wrangler CLI (never hardcode in this file):
+# npx wrangler secret put DATABASE_URL
+# npx wrangler secret put JWT_SECRET
+# npx wrangler secret put ADMIN_SECRET

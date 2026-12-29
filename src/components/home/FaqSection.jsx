@@ -10,26 +10,28 @@ export default function FaqSection() {
   const faqItems = getHomeFaqs(siteConfig);
 
   return (
-    <section className="ds-section section--light" aria-label="Frequently Asked Questions">
-      <div className="ds-container faq-grid">
-        <div className="faq-intro">
+    <section className="ds-section section--light section--white product-faq-section" aria-label="Frequently Asked Questions">
+      <div className="ds-container">
+        <div className="product-faq-header">
           <RevealText>
-            <Eyebrow>FAQ</Eyebrow>
-            <SectionHeading variant="section" style={{ marginTop: "16px", marginBottom: "20px" }}>
+            <SectionHeading variant="section" style={{ marginBottom: "14px" }}>
               COMMON QUESTIONS.
             </SectionHeading>
           </RevealText>
           <RevealText delay={0.12}>
-            <p className="type-body type-body--primary" style={{ marginBottom: "28px" }}>
+            <p className="type-body product-faq-subtitle">
               Quick answers on brands, product selection, warranties, and visiting our Hyderabad showroom.
             </p>
-            <Button to="/contact" variant="text" arrow="↗">
-              Ask a question
-            </Button>
           </RevealText>
         </div>
 
-        <FaqAccordion items={faqItems} idPrefix="home-faq" />
+        <FaqAccordion items={faqItems} idPrefix="home-faq" defaultOpenIndex={null} variant="cards" />
+
+        <div style={{ textAlign: "center", marginTop: "32px" }}>
+          <Button to="/contact" variant="text" arrow="↗">
+            Ask a question
+          </Button>
+        </div>
       </div>
     </section>
   );

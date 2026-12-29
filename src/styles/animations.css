@@ -155,22 +155,56 @@
 
 /* Page Transition Wrapper */
 .page-transition {
-  animation: pageFadeIn 450ms var(--ease-premium);
+  animation: pageFadeIn 380ms var(--ease-premium);
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Global Micro-interactions */
+.ds-btn:active,
+.product-tab-pill-btn:active,
+.auth-clean-primary-btn:active {
+  transform: scale(0.985);
+}
+
+.product-like-btn.is-liked svg {
+  animation: heartPop 340ms var(--ease-premium);
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+
+.best-card__explore span {
+  display: inline-block;
+  transition: transform 220ms var(--ease-premium);
+}
+
+.best-card__explore:hover span {
+  transform: translateX(4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-cue__line::after,
-  .page-transition {
+  .page-transition,
+  .product-like-btn.is-liked svg {
     animation: none !important;
   }
   .cover-img,
   .ds-btn,
-  .spec-accordion-panel {
+  .spec-accordion-panel,
+  .best-card__explore span {
     transition: none !important;
   }
 }

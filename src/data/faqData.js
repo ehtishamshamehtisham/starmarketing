@@ -120,6 +120,16 @@ export function getProductFaqs(product, availableBrands = [], siteConfig) {
       id: `${product.slug}-buy`,
       question: `Where can I buy or enquire about ${product.name} in Hyderabad?`,
       answer: `Visit the Star Marketing showroom at ${siteConfig.contact.address}, or call / WhatsApp ${siteConfig.contact.phone} for current stock availability and pricing.`
+    },
+    {
+      id: `${product.slug}-bulk`,
+      question: `Do you supply ${product.name} for wholesale, contractor, or bulk project orders?`,
+      answer: `Yes. Star Marketing supplies both single-piece home purchases and bulk project quantities of ${product.name.toLowerCase()} across Hyderabad and Telangana with GST billing.`
+    },
+    {
+      id: `${product.slug}-guidance`,
+      question: `Can your team help choose the right ${product.name} wattage, size, or model?`,
+      answer: `Yes. Our showroom specialists compare wattage, sizing, finishes, and brand models with you to match your room or project requirements before you order.`
     }
   ];
 }

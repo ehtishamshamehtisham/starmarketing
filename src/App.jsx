@@ -4,6 +4,7 @@ import PageLayout from "./components/layout/PageLayout";
 import AppRoutes from "./router/routes";
 import { useRouteMeta } from "./utils/seo";
 import { SiteContentProvider } from "./context/SiteContentContext";
+import { UserEngagementProvider } from "./context/UserEngagementContext";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -11,10 +12,12 @@ export default function App() {
 
   return (
     <SiteContentProvider>
-      <SmoothScroll />
-      <PageLayout>
-        <AppRoutes />
-      </PageLayout>
+      <UserEngagementProvider>
+        <SmoothScroll />
+        <PageLayout>
+          <AppRoutes />
+        </PageLayout>
+      </UserEngagementProvider>
     </SiteContentProvider>
   );
 }

@@ -25,13 +25,19 @@ export default function Gallery() {
 
   useEffect(() => {
     if (lightboxIdx === null || !allItems.length) return undefined;
+    document.body.style.overflow = "hidden";
+    window.__lenis?.stop?.();
     const onKey = (e) => {
       if (e.key === "Escape") setLightboxIdx(null);
       if (e.key === "ArrowRight") setLightboxIdx((i) => (i + 1) % allItems.length);
       if (e.key === "ArrowLeft") setLightboxIdx((i) => (i - 1 + allItems.length) % allItems.length);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.__lenis?.start?.();
+      window.removeEventListener("keydown", onKey);
+    };
   }, [lightboxIdx, allItems.length]);
 
   const activeLightbox = lightboxIdx !== null ? allItems[lightboxIdx] : null;

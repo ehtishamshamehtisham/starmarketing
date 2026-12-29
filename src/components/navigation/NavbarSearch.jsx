@@ -1,17 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSiteContent } from "../../context/SiteContentContext";
+import BrandLogoItem from "../brands/BrandLogoItem";
 
 const QUICK_TERMS = [
-  "BLDC Fan",
-  "LED Batten",
-  "Modular Switch",
-  "Air Cooler",
-  "Atomberg",
-  "Havells",
+  { label: "BLDC Fan", type: "product", id: "bldc-ceiling-fan" },
+  { label: "LED Batten", type: "product", id: "led-batten-light" },
+  { label: "Modular Switch", type: "product", id: "modular-switch" },
+  { label: "Mixer Grinder", type: "product", id: "mixer-grinder" },
+  { label: "Atomberg", type: "brand", id: "atomberg" },
+  { label: "Havells", type: "brand", id: "havells" },
+  { label: "Orient", type: "brand", id: "orient" },
+  { label: "Goldmedal", type: "brand", id: "goldmedal" }
 ];
 
-function SearchIcon({ size = 16 }) {
+const BEST_SELLER_IDS = [
+  "bldc-ceiling-fan",
+  "ceiling-fan",
+  "mixer-grinder",
+  "modular-switch"
+];
+
+function SearchIcon({ size = 19 }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -36,48 +46,43 @@ export default function NavbarSearch({ isIvoryBar }) {
   const { pathname, search } = useLocation();
 
   const [query, setQuery] = useState("");
-  const [desktopOpen, setDesktopOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const rootRef = useRef(null);
-  const desktopInputRef = useRef(null);
-  const mobileInputRef = useRef(null);
+  const panelRef = useRef(null);
+  const inputRef = useRef(null);
 
   const products = (content.products || []).filter((p) => p.status === "published");
   const brands = content.brands || [];
 
+  const bestSellers = useMemo(
+    () =>
+      BEST_SELLER_IDS.map((id) => products.find((p) => p.id === id)).filter(Boolean),
+    [products]
+  );
+
   useEffect(() => {
-    setDesktopOpen(false);
-    setMobileOpen(false);
+    setOpen(false);
   }, [pathname, search]);
 
   useEffect(() => {
-    const handleOutside = (e) => {
-      if (rootRef.current && !rootRef.current.contains(e.target)) {
-        setDesktopOpen(false);
+    if (!open) return undefined;
+    const t = window.setTimeout(() => inputRef.current?.focus(), 40);
+    const onEscape = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onClickOutside = (e) => {
+      if (panelRef.current && !panelRef.current.contains(e.target)) {
+        setOpen(false);
       }
     };
-    const handleEscape = (e) => {
-      if (e.key === "Escape") {
-        setDesktopOpen(false);
-        setMobileOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleOutside);
-    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("keydown", onEscape);
+    document.addEventListener("mousedown", onClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleOutside);
-      window.removeEventListener("keydown", handleEscape);
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", onEscape);
+      document.removeEventListener("mousedown", onClickOutside);
     };
-  }, []);
-
-  useEffect(() => {
-    if (mobileOpen) {
-      const t = window.setTimeout(() => mobileInputRef.current?.focus(), 60);
-      return () => window.clearTimeout(t);
-    }
-    return undefined;
-  }, [mobileOpen]);
+  }, [open]);
 
   const trimmed = query.trim().toLowerCase();
 
@@ -86,233 +91,209 @@ export default function NavbarSearch({ isIvoryBar }) {
 
     const matchedProducts = products
       .filter((p) => {
-        const hay = `${p.name} ${p.categoryLabel} ${p.tagline} ${p.description} ${p.manufacturer}`.toLowerCase();
+        const hay = `${p.name} ${p.categoryLabel} ${p.tagline} ${p.description} ${p.manufacturer} ${p.modelNumber || ""}`.toLowerCase();
+        return hay.includes(trimmed);
+      })
+      .slice(0, 8);
+
+    const matchedBrands = brands
+      .filter((b) => {
+        const hay = `${b.name} ${b.summary || ""} ${(b.categories || []).join(" ")}`.toLowerCase();
         return hay.includes(trimmed);
       })
       .slice(0, 5);
 
-    const matchedBrands = brands
-      .filter((b) => {
-        const hay = `${b.name} ${b.summary} ${(b.categories || []).join(" ")}`.toLowerCase();
-        return hay.includes(trimmed);
-      })
-      .slice(0, 3);
-
     return { products: matchedProducts, brands: matchedBrands };
   }, [trimmed, products, brands]);
 
-  const submitSearch = (term) => {
-    const clean = String(term ?? query).trim();
-    if (!clean) return;
-    setDesktopOpen(false);
-    setMobileOpen(false);
-    navigate(`/products?q=${encodeURIComponent(clean)}`);
-  };
-
-  const handleFormSubmit = (e) => {
+  const submitSearch = (e) => {
     e.preventDefault();
-    submitSearch();
+    const q = query.trim();
+    setOpen(false);
+    navigate(q ? `/products?q=${encodeURIComponent(q)}` : "/products");
   };
-
-  const hasResults = results.products.length > 0 || results.brands.length > 0;
-
-  const renderDropdown = (isMobile = false) => (
-    <div
-      className={`navbar-search-dropdown ${isMobile ? "is-mobile" : ""}`}
-      role="region"
-      aria-label="Search suggestions"
-    >
-      {!trimmed ? (
-        <div className="navbar-search-section">
-          <div className="navbar-search-heading">Popular Searches</div>
-          <div className="navbar-search-chips">
-            {QUICK_TERMS.map((term) => (
-              <button
-                key={term}
-                type="button"
-                className="navbar-search-chip"
-                onClick={() => {
-                  setQuery(term);
-                  submitSearch(term);
-                }}
-              >
-                {term}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : hasResults ? (
-        <>
-          {results.brands.length > 0 ? (
-            <div className="navbar-search-section">
-              <div className="navbar-search-heading">Brands</div>
-              {results.brands.map((brand) => (
-                <Link
-                  key={brand.id}
-                  to={`/brands/${brand.slug}`}
-                  className="navbar-search-item"
-                  onClick={() => {
-                    setDesktopOpen(false);
-                    setMobileOpen(false);
-                  }}
-                >
-                  <div className="navbar-search-item__badge">
-                    {brand.logo ? (
-                      <img src={brand.logo} alt={brand.name} />
-                    ) : (
-                      <span>{brand.name.slice(0, 2).toUpperCase()}</span>
-                    )}
-                  </div>
-                  <div className="navbar-search-item__copy">
-                    <strong>{brand.name}</strong>
-                    <span>{(brand.categories || []).slice(0, 3).join(" · ")}</span>
-                  </div>
-                  <span className="navbar-search-item__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              ))}
-            </div>
-          ) : null}
-
-          {results.products.length > 0 ? (
-            <div className="navbar-search-section">
-              <div className="navbar-search-heading">Products</div>
-              {results.products.map((product) => (
-                <Link
-                  key={product.id}
-                  to={`/products/${product.slug}`}
-                  className="navbar-search-item"
-                  onClick={() => {
-                    setDesktopOpen(false);
-                    setMobileOpen(false);
-                  }}
-                >
-                  <img
-                    src={product.images?.hero}
-                    alt={product.name}
-                    className="navbar-search-item__thumb"
-                    loading="lazy"
-                  />
-                  <div className="navbar-search-item__copy">
-                    <strong>{product.name}</strong>
-                    <span>{product.categoryLabel}</span>
-                  </div>
-                  <span className="navbar-search-item__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              ))}
-            </div>
-          ) : null}
-
-          <button
-            type="button"
-            className="navbar-search-footer-btn"
-            onClick={() => submitSearch()}
-          >
-            View all results for &ldquo;{query.trim()}&rdquo; →
-          </button>
-        </>
-      ) : (
-        <div className="navbar-search-empty">
-          <span>No matching products or brands for &ldquo;{query.trim()}&rdquo;.</span>
-          <button
-            type="button"
-            className="navbar-search-footer-btn"
-            onClick={() => submitSearch()}
-          >
-            Search full catalog →
-          </button>
-        </div>
-      )}
-    </div>
-  );
 
   return (
-    <div
-      ref={rootRef}
-      className={`navbar-search ${isIvoryBar ? "is-ivory" : "is-transparent"}`}
-    >
-      {/* Desktop Inline Search Bar */}
-      <form className="navbar-search-desktop" onSubmit={handleFormSubmit} role="search">
-        <span className="navbar-search-icon">
-          <SearchIcon size={15} />
-        </span>
-        <input
-          ref={desktopInputRef}
-          type="search"
-          className="navbar-search-input"
-          value={query}
-          onFocus={() => setDesktopOpen(true)}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setDesktopOpen(true);
-          }}
-          placeholder="Search products, brands..."
-          aria-label="Search products and brands"
-        />
-        {query ? (
-          <button
-            type="button"
-            className="navbar-search-clear"
-            aria-label="Clear search"
-            onClick={() => {
-              setQuery("");
-              desktopInputRef.current?.focus();
-            }}
-          >
-            ×
-          </button>
-        ) : null}
-        {desktopOpen ? renderDropdown(false) : null}
-      </form>
-
-      {/* Mobile & Tablet Search Toggle Icon */}
+    <div ref={panelRef} className={`navbar-search ${isIvoryBar ? "is-ivory" : ""}`}>
       <button
         type="button"
-        className="navbar-search-mobile-btn"
-        aria-label={mobileOpen ? "Close search" : "Search products and brands"}
-        aria-expanded={mobileOpen}
-        onClick={() => setMobileOpen((prev) => !prev)}
+        className="header-icon-btn navbar-search-icon-trigger"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label="Search products and brands"
+        aria-expanded={open}
+        title="Search"
       >
         <SearchIcon size={19} />
       </button>
 
-      {/* Mobile & Tablet Drop-Down Search Drawer */}
-      {mobileOpen ? (
-        <div className="navbar-search-drawer">
-          <form className="navbar-search-drawer-form" onSubmit={handleFormSubmit} role="search">
-            <span className="navbar-search-icon">
-              <SearchIcon size={17} />
-            </span>
-            <input
-              ref={mobileInputRef}
-              type="search"
-              className="navbar-search-drawer-input"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search ceiling fans, LED lights, brands..."
-              aria-label="Search products and brands"
-            />
-            {query ? (
+      {open ? (
+        <div className="navbar-search-overlay" data-lenis-prevent="true" role="dialog" aria-label="Search catalog">
+          <div className="navbar-search-overlay__inner">
+            <form className="navbar-search-overlay__form" onSubmit={submitSearch}>
+              <span className="navbar-search-overlay__icon">
+                <SearchIcon size={20} />
+              </span>
+              <input
+                ref={inputRef}
+                type="text"
+                className="navbar-search-overlay__input"
+                placeholder="Search products, fans, switches, brands..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search products and brands"
+              />
               <button
                 type="button"
-                className="navbar-search-clear"
-                aria-label="Clear search"
+                className="navbar-search-overlay__close"
+                aria-label="Close search"
                 onClick={() => {
                   setQuery("");
-                  mobileInputRef.current?.focus();
+                  setOpen(false);
                 }}
               >
                 ×
               </button>
-            ) : null}
-            <button type="submit" className="navbar-search-drawer-go">
-              Go
-            </button>
-          </form>
-          {renderDropdown(true)}
+            </form>
+
+            <div className="navbar-search-overlay__body">
+              {!trimmed ? (
+                <div className="navbar-search-overlay__empty-state">
+                  <p className="navbar-search-overlay__hint">Start typing to search products or brands.</p>
+                  <div className="navbar-search-chips" style={{ marginBottom: bestSellers.length ? "22px" : 0 }}>
+                    {QUICK_TERMS.map((term) => {
+                      const matchedProd =
+                        term.type === "product" ? products.find((p) => p.id === term.id) : null;
+                      const matchedBrand =
+                        term.type === "brand" ? brands.find((b) => b.id === term.id) : null;
+                      const thumbSrc = matchedProd?.images?.hero || matchedBrand?.logo || "";
+                      const isInverted = Boolean(matchedBrand?.invertForLight);
+
+                      return (
+                        <button
+                          key={term.label}
+                          type="button"
+                          className="navbar-search-chip navbar-search-chip--media"
+                          onClick={() => {
+                            setQuery(term.label);
+                            inputRef.current?.focus();
+                          }}
+                        >
+                          {thumbSrc ? (
+                            <img
+                              src={thumbSrc}
+                              alt=""
+                              className={`navbar-search-chip__thumb ${
+                                term.type === "brand" ? "is-brand" : ""
+                              } ${isInverted ? "brand-showcase-item__logo--invert" : ""}`.trim()}
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                          <span>{term.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {bestSellers.length ? (
+                    <div className="navbar-search-overlay__section">
+                      <div className="navbar-search-overlay__heading-row">
+                        <span className="navbar-search-overlay__heading">BEST SELLERS</span>
+                        <Link
+                          to="/products?best=1"
+                          className="navbar-search-overlay__all"
+                          onClick={() => setOpen(false)}
+                        >
+                          View Best Sellers ↗
+                        </Link>
+                      </div>
+                      <div className="navbar-search-cards">
+                        {bestSellers.map((item) => (
+                          <Link
+                            key={item.id}
+                            to={`/products/${item.slug}`}
+                            className="navbar-search-card"
+                            onClick={() => setOpen(false)}
+                          >
+                            <div className="navbar-search-card__media">
+                              <img src={item.images.hero} alt={item.name} loading="lazy" />
+                            </div>
+                            <div className="navbar-search-card__title">{item.name}</div>
+                            <div className="navbar-search-card__cat">{item.categoryLabel}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              ) : results.products.length === 0 && results.brands.length === 0 ? (
+                <div className="navbar-search-overlay__empty-state">
+                  <p className="navbar-search-overlay__hint">
+                    No matching products or brands found for &ldquo;{query.trim()}&rdquo;.
+                  </p>
+                  <Link
+                    to="/products"
+                    className="navbar-search-overlay__all"
+                    onClick={() => setOpen(false)}
+                  >
+                    Browse All Products ↗
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  {results.products.length ? (
+                    <div className="navbar-search-overlay__section">
+                      <div className="navbar-search-overlay__heading-row">
+                        <span className="navbar-search-overlay__heading">PRODUCTS</span>
+                        <Link
+                          to={`/products?q=${encodeURIComponent(query.trim())}`}
+                          className="navbar-search-overlay__all"
+                          onClick={() => setOpen(false)}
+                        >
+                          View All Results ↗
+                        </Link>
+                      </div>
+                      <div className="navbar-search-cards">
+                        {results.products.map((item) => (
+                          <Link
+                            key={item.id}
+                            to={`/products/${item.slug}`}
+                            className="navbar-search-card"
+                            onClick={() => setOpen(false)}
+                          >
+                            <div className="navbar-search-card__media">
+                              <img src={item.images.hero} alt={item.name} loading="lazy" />
+                            </div>
+                            <div className="navbar-search-card__title">{item.name}</div>
+                            <div className="navbar-search-card__cat">{item.categoryLabel}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {results.brands.length ? (
+                    <div className="navbar-search-overlay__section" style={{ marginTop: "22px" }}>
+                      <div className="navbar-search-overlay__heading-row">
+                        <span className="navbar-search-overlay__heading">BRANDS</span>
+                      </div>
+                      <div className="navbar-search-brand-logos">
+                        {results.brands.map((brand) => (
+                          <Link
+                            key={brand.id}
+                            to={`/brands/${brand.slug}`}
+                            className="navbar-search-brand-logo-card"
+                            onClick={() => setOpen(false)}
+                          >
+                            <BrandLogoItem brand={brand} clickable={false} />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </div>
+          </div>
         </div>
       ) : null}
     </div>

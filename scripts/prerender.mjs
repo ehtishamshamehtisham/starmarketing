@@ -35,7 +35,10 @@ const routes = [
   "/about",
   "/gallery",
   "/contact",
-  "/privacy-policy"
+  "/faq",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/refund-cancellation"
 ];
 
 const template = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
@@ -126,7 +129,9 @@ function getSitemapEntryMeta(route) {
   if (route.startsWith("/collections/") || route.startsWith("/products/") || route.startsWith("/brands/")) {
     return { changefreq: "weekly", priority: "0.8" };
   }
-  if (route === "/privacy-policy") return { changefreq: "yearly", priority: "0.3" };
+  if (route === "/privacy-policy" || route === "/terms-and-conditions" || route === "/refund-cancellation") {
+    return { changefreq: "yearly", priority: "0.3" };
+  }
   return { changefreq: "monthly", priority: "0.7" };
 }
 
@@ -151,8 +156,24 @@ fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemap, "utf8");
 const robots = `User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /account
+Disallow: /login
+Disallow: /signup
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: ${baseUrl}/sitemap.xml
+# LLMs & Answer Engines guide: ${baseUrl}/llms.txt
 `;
 fs.writeFileSync(path.join(distDir, "robots.txt"), robots, "utf8");
 

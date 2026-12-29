@@ -162,29 +162,27 @@ export default function BrandDetail() {
       ) : null}
 
       {/* 02B · Brand Buyer Questions (AEO FAQ) */}
-      <section className="ds-section section--light" aria-label={`${brand.name} Questions and Answers`}>
-        <div className="ds-container faq-grid">
-          <div className="faq-intro">
-            <Eyebrow>Brand Answers</Eyebrow>
-            <SectionHeading variant="section" style={{ marginTop: "14px", marginBottom: "16px" }}>
+      <section className="ds-section section--light section--white product-faq-section" aria-label={`${brand.name} Questions and Answers`}>
+        <div className="ds-container">
+          <div className="product-faq-header">
+            <SectionHeading variant="section" style={{ marginBottom: "14px" }}>
               {brand.name.toUpperCase()} IN HYDERABAD FAQS.
             </SectionHeading>
-            <p className="type-body type-body--primary">
+            <p className="type-body product-faq-subtitle">
               Verified answers on {brand.name} availability, authentic brand warranty, and enquiries at our Troop Bazaar, Koti showroom.
             </p>
           </div>
-          <FaqAccordion items={brandFaqs} idPrefix={`brand-${brand.slug}`} />
+          <FaqAccordion items={brandFaqs} idPrefix={`brand-${brand.slug}`} defaultOpenIndex={null} variant="cards" />
         </div>
       </section>
 
-      {/* 03 · Other Partner Brands */}
-      <section className="ds-section section--light section--white" aria-label="Other Partner Brands">
+      {/* 03 · You May Also Like */}
+      <section className="ds-section section--light section--white" aria-label="You may also like">
         <div className="ds-container">
           <div className="product-brands-header">
             <div>
-              <Eyebrow>Explore More</Eyebrow>
-              <SectionHeading variant="section" style={{ marginTop: "12px" }}>
-                OTHER PARTNER BRANDS.
+              <SectionHeading variant="section">
+                YOU MAY ALSO LIKE.
               </SectionHeading>
             </div>
             <Link to="/brands" className="ds-btn ds-btn--text">

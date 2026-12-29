@@ -18,7 +18,7 @@ export default function ProductEnquiry({ product }) {
         Enquire Now
       </Button>
       {waLink ? (
-        <Button href={waLink} arrow="↗">
+        <Button href={waLink} arrow="↗" className="ds-btn--whatsapp">
           Connect on WhatsApp
         </Button>
       ) : null}

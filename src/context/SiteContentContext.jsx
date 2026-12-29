@@ -11,9 +11,10 @@ import {
 } from "../data/defaultGallery";
 import { BRAND_SHOWCASE_IMAGES, getBrandIdsForProduct } from "../utils/brandCatalog";
 import { sanitizeContentUrls } from "../utils/urlSecurity";
+import { apiRequest, isApiConfigured } from "../utils/apiClient";
 
 const STORAGE_KEY = "starmarketing_cms_v1";
-const CATALOG_VERSION = "2026-12-05-product-specs-v22";
+const CATALOG_VERSION = "2026-12-29-cf-pages-ready-v56";
 const REMOVED_DEFAULT_PRODUCT_IDS = new Set(["led-downlight"]);
 
 function buildDefaultContent() {
@@ -43,7 +44,7 @@ function buildDefaultContent() {
         "Available at Star Marketing with genuine brand warranty, curated across compact daily models and heavy-duty culinary essentials.",
       tagline: "UNICHEF · POWER · RELIABILITY",
       mediaType: "video",
-      mediaUrl: "https://www.youtube.com/watch?v=ltgVzJY8ZYE",
+      mediaUrl: "/videos/hero-culinary-desktop.mp4",
       posterUrl: "/images/brand/philosophy-living-detail.jpg",
       mediaAlt: "Unichef kitchen appliances official brand video showcase"
     },
@@ -171,7 +172,8 @@ function mergeWithDefaults(defaults, parsed) {
         !catalogUpToDate &&
         (!parsedPhilosophy.mediaUrl ||
           parsedPhilosophy.mediaUrl === "/images/brand/philosophy-living-detail.jpg" ||
-          parsedPhilosophy.mediaUrl === "/videos/philosophy-living-experience.mp4");
+          parsedPhilosophy.mediaUrl === "/videos/philosophy-living-experience.mp4" ||
+          /youtube\.com|youtu\.be/i.test(parsedPhilosophy.mediaUrl));
       return applyDefaultPhilosophy
         ? defaults.philosophy
         : {
@@ -285,6 +287,19 @@ export function SiteContentProvider({ children }) {
       ...prev,
       enquiries: [record, ...(Array.isArray(prev.enquiries) ? prev.enquiries : [])].slice(0, 100)
     }));
+    if (isApiConfigured()) {
+      apiRequest("/api/enquiries", {
+        method: "POST",
+        body: {
+          name: record.name,
+          phone: record.phone,
+          email: record.email,
+          category: record.category,
+          message: record.message,
+          source: "contact"
+        }
+      }).catch(() => {});
+    }
     return record;
   }, []);
 

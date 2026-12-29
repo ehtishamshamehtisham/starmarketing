@@ -1,6 +1,11 @@
 import { useState } from "react";
 
-export default function FaqAccordion({ items = [], defaultOpenIndex = 0, idPrefix = "faq" }) {
+export default function FaqAccordion({
+  items = [],
+  defaultOpenIndex = 0,
+  idPrefix = "faq",
+  variant = "list"
+}) {
   const [openIndex, setOpenIndex] = useState(defaultOpenIndex);
 
   if (!items.length) return null;
@@ -9,15 +14,20 @@ export default function FaqAccordion({ items = [], defaultOpenIndex = 0, idPrefi
     setOpenIndex((prev) => (prev === idx ? null : idx));
   };
 
+  const isCards = variant === "cards";
+
   return (
-    <div className="faq-list">
+    <div className={isCards ? "faq-list faq-list--cards" : "faq-list"}>
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const headingId = `${idPrefix}-q-${item.id || idx}`;
         const panelId = `${idPrefix}-a-${item.id || idx}`;
 
         return (
-          <div key={item.id || idx} className="spec-accordion-item">
+          <div
+            key={item.id || idx}
+            className={isCards ? "spec-accordion-item faq-card-item" : "spec-accordion-item"}
+          >
             <h3 style={{ margin: 0, fontWeight: "inherit", fontSize: "inherit" }}>
               <button
                 id={headingId}

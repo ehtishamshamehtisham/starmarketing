@@ -6,17 +6,22 @@ export default function RevealImage({ src, alt, ratio = "4x5", className = "", e
   const imgRef = useRef(null);
 
   useScrollAnimation(wrapRef, (gsap) => {
-    gsap.from(imgRef.current, {
-      scale: 0.88,
-      opacity: 0,
-      duration: 1.2,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: wrapRef.current,
-        start: "top 80%",
-        once: true
+    gsap.fromTo(
+      imgRef.current,
+      { scale: 1.05, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.95,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: wrapRef.current,
+          start: "top 85%",
+          once: true
+        }
       }
-    });
+    );
   });
 
   return (

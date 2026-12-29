@@ -76,6 +76,41 @@
         "luminous",
         "v-guard",
         "anchor"
+      ],
+      "detailedDescription": "Engineered for consistent year-round air circulation, our conventional induction ceiling fans pair 100% copper-wound motors with aerodynamically pitched 1200 mm blades. Built to withstand Indian voltage fluctuations and warm climates, they deliver high air delivery (CMM) with double-ball bearings for smooth, wobble-free rotation across bedrooms, living halls, and commercial spaces.",
+      "featureGraphics": [
+        {
+          "id": "powerful-airflow",
+          "title": "Powerful Airflow",
+          "headline": "Feel the Difference in Every Breeze",
+          "image": "/images/products/ceiling-fan-feature-1.jpg",
+          "alt": "Ceiling Fan — Feel the Difference in Every Breeze (Powerful Airflow)",
+          "mobileImage": "/images/products/ceiling-fan-mobile-1.jpg"
+        },
+        {
+          "id": "quiet-comfort",
+          "title": "Quiet Comfort",
+          "headline": "Comfort Without the Noise",
+          "image": "/images/products/ceiling-fan-feature-2.jpg",
+          "alt": "Ceiling Fan — Comfort Without the Noise (Quiet Comfort)",
+          "mobileImage": "/images/products/ceiling-fan-mobile-2.jpg"
+        },
+        {
+          "id": "energy-performance",
+          "title": "Energy Performance",
+          "headline": "Efficient Performance, Everyday Comfort",
+          "image": "/images/products/ceiling-fan-feature-3.jpg",
+          "alt": "Ceiling Fan — Efficient Performance, Everyday Comfort (Energy Performance)",
+          "mobileImage": "/images/products/ceiling-fan-mobile-3.jpg"
+        },
+        {
+          "id": "design-finish",
+          "title": "Design & Finish",
+          "headline": "Designed to Complement Your Space",
+          "image": "/images/products/ceiling-fan-feature-4.jpg",
+          "alt": "Ceiling Fan — Designed to Complement Your Space (Design & Finish)",
+          "mobileImage": "/images/products/ceiling-fan-mobile-4.jpg"
+        }
       ]
     },
     {
@@ -160,6 +195,37 @@
         "usha",
         "luminous",
         "v-guard"
+      ],
+      "detailedDescription": "Powered by brushless DC (BLDC) motor technology, these ceiling fans consume up to 65% less electricity (typically 28W–35W at top speed) compared to standard 75W induction fans. Equipped with RF/IR remote controls, boost mode, sleep timers, and wide-voltage stabilization (165V–285V), they run quietly and smoothly even on inverter power.",
+      "featureGraphics": [
+        {
+          "id": "bldc-modern-design",
+          "title": "Modern Design",
+          "headline": "Designed for Modern Living",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-1.jpg",
+          "alt": "BLDC Ceiling Fan — Designed for Modern Living (Modern Design)"
+        },
+        {
+          "id": "bldc-airflow-comfort",
+          "title": "Airflow & Comfort",
+          "headline": "Comfort in Every Corner",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-2.jpg",
+          "alt": "BLDC Ceiling Fan — Comfort in Every Corner (Airflow & Comfort)"
+        },
+        {
+          "id": "bldc-technology",
+          "title": "BLDC Technology",
+          "headline": "Smarter Fan Technology",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-3.jpg",
+          "alt": "BLDC Ceiling Fan — Smarter Fan Technology (BLDC Technology)"
+        },
+        {
+          "id": "bldc-everyday-efficiency",
+          "title": "Everyday Efficiency",
+          "headline": "Comfort Made More Efficient",
+          "mobileImage": "/images/products/bldc-ceiling-fan-mobile-4.jpg",
+          "alt": "BLDC Ceiling Fan — Comfort Made More Efficient (Everyday Efficiency)"
+        }
       ]
     },
     {
@@ -247,6 +313,37 @@
         "goldmedal",
         "gm",
         "anchor"
+      ],
+      "detailedDescription": "Designed for false ceilings and modern architectural interiors, recessed LED panel lights provide uniform, glare-free illumination through high-transmittance polycarbonate diffusers. With an ultra-slim aluminum housing for rapid heat dissipation and 2.5kV–4kV in-built surge protection, they are ideal for living rooms, offices, corridors, and retail showrooms.",
+      "featureGraphics": [
+        {
+          "id": "led-panel-seamless-design",
+          "title": "Seamless Architectural Design",
+          "headline": "Clean Ceiling, Seamless Glow",
+          "mobileImage": "/images/products/led-panel-light-mobile-1.jpg",
+          "alt": "LED Panel Light — Clean Ceiling, Seamless Glow"
+        },
+        {
+          "id": "led-panel-glare-free",
+          "title": "Glare-Free Everyday Comfort",
+          "headline": "Smooth, Glare-Free Brightness",
+          "mobileImage": "/images/products/led-panel-light-mobile-2.jpg",
+          "alt": "LED Panel Light — Smooth, Glare-Free Brightness"
+        },
+        {
+          "id": "led-panel-reliability",
+          "title": "Built-In Protection & Engineering",
+          "headline": "Engineered for Everyday Reliability",
+          "mobileImage": "/images/products/led-panel-light-mobile-3.jpg",
+          "alt": "LED Panel Light — Engineered for Everyday Reliability"
+        },
+        {
+          "id": "led-panel-color-temps",
+          "title": "Three Colour Temperatures",
+          "headline": "Warm, Neutral, or Cool White",
+          "mobileImage": "/images/products/led-panel-light-mobile-4.jpg",
+          "alt": "LED Panel Light — Warm, Neutral, or Cool White"
+        }
       ]
     },
     {
@@ -333,6 +430,37 @@
         "orient",
         "goldmedal",
         "gm"
+      ],
+      "detailedDescription": "Architectural square LED ceiling panels bring clean geometric symmetry to recessed POP and gypsum ceilings. Engineered with isolated constant-current drivers, high CRI light output, and anti-glare edge-lit or backlit optics, they offer flicker-free lighting in 3000K warm, 4000K neutral, and 6500K cool daylight tones.",
+      "featureGraphics": [
+        {
+          "id": "square-led-geometry",
+          "title": "Architectural Ceiling Geometry",
+          "headline": "Crisp Lines, Clean Ceilings",
+          "mobileImage": "/images/products/square-led-light-mobile-1.jpg",
+          "alt": "Square LED Light — Crisp Lines, Clean Ceilings"
+        },
+        {
+          "id": "square-led-glare-free",
+          "title": "Soft Uniform Illumination",
+          "headline": "Balanced Light, Zero Glare",
+          "mobileImage": "/images/products/square-led-light-mobile-2.jpg",
+          "alt": "Square LED Light — Balanced Light, Zero Glare"
+        },
+        {
+          "id": "square-led-reliability",
+          "title": "Die-Cast Build & Surge Protection",
+          "headline": "Built for Steady Performance",
+          "mobileImage": "/images/products/square-led-light-mobile-3.jpg",
+          "alt": "Square LED Light — Built for Steady Performance"
+        },
+        {
+          "id": "square-led-versatility",
+          "title": "Recessed & Surface Versatility",
+          "headline": "Made for Every Interior",
+          "mobileImage": "/images/products/square-led-light-mobile-4.jpg",
+          "alt": "Square LED Light — Made for Every Interior"
+        }
       ]
     },
     {
@@ -418,6 +546,30 @@
         "penta",
         "havells",
         "wipro"
+      ],
+      "detailedDescription": "Crafted from UV-stabilized, flame-retardant polycarbonate with silver-alloy contacts and spark-shielded chambers, our modular switches ensure crisp, soft-touch operation for over 100,000+ cycles. Available in 6A, 10A, 16A, and 20A ratings, they snap seamlessly into standard 1M and 2M modular plates for homes and offices.",
+      "featureGraphics": [
+        {
+          "id": "modern-design",
+          "title": "Modern Design",
+          "headline": "A Better Look for Every Wall",
+          "mobileImage": "/images/products/modular-switch-mobile-1.jpg",
+          "alt": "Modular Switch — A Better Look for Every Wall (Modern Design)"
+        },
+        {
+          "id": "everyday-control",
+          "title": "Everyday Control",
+          "headline": "Simple Control, Every Day",
+          "mobileImage": "/images/products/modular-switch-mobile-2.jpg",
+          "alt": "Modular Switch — Simple Control, Every Day (Everyday Control)"
+        },
+        {
+          "id": "multiple-applications",
+          "title": "Multiple Applications",
+          "headline": "One System. Multiple Spaces.",
+          "mobileImage": "/images/products/modular-switch-mobile-4.jpg",
+          "alt": "Modular Switch — One System. Multiple Spaces. (Multiple Applications)"
+        }
       ]
     },
     {
@@ -504,6 +656,37 @@
         "prestige",
         "eleenova",
         "philips"
+      ],
+      "detailedDescription": "Built for heavy-duty Indian kitchen prep—from wet masala pastes and idli-dosa batters to dry spice grinding and chutneys—our mixer grinders feature high-torque 500W to 1000W 100% copper motors. Supplied with food-grade stainless steel jars, hardened SS-304 blades, vacuum feet, and automatic overload protection for safe daily operation.",
+      "featureGraphics": [
+        {
+          "id": "mixer-kitchen-presence",
+          "title": "Culinary Kitchen Presence",
+          "headline": "Built for Everyday Indian Kitchens",
+          "mobileImage": "/images/products/mixer-grinder-mobile-1.jpg",
+          "alt": "Mixer Grinder — Built for Everyday Indian Kitchens"
+        },
+        {
+          "id": "mixer-3-jar-versatility",
+          "title": "Three-Jar Versatility",
+          "headline": "Three Jars. Every Prep Covered.",
+          "mobileImage": "/images/products/mixer-grinder-mobile-2.jpg",
+          "alt": "Mixer Grinder — Three Jars. Every Prep Covered."
+        },
+        {
+          "id": "mixer-tactile-speed",
+          "title": "Precision Speed Control",
+          "headline": "Precision Speed at Your Fingertips",
+          "mobileImage": "/images/products/mixer-grinder-mobile-3.jpg",
+          "alt": "Mixer Grinder — Precision Speed at Your Fingertips"
+        },
+        {
+          "id": "mixer-copper-motor",
+          "title": "Copper Motor & Protection",
+          "headline": "Power That Lasts Every Meal",
+          "mobileImage": "/images/products/mixer-grinder-mobile-4.jpg",
+          "alt": "Mixer Grinder — Power That Lasts Every Meal"
+        }
       ]
     },
     {
@@ -581,6 +764,37 @@
         "havells",
         "crompton",
         "eleenova"
+      ],
+      "detailedDescription": "Featuring crystal glass cooktops and high-efficiency electromagnetic copper coils, our induction cooktops heat cookware directly for faster, cleaner, and energy-saving cooking. Preset Indian cooking menus (roti/dosa, pressure cook, curry, boil, milk), digital timers, pan-detection sensors, and auto shut-off ensure safe everyday kitchen performance.",
+      "featureGraphics": [
+        {
+          "id": "induction-modern-design",
+          "title": "Modern Design",
+          "headline": "A Modern Touch to Your Kitchen",
+          "mobileImage": "/images/products/induction-cooktop-mobile-1.jpg",
+          "alt": "Induction Cooktop — A Modern Touch to Your Kitchen"
+        },
+        {
+          "id": "induction-precise-cooking",
+          "title": "Precise Everyday Cooking",
+          "headline": "Control Every Cooking Moment",
+          "mobileImage": "/images/products/induction-cooktop-mobile-2.jpg",
+          "alt": "Induction Cooktop — Control Every Cooking Moment"
+        },
+        {
+          "id": "induction-easy-clean",
+          "title": "Smooth Easy-to-Clean Surface",
+          "headline": "A Cleaner Cooking Experience",
+          "mobileImage": "/images/products/induction-cooktop-mobile-3.jpg",
+          "alt": "Induction Cooktop — A Cleaner Cooking Experience"
+        },
+        {
+          "id": "induction-everyday-kitchens",
+          "title": "Made for Everyday Kitchens",
+          "headline": "Ready for Everyday Cooking",
+          "mobileImage": "/images/products/induction-cooktop-mobile-4.jpg",
+          "alt": "Induction Cooktop — Ready for Everyday Cooking"
+        }
       ]
     },
     {
@@ -667,6 +881,37 @@
         "orient",
         "goldmedal",
         "anchor"
+      ],
+      "detailedDescription": "Modern retrofit T8 LED tube lights and integrated fixtures deliver bright, uniform linear illumination without mercury, ballast hum, or starter flicker. With wide-voltage surge protection and high lumen-per-watt efficiency, they effortlessly brighten kitchens, study rooms, garages, classrooms, and utility spaces.",
+      "featureGraphics": [
+        {
+          "id": "led-tube-clean-design",
+          "title": "Clean Modern Design",
+          "headline": "Simple Design. Brilliant Illumination.",
+          "mobileImage": "/images/products/led-tube-light-mobile-1.jpg",
+          "alt": "LED Tube Light — Simple Design. Brilliant Illumination."
+        },
+        {
+          "id": "led-tube-even-illumination",
+          "title": "Bright Even Illumination",
+          "headline": "Light That Fills Your Space",
+          "mobileImage": "/images/products/led-tube-light-mobile-2.jpg",
+          "alt": "LED Tube Light — Light That Fills Your Space"
+        },
+        {
+          "id": "led-tube-workspaces",
+          "title": "Made for Workspaces",
+          "headline": "See Clearly. Work Comfortably.",
+          "mobileImage": "/images/products/led-tube-light-mobile-3.jpg",
+          "alt": "LED Tube Light — See Clearly. Work Comfortably."
+        },
+        {
+          "id": "led-tube-versatility",
+          "title": "Everyday Versatility",
+          "headline": "One Light. Many Everyday Spaces.",
+          "mobileImage": "/images/products/led-tube-light-mobile-4.jpg",
+          "alt": "LED Tube Light — One Light. Many Everyday Spaces."
+        }
       ]
     },
     {
@@ -744,6 +989,37 @@
         "philips",
         "wipro",
         "havells"
+      ],
+      "detailedDescription": "Statement flush and semi-flush decorative ceiling lights combine metallic finishes, layered acrylic rings, and integrated warm-to-cool LED modules to anchor living rooms, dining ceilings, and lobbies. Built with isolated drivers for flicker-free dimming or tri-color switching via standard wall switches.",
+      "featureGraphics": [
+        {
+          "id": "decorative-ceiling-statement",
+          "title": "Ceiling Statement",
+          "headline": "Make Your Ceiling a Statement",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-1.jpg",
+          "alt": "Decorative Ceiling Light — Make Your Ceiling a Statement"
+        },
+        {
+          "id": "decorative-ceiling-mood",
+          "title": "Ambient Warmth",
+          "headline": "Set the Mood with Light",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-2.jpg",
+          "alt": "Decorative Ceiling Light — Set the Mood with Light"
+        },
+        {
+          "id": "decorative-ceiling-craft",
+          "title": "Craft & Detail",
+          "headline": "Designed to Be Admired",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-3.jpg",
+          "alt": "Decorative Ceiling Light — Designed to Be Admired"
+        },
+        {
+          "id": "decorative-ceiling-spaces",
+          "title": "Interior Versatility",
+          "headline": "The Finishing Touch to Your Interior",
+          "mobileImage": "/images/products/decorative-ceiling-light-mobile-4.jpg",
+          "alt": "Decorative Ceiling Light — The Finishing Touch to Your Interior"
+        }
       ]
     },
     {
@@ -828,6 +1104,30 @@
         "anchor",
         "havells",
         "wipro"
+      ],
+      "detailedDescription": "Upgrade traditional wiring without re-piping using capacitive touch and Wi-Fi-enabled smart modular switches. Control lighting, fans, and 16A appliances via tempered glass touch panels, smartphone apps, or voice assistants, backed by overload protection and sleek frameless aesthetics.",
+      "featureGraphics": [
+        {
+          "id": "smart-switch-modern-walls",
+          "title": "Modern Wall Finishes",
+          "headline": "A Smarter Look for Modern Walls",
+          "mobileImage": "/images/products/smart-modular-switch-mobile-1.jpg",
+          "alt": "Smart Modular Switch — A Smarter Look for Modern Walls"
+        },
+        {
+          "id": "smart-switch-control",
+          "title": "Effortless Control",
+          "headline": "Control Your Space with Ease",
+          "mobileImage": "/images/products/smart-modular-switch-mobile-2.jpg",
+          "alt": "Smart Modular Switch — Control Your Space with Ease"
+        },
+        {
+          "id": "smart-switch-detail",
+          "title": "Refined Craftsmanship",
+          "headline": "Every Detail, Thoughtfully Designed",
+          "mobileImage": "/images/products/smart-modular-switch-mobile-3.jpg",
+          "alt": "Smart Modular Switch — Every Detail, Thoughtfully Designed"
+        }
       ]
     },
     {
@@ -904,7 +1204,8 @@
         "philips",
         "wipro",
         "havells"
-      ]
+      ],
+      "detailedDescription": "Suspended decorative pendant lights add focused warm ambience over dining tables, kitchen islands, bedside nooks, and café counters. Crafted with precision spun-metal shades, glass diffusers, and adjustable braided drops for clean architectural styling."
     },
     {
       "id": "modular-switch-plate",
@@ -1001,7 +1302,8 @@
         "anchor",
         "penta",
         "havells"
-      ]
+      ],
+      "detailedDescription": "Available across 1M to 18M configurations in matte, glossy, metallic, and toughened glass finishes, modular switch plates frame switches, sockets, and dimmers cleanly against any wall texture. Precision-molded inner grids resist yellowing, warping, and dust accumulation."
     },
     {
       "id": "modular-switch-socket",
@@ -1086,7 +1388,8 @@
         "penta",
         "havells",
         "wipro"
-      ]
+      ],
+      "detailedDescription": "Engineered with brass terminals, heavy-duty phosphor-bronze contact sleeves, and child-safe safety shutters, our 6A, 16A, and combined 6/16A modular sockets provide firm plug grip without arcing. Designed for both light bedroom appliances and high-load kitchen/geyser points."
     },
     {
       "id": "bldc-table-fan",
@@ -1163,6 +1466,30 @@
         "usha",
         "luminous",
         "v-guard"
+      ],
+      "detailedDescription": "Compact and portable, BLDC and high-speed table fans bring targeted airflow to study desks, bedside tables, kitchens, and workstations. Featuring oscillating sweep control, aerodynamically balanced blades, protective safety grilles, and low-noise motor mounts.",
+      "featureGraphics": [
+        {
+          "id": "bldc-table-compact-design",
+          "title": "Compact Design",
+          "headline": "Small Footprint. Thoughtful Design.",
+          "mobileImage": "/images/products/bldc-table-fan-mobile-1.jpg",
+          "alt": "BLDC Table Fan — Small Footprint. Thoughtful Design."
+        },
+        {
+          "id": "bldc-table-personal-comfort",
+          "title": "Personal Airflow",
+          "headline": "Your Comfort, Right Where You Need It",
+          "mobileImage": "/images/products/bldc-table-fan-mobile-2.jpg",
+          "alt": "BLDC Table Fan — Your Comfort, Right Where You Need It"
+        },
+        {
+          "id": "bldc-table-motor",
+          "title": "BLDC Efficiency",
+          "headline": "Smarter Motor. Everyday Comfort.",
+          "mobileImage": "/images/products/bldc-table-fan-mobile-3.jpg",
+          "alt": "BLDC Table Fan — Smarter Motor. Everyday Comfort."
+        }
       ]
     },
     {
@@ -1240,7 +1567,8 @@
         "luminous",
         "v-guard",
         "anchor"
-      ]
+      ],
+      "detailedDescription": "Designed to clear steam, cooking smoke, humidity, and stale air from kitchens, bathrooms, and utility rooms, our axial and metallic exhaust fans use 100% copper motors with thermal overload protection. Available in 150 mm, 200 mm, 225 mm, and 300 mm sweep sizes for wall, window, or glass cutout mounting."
     },
     {
       "id": "pedestal-fan",
@@ -1317,6 +1645,30 @@
         "usha",
         "luminous",
         "v-guard"
+      ],
+      "detailedDescription": "Height-adjustable pedestal fans deliver powerful long-throw airflow across large living spaces, terraces, halls, and commercial floors. Built on wide, tip-resistant weighted bases with 3-speed controls, smooth oscillation, and heavy-duty thermal-overload protected motors.",
+      "featureGraphics": [
+        {
+          "id": "pedestal-fan-design",
+          "title": "Everyday Presence",
+          "headline": "Comfort That Stands Out",
+          "mobileImage": "/images/products/pedestal-fan-mobile-1.jpg",
+          "alt": "Pedestal Fan — Comfort That Stands Out"
+        },
+        {
+          "id": "pedestal-fan-airflow",
+          "title": "Wide Airflow",
+          "headline": "Feel the Breeze Across Your Space",
+          "mobileImage": "/images/products/pedestal-fan-mobile-2.jpg",
+          "alt": "Pedestal Fan — Feel the Breeze Across Your Space"
+        },
+        {
+          "id": "pedestal-fan-height",
+          "title": "Adjustable Height",
+          "headline": "Comfort at the Right Height",
+          "mobileImage": "/images/products/pedestal-fan-mobile-3.jpg",
+          "alt": "Pedestal Fan — Comfort at the Right Height"
+        }
       ]
     },
     {
@@ -1393,7 +1745,8 @@
         "usha",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Space-saving wall-mounted oscillating fans free up floor area in kitchens, shops, dining rooms, and workshops while providing strong directional airflow. Equipped with dual pull-cord or remote controls for speed and oscillation, and sturdy wall-mounting brackets."
     },
     {
       "id": "led-batten-light",
@@ -1473,7 +1826,8 @@
         "goldmedal",
         "gm",
         "anchor"
-      ]
+      ],
+      "detailedDescription": "Sleek 2-foot (10W) and 4-foot (20W–24W) surface-mount LED battens replace bulky fluorescent tube fittings with a slim, all-in-one polycarbonate and aluminum body. Easy clip-on installation and 2.5kV–4kV surge protection make them a dependable staple for homes and retail spaces."
     },
     {
       "id": "usb-modular-socket",
@@ -1551,7 +1905,8 @@
         "havells",
         "wipro",
         "penta"
-      ]
+      ],
+      "detailedDescription": "Eliminate bulky wall adapters with 1M and 2M modular USB charger modules featuring Type-A and USB-C fast-charging outputs (2.1A–3.1A). Built with short-circuit and over-voltage protection directly inside your existing wall switchboard."
     },
     {
       "id": "voltage-stabilizer",
@@ -1626,6 +1981,103 @@
         "v-guard",
         "luminous",
         "havells"
+      ],
+      "detailedDescription": "Microcontroller-based digital voltage stabilizers protect inverter ACs, refrigerators, smart TVs, and washing machines from severe low-voltage brownouts and high-voltage surges. Featuring time-delay systems, seven-segment digital voltage readouts, and heavy-duty copper/aluminum wound transformers."
+    },
+    {
+      "id": "dry-iron",
+      "slug": "dry-iron",
+      "name": "Dry Iron",
+      "category": "home-appliances",
+      "categoryLabel": "Home Appliances",
+      "tagline": "Precision heavy-weight and lightweight dry irons with non-stick soleplates for crisp everyday pressing.",
+      "description": "1000W–1200W electric dry irons engineered with Golden / Black PTFE non-stick soleplates, variable fabric temperature dials, and thermal fuse protection.",
+      "detailedDescription": "Engineered for effortless, crease-free garment care across cotton, linen, silk, denim, and delicate blends, our dry irons pair rapid-heating 1000W–1200W elements with smooth PTFE or Weilburger non-stick coated soleplates. Equipped with 360-degree swivel cords, indicator lamps, aerodynamic button grooves, and automatic thermal cut-off safety fuses, they deliver dependable daily performance for every household.",
+      "manufacturer": "Crompton / Usha / Havells / Philips / Orient / Prestige",
+      "modelNumber": "Usha EI 1602 / Armour · Crompton Rhino Plus · Philips GC1905 / HD1172 · Havells Dazzle / Era",
+      "specifications": {
+        "power": "1000W – 1200W Rapid Heat",
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": "250 × 115 × 125 mm (approx.)",
+        "material": "Shockproof PBT / ABS body with PTFE / American Heritage non-stick soleplate",
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "6-Level Fabric Thermostat Control Dial",
+        "protection": "Thermal Fuse & Overheat Auto Cut-off",
+        "mounting": "360° Swivel Cord with Heel Rest"
+      },
+      "features": [
+        {
+          "title": "Non-Stick Glide Soleplate",
+          "detail": "PTFE / ceramic coated soleplate glides smoothly over cotton, silk, and synthetics without sticking."
+        },
+        {
+          "title": "Thermal Safety & Swivel Cord",
+          "detail": "In-built thermal fuse prevents overheating while the 360° swivel cord allows tangle-free movement."
+        }
+      ],
+      "finishes": [
+        {
+          "id": "obsidian-gold",
+          "name": "Matte Black & Champagne Gold",
+          "color": "#2b2520",
+          "image": "/images/appliances/dry-iron.jpg"
+        }
+      ],
+      "images": {
+        "hero": "/images/appliances/dry-iron.jpg",
+        "gallery": [
+          "/images/appliances/dry-iron.jpg"
+        ]
+      },
+      "brandIds": [
+        "crompton",
+        "usha",
+        "havells",
+        "orient",
+        "philips",
+        "prestige",
+        "v-guard",
+        "eleenova"
+      ],
+      "warranty": {
+        "verified": true,
+        "duration": "2 Years Manufacturer Warranty",
+        "terms": "Official brand warranty applies on heating element & thermostat as per brand terms."
+      },
+      "enquiry": {
+        "message": "Hello Star Marketing, I would like pricing and available brand models for Dry Iron."
+      },
+      "status": "published",
+      "featureGraphics": [
+        {
+          "id": "dry-iron-modern-design",
+          "title": "Modern Design",
+          "headline": "A Better Way to Get Ready",
+          "mobileImage": "/images/products/dry-iron-mobile-1.jpg",
+          "alt": "Dry Iron — A Better Way to Get Ready"
+        },
+        {
+          "id": "dry-iron-smooth-experience",
+          "title": "Smooth Ironing Experience",
+          "headline": "Smooth Moves. Neater Clothes.",
+          "mobileImage": "/images/products/dry-iron-mobile-2.jpg",
+          "alt": "Dry Iron — Smooth Moves. Neater Clothes."
+        },
+        {
+          "id": "dry-iron-practical-details",
+          "title": "Designed with Practical Details",
+          "headline": "The Details Behind Everyday Ease",
+          "mobileImage": "/images/products/dry-iron-mobile-3.jpg",
+          "alt": "Dry Iron — The Details Behind Everyday Ease"
+        },
+        {
+          "id": "dry-iron-every-occasion",
+          "title": "Ready for Every Occasion",
+          "headline": "A Neater Look, Every Day",
+          "mobileImage": "/images/products/dry-iron-mobile-4.jpg",
+          "alt": "Dry Iron — A Neater Look, Every Day"
+        }
       ]
     },
     {
@@ -1705,6 +2157,37 @@
         "orient",
         "philips",
         "eleenova"
+      ],
+      "detailedDescription": "Boil water in minutes for tea, coffee, soups, and instant meals with double-wall or stainless-steel cordless electric kettles. Equipped with concealed heating elements, 360° swivel power bases, automatic boil-dry shutoff, and cool-touch handles.",
+      "featureGraphics": [
+        {
+          "id": "kettle-modern-kitchen",
+          "title": "Modern Kitchen Design",
+          "headline": "A Modern Essential for Your Kitchen",
+          "mobileImage": "/images/products/electric-kettle-mobile-1.jpg",
+          "alt": "Electric Kettle — A Modern Essential for Your Kitchen"
+        },
+        {
+          "id": "kettle-easy-pouring",
+          "title": "Easy Pouring Experience",
+          "headline": "Pour with Ease. Enjoy Every Moment.",
+          "mobileImage": "/images/products/electric-kettle-mobile-2.jpg",
+          "alt": "Electric Kettle — Pour with Ease. Enjoy Every Moment."
+        },
+        {
+          "id": "kettle-details",
+          "title": "Details That Matter",
+          "headline": "Designed Around the Details",
+          "mobileImage": "/images/products/electric-kettle-mobile-3.jpg",
+          "alt": "Electric Kettle — Designed Around the Details"
+        },
+        {
+          "id": "kettle-everyday-rituals",
+          "title": "Everyday Kitchen Moments",
+          "headline": "Ready for Your Everyday Rituals",
+          "mobileImage": "/images/products/electric-kettle-mobile-4.jpg",
+          "alt": "Electric Kettle — Ready for Your Everyday Rituals"
+        }
       ]
     },
     {
@@ -1781,7 +2264,8 @@
         "crompton",
         "orient",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Stay warm through winter with dual-heat quartz, halogen, and fan-forced room heaters offering selectable wattage settings (400W/800W or 1000W/2000W). Built-in tip-over safety switches, thermal cut-offs, and rust-free reflectors ensure safe bedroom and living room heating."
     },
     {
       "id": "ceiling-fan-regulator",
@@ -1858,7 +2342,8 @@
         "penta",
         "havells",
         "wipro"
-      ]
+      ],
+      "detailedDescription": "Step-type and hum-free 2M ceiling fan regulators use precision polypropylene capacitors to deliver 4-step or 5-step speed control without annoying motor buzzing. Rated for 100W continuous load, they fit neatly into standard modular grids for silent, long-life fan speed management."
     },
     {
       "id": "rechargeable-emergency-light",
@@ -1939,7 +2424,8 @@
         "goldmedal",
         "gm",
         "anchor"
-      ]
+      ],
+      "detailedDescription": "Dependable power-backup lanterns and rechargeable LED emergency bars provide instant bright illumination during outages. Fitted with high-capacity Li-Ion or SMF batteries, overcharge/deep-discharge protection, and dual-brightness modes for homes and shops."
     },
     {
       "id": "led-bulb",
@@ -2019,6 +2505,37 @@
         "goldmedal",
         "gm",
         "anchor"
+      ],
+      "detailedDescription": "Everyday B22 and E27 LED bulbs (7W to 20W+) combine high-lumen output with 140V–270V wide-voltage tolerance and up to 4kV surge immunity. Available in warm white, cool daylight, and inverter-backup rechargeable variants.",
+      "featureGraphics": [
+        {
+          "id": "led-bulb-clean-design",
+          "title": "Clean Modern Design",
+          "headline": "A Simple Upgrade. A Brighter Space.",
+          "mobileImage": "/images/products/led-bulb-mobile-1.jpg",
+          "alt": "LED Bulb — A Simple Upgrade. A Brighter Space."
+        },
+        {
+          "id": "led-bulb-comfortable-illumination",
+          "title": "Comfortable Illumination",
+          "headline": "Let Every Corner Feel Brighter",
+          "mobileImage": "/images/products/led-bulb-mobile-2.jpg",
+          "alt": "LED Bulb — Let Every Corner Feel Brighter"
+        },
+        {
+          "id": "led-bulb-details",
+          "title": "Built Around the Details",
+          "headline": "Small Details. Thoughtful Design.",
+          "mobileImage": "/images/products/led-bulb-mobile-3.jpg",
+          "alt": "LED Bulb — Small Details. Thoughtful Design."
+        },
+        {
+          "id": "led-bulb-everyday-spaces",
+          "title": "Lighting for Everyday Spaces",
+          "headline": "One Bulb. Many Everyday Moments.",
+          "mobileImage": "/images/products/led-bulb-mobile-4.jpg",
+          "alt": "LED Bulb — One Bulb. Many Everyday Moments."
+        }
       ]
     },
     {
@@ -2096,6 +2613,37 @@
         "penta",
         "havells",
         "wipro"
+      ],
+      "detailedDescription": "Compact 1M and 2M electronic fan regulators offer smooth, step-less or multi-step speed control while conserving wall plate space. Built with spike-protected circuitry and flame-retardant housings for reliable everyday operation.",
+      "featureGraphics": [
+        {
+          "id": "regulator-modern-wall",
+          "title": "Modern Wall Design",
+          "headline": "A Smarter Detail for Modern Walls",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-1.jpg",
+          "alt": "Electronic Fan Regulator — A Smarter Detail for Modern Walls"
+        },
+        {
+          "id": "regulator-convenient-control",
+          "title": "Convenient Fan Control",
+          "headline": "Your Comfort. Your Control.",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-2.jpg",
+          "alt": "Electronic Fan Regulator — Your Comfort. Your Control."
+        },
+        {
+          "id": "regulator-precision-detail",
+          "title": "Precision in Every Detail",
+          "headline": "Thoughtful Design. Simple Operation.",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-3.jpg",
+          "alt": "Electronic Fan Regulator — Thoughtful Design. Simple Operation."
+        },
+        {
+          "id": "regulator-everyday-spaces",
+          "title": "Fits Your Everyday Spaces",
+          "headline": "Designed to Belong in Every Room",
+          "mobileImage": "/images/products/electronic-fan-regulator-mobile-4.jpg",
+          "alt": "Electronic Fan Regulator — Designed to Belong in Every Room"
+        }
       ]
     },
     {
@@ -2174,6 +2722,30 @@
         "penta",
         "v-guard",
         "crompton"
+      ],
+      "detailedDescription": "ISI-marked 1100V-grade multi-strand electrolytic copper house wires in FR (Flame Retardant) and FRLS (Flame Retardant Low Smoke) PVC insulation. Engineered for high conductivity, low power loss, and maximum fire safety across concealed residential and commercial wiring.",
+      "featureGraphics": [
+        {
+          "id": "cable-design-construction",
+          "title": "Cable Design & Construction",
+          "headline": "Quality Begins Beneath the Surface",
+          "mobileImage": "/images/products/cable-electrical-wire-mobile-1.jpg",
+          "alt": "Cable & Electrical Wire — Quality Begins Beneath the Surface"
+        },
+        {
+          "id": "cable-flexibility-handling",
+          "title": "Flexibility & Handling",
+          "headline": "Designed to Work Around Your Space",
+          "mobileImage": "/images/products/cable-electrical-wire-mobile-2.jpg",
+          "alt": "Cable & Electrical Wire — Designed to Work Around Your Space"
+        },
+        {
+          "id": "cable-inside-details",
+          "title": "Inside the Details",
+          "headline": "Strength You Can See in Every Layer",
+          "mobileImage": "/images/products/cable-electrical-wire-mobile-3.jpg",
+          "alt": "Cable & Electrical Wire — Strength You Can See in Every Layer"
+        }
       ]
     },
     {
@@ -2252,7 +2824,8 @@
         "havells",
         "wipro",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Heavy-duty 6A and 16A 3-pin plug tops molded with unbreakable, heat-resistant housings and solid brass pins for tight socket contact. Integrated cord-grip clamps prevent wire pull-out on irons, geysers, extension cords, and kitchen appliances."
     },
     {
       "id": "fan-capacitor",
@@ -2330,7 +2903,8 @@
         "usha",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Self-healing metallized polypropylene (MPP) AC motor run capacitors (2.25uF, 2.5uF, 3.15uF, 4.0uF) restore full torque and speed to slow-running ceiling, exhaust, and table fans. Encapsulated in flame-retardant resin boxes with dual insulated leads."
     },
     {
       "id": "led-strip-light",
@@ -2409,6 +2983,24 @@
         "gm",
         "crompton",
         "orient"
+      ],
+      "detailedDescription": "Flexible, cuttable LED cove and profile strip lights create seamless indirect lighting behind false ceilings, wardrobes, mirrors, and display shelves. Available in warm, neutral, cool white, and RGB options for 12V/24V adapters or 220V driverless runs.",
+      "featureGraphics": [
+        {
+          "id": "ambient-design",
+          "alt": "Transform the Way Your Space Feels - LED Strip Light modern ceiling cove accent lighting",
+          "mobileImage": "/images/products/led-strip-light-mobile-1.jpg"
+        },
+        {
+          "id": "flexible-installation",
+          "alt": "Light That Follows Your Design - Flexible LED Strip Light along shelf edge",
+          "mobileImage": "/images/products/led-strip-light-mobile-2.jpg"
+        },
+        {
+          "id": "detail-view",
+          "alt": "A Closer Look at Every Detail - Smooth silicone diffuser and flexible strip connector",
+          "mobileImage": "/images/products/led-strip-light-mobile-3.jpg"
+        }
       ]
     },
     {
@@ -2488,7 +3080,8 @@
         "orient",
         "goldmedal",
         "luminous"
-      ]
+      ],
+      "detailedDescription": "IP65/IP66 weatherproof outdoor LED flood lights (30W to 200W+) feature die-cast aluminum heat-sink bodies, toughened glass fronts, and 4kV–10kV surge protection. Built for building facades, gardens, parking lots, playgrounds, and warehouse exteriors."
     },
     {
       "id": "street-light",
@@ -2566,7 +3159,8 @@
         "crompton",
         "orient",
         "luminous"
-      ]
+      ],
+      "detailedDescription": "High-efficacy outdoor LED street luminaires engineered for pole-arm mounting across lanes, residential layouts, campus roads, and factory perimeters. Sealed against monsoon rain and dust (IP66) with wide-beam optics and surge arresters."
     },
     {
       "id": "extension-board",
@@ -2643,7 +3237,8 @@
         "havells",
         "wipro",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Multi-socket extension cords and flexi-boxes (4-way to 6-way) with heavy-duty copper cabling, master rocker switch, safety shuttered sockets, and overload fuse. Ideal for workstations, home entertainment setups, and temporary appliance connections."
     },
     {
       "id": "spike-guard",
@@ -2721,7 +3316,8 @@
         "havells",
         "wipro",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Surge-protected spike guards shield sensitive laptops, desktops, routers, and smart TVs from sudden voltage spikes and line noise. Equipped with MOV surge arresters, individual or master illuminated switches, and heavy-gauge power cords."
     },
     {
       "id": "mcb-circuit-breaker",
@@ -2800,7 +3396,8 @@
         "penta",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "ISI-certified B-Curve and C-Curve Miniature Circuit Breakers (6A–63A, 10kA breaking capacity) trip instantaneously during short circuits and sustained overloads. Available in Single-Pole (SP), Double-Pole (DP), TPN, Four-Pole (FP), and RCCB variants for 35mm DIN-rail distribution boards."
     },
     {
       "id": "mccb-3-pole",
@@ -2878,7 +3475,8 @@
         "gm",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Compact 3-Pole Molded Case Circuit Breakers (100A–250A, 25kA–36kA) provide heavy-duty main incomer protection for three-phase commercial floors, lifts, and industrial machinery. Precision thermal-magnetic trip units safeguard distribution panels against high fault currents."
     },
     {
       "id": "din-rail-isolator-4p",
@@ -2957,7 +3555,8 @@
         "penta",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "4-Pole DIN-rail isolator switches (40A, 63A, 100A) offer safe, positive double-break disconnection for three-phase distribution boards during maintenance or emergencies. Clearly marked ON/OFF status windows and silver-plated contacts ensure dependable isolation."
     },
     {
       "id": "mcb-single-pole",
@@ -3036,7 +3635,8 @@
         "penta",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Single-Pole 240V MCBs (6A to 40A, 10kA) protect individual room lighting, socket, and AC sub-circuits inside residential and office distribution boards. Bi-connect terminals allow both busbar and cable termination cleanly."
     },
     {
       "id": "mcb-four-pole",
@@ -3115,7 +3715,8 @@
         "penta",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "Four-Pole 415V MCBs (32A to 63A, 10kA) simultaneously isolate all three phases and neutral on three-phase equipment, motors, and floor sub-mains, ensuring balanced protection and safe servicing."
     },
     {
       "id": "mccb-heavy-frame",
@@ -3192,7 +3793,8 @@
         "goldmedal",
         "luminous",
         "v-guard"
-      ]
+      ],
+      "detailedDescription": "High-capacity heavy-frame industrial MCCBs (250A–630A+, 36kA–50kA) built for main LT switchboards, generator changeover panels, and factory distribution feeders. Engineered with robust arc chutes and trip-test buttons for critical power reliability."
     },
     {
       "id": "electric-rice-cooker",
@@ -3272,6 +3874,29 @@
         "philips",
         "eleenova",
         "unichef"
+      ],
+      "detailedDescription": "Automatic Pearl-White electric rice cookers (1.8L–2.2L) cook fluffy rice, pulao, and steamed dishes with a single touch, then automatically switch to Keep-Warm mode. Supplied with anodized or non-stick inner bowls, cool-touch handles, and measuring accessories.",
+      "featureGraphics": [
+        {
+          "id": "modern-kitchen-design",
+          "alt": "A Thoughtful Addition to Your Kitchen - Pearl White Electric Rice Cooker on modern countertop",
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-1.jpg"
+        },
+        {
+          "id": "everyday-cooking-convenience",
+          "alt": "Make Every Meal a Little Easier - Electric Rice Cooker with freshly steamed rice",
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-2.jpg"
+        },
+        {
+          "id": "details-that-matter",
+          "alt": "Designed Around Everyday Convenience - Stainless-steel lid, cool-touch handles, and dual indicator control",
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-3.jpg"
+        },
+        {
+          "id": "everyday-meals",
+          "alt": "From the Kitchen to the Dining Table - Electric Rice Cooker for morning, lunch, and evening dining",
+          "mobileImage": "/images/products/electric-rice-cooker-mobile-4.jpg"
+        }
       ]
     },
     {
@@ -3352,7 +3977,587 @@
         "philips",
         "eleenova",
         "unichef"
+      ],
+      "detailedDescription": "Durable stainless-steel and heavy-gauge electric rice cookers (1.8L–2.8L) feature close-fit stainless lids, thick cooking pans for even heat distribution, and automatic Keep-Warm thermostats for effortless family meal prep."
+    },
+    {
+      "id": "led-cob-light",
+      "slug": "led-cob-light",
+      "name": "LED COB Light",
+      "category": "led-lighting",
+      "categoryLabel": "LED Lighting",
+      "tagline": "Deep-recessed architectural COB downlights with focused beam optics and anti-glare reflector baffles.",
+      "description": "7W to 24W Chip-on-Board recessed ceiling downlights engineered for crisp accent lighting in living rooms, showrooms, and galleries.",
+      "detailedDescription": "Designed for modern false ceilings and architectural spotlighting, our LED COB downlights deliver high-CRI focused illumination with minimal glare thanks to deep-recessed matte reflectors. Built with die-cast aluminum heat sinks, isolated constant-current LED drivers, and 2.5kV–4kV surge protection for long-life performance across residences, boutiques, and hotels.",
+      "manufacturer": "Philips / Wipro / Havells / Crompton / Orient / Goldmedal",
+      "modelNumber": "Philips GreenLED / SmartBright COB · Wipro Garnet Deep COB · Havells Glint / Aura COB · Crompton Star COB",
+      "specifications": {
+        "power": "7W / 12W / 15W / 18W / 24W",
+        "colorTemp": "3000K Warm White / 4000K Neutral / 6500K Cool White",
+        "voltage": "160V – 270V AC, 50Hz",
+        "material": "Die-cast aluminum heat sink with deep anti-glare baffle",
+        "mounting": "Recessed Ceiling Cutout with Spring Clips",
+        "protection": "2.5kV – 4kV In-built Surge Protection"
+      },
+      "features": [
+        {
+          "title": "Anti-Glare Deep Optics",
+          "detail": "Recessed reflector bezel shields the COB chip from direct view for comfortable architectural light."
+        },
+        {
+          "title": "Die-Cast Thermal Management",
+          "detail": "Heavy aluminum body dissipates heat rapidly to preserve lumen output and driver life."
+        }
+      ],
+      "finishes": [
+        {
+          "id": "obsidian-champagne",
+          "name": "Matte Black & Champagne Bezel",
+          "color": "#262320",
+          "image": "/images/lighting/led-cob-light.jpg"
+        }
+      ],
+      "images": {
+        "hero": "/images/lighting/led-cob-light.jpg",
+        "gallery": [
+          "/images/lighting/led-cob-light.jpg"
+        ]
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm"
+      ],
+      "warranty": {
+        "verified": true,
+        "duration": "2 Years Manufacturer Warranty",
+        "terms": "Official brand warranty applies on LED module and external driver."
+      },
+      "enquiry": {
+        "message": "Hello Star Marketing, I would like pricing and wattage options for LED COB Lights."
+      },
+      "status": "published"
+    },
+    {
+      "id": "wall-light",
+      "slug": "wall-light",
+      "name": "Wall Light",
+      "category": "decorative-lighting",
+      "categoryLabel": "Decorative Lighting",
+      "tagline": "Architectural indoor and outdoor wall sconces casting warm ambient up-down illumination.",
+      "description": "Modern LED wall sconces and architectural indoor/outdoor wall lights crafted in matte aluminum and brushed brass accents.",
+      "detailedDescription": "Elevate hallways, bedrooms, staircases, pillars, and facade walls with sleek architectural LED wall sconces. Featuring weather-resistant die-cast aluminum bodies (up to IP65 for outdoor models) and warm 3000K optical lenses, they project clean up-and-down light cones that highlight wall textures effortlessly.",
+      "manufacturer": "Goldmedal / GM / Philips / Wipro / Havells",
+      "modelNumber": "Goldmedal Architectural Wall Washer · GM Lumina Up-Down · Philips Exterior Sconce · Havells Facade LED",
+      "specifications": {
+        "power": "6W – 18W Integrated LED (Up-Down / Single Beam)",
+        "colorTemp": "2700K – 3000K Warm White",
+        "voltage": "220V – 240V AC, 50Hz",
+        "material": "Die-cast aluminum & brushed metallic finish",
+        "mounting": "Surface Wall Bracket Mount",
+        "protection": "IP20 Indoor / IP54–IP65 Outdoor Weatherproof Variants"
+      },
+      "features": [
+        {
+          "title": "Up-Down Architectural Beam",
+          "detail": "Dual optical lenses create balanced warm light wash across interior and exterior walls."
+        },
+        {
+          "title": "Durable Metallic Finish",
+          "detail": "Corrosion-resistant powder-coated and brushed trim built for long-lasting wall installation."
+        }
+      ],
+      "finishes": [
+        {
+          "id": "black-brass",
+          "name": "Matte Black & Brushed Brass",
+          "color": "#2b241d",
+          "image": "/images/lighting/wall-light.jpg"
+        }
+      ],
+      "images": {
+        "hero": "/images/lighting/wall-light.jpg",
+        "gallery": [
+          "/images/lighting/wall-light.jpg"
+        ]
+      },
+      "brandIds": [
+        "goldmedal",
+        "gm",
+        "philips",
+        "wipro",
+        "havells"
+      ],
+      "warranty": {
+        "verified": true,
+        "duration": "2 Years Manufacturer Warranty",
+        "terms": "Official brand warranty applies as per manufacturer terms."
+      },
+      "enquiry": {
+        "message": "Hello Star Marketing, I would like to enquire about Wall Lights and outdoor/indoor sconces."
+      },
+      "status": "published"
+    },
+    {
+      "id": "desk-lamp",
+      "slug": "desk-lamp",
+      "name": "Desk Lamp",
+      "category": "decorative-lighting",
+      "categoryLabel": "Decorative Lighting",
+      "tagline": "Minimalist articulated LED study and bedside desk lamps with flicker-free eye-comfort optics.",
+      "description": "Adjustable LED study and bedside table lamps with warm-to-cool brightness modes and sleek metal finishes.",
+      "detailedDescription": "Engineered for reading desks, home offices, and bedside tables, our LED desk lamps combine articulated metal arms with anti-glare diffused LED heads for flicker-free visual comfort. Touch-dimming and multi-color temperature modes let you switch seamlessly between focused study light and relaxing warm bedside glow.",
+      "manufacturer": "Philips / Wipro / Havells / Goldmedal / GM",
+      "modelNumber": "Philips Air / Spoon LED Desk Lamp · Wipro Garnet Table Lamp · Havells Study Desk LED · Goldmedal LumiDesk",
+      "specifications": {
+        "power": "5W – 12W Eye-Comfort LED",
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool Daylight",
+        "voltage": "220V – 240V AC Adapter / USB Rechargeable Variants",
+        "material": "Powder-coated metal arm with brushed brass joints & diffuser",
+        "mounting": "Weighted Freestanding Desk Base",
+        "protection": "Flicker-Free Constant-Current Driver"
+      },
+      "features": [
+        {
+          "title": "Eye-Comfort Diffused Light",
+          "detail": "Zero-flicker LED optics reduce eye strain during long reading and work sessions."
+        },
+        {
+          "title": "Flexible Articulated Arm",
+          "detail": "Adjustable head and swivel joints direct illumination accurately onto books or workspaces."
+        }
+      ],
+      "finishes": [
+        {
+          "id": "matte-black-brass",
+          "name": "Matte Black & Brass Joint",
+          "color": "#242220",
+          "image": "/images/lighting/desk-lamp.jpg"
+        }
+      ],
+      "images": {
+        "hero": "/images/lighting/desk-lamp.jpg",
+        "gallery": [
+          "/images/lighting/desk-lamp.jpg"
+        ]
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "goldmedal",
+        "gm"
+      ],
+      "warranty": {
+        "verified": true,
+        "duration": "1 – 2 Years Manufacturer Warranty",
+        "terms": "Official manufacturer warranty applies according to the chosen model."
+      },
+      "enquiry": {
+        "message": "Hello Star Marketing, I would like details and models for LED Desk Lamps."
+      },
+      "status": "published"
+    },
+    {
+      "id": "led-spot-light",
+      "slug": "led-spot-light",
+      "name": "LED Spot Light",
+      "category": "led-lighting",
+      "categoryLabel": "LED Lighting",
+      "tagline": "Tiltable ceiling and track LED spotlights for precision accent lighting in homes and retail displays.",
+      "description": "Swivel surface-mount and track LED spotlights engineered to highlight artwork, wardrobes, and retail shelves.",
+      "detailedDescription": "Built for directional accent lighting, our adjustable LED spotlights feature 350° rotation and 90° tilt angles to aim crisp light beams exactly where needed. High-CRI optical lenses bring out true material and fabric colors in living rooms, art walls, jewelry counters, and boutique showrooms.",
+      "manufacturer": "Philips / Wipro / Havells / Crompton / Orient / Goldmedal",
+      "modelNumber": "Philips Track & Spot LED · Wipro Garnet Focus Spot · Havells Accent Track · Goldmedal Swivel Spot",
+      "specifications": {
+        "power": "3W / 7W / 12W / 20W / 30W",
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool White",
+        "voltage": "160V – 270V AC, 50Hz",
+        "material": "Extruded aluminum cylinder with optical glass lens",
+        "mounting": "Surface Ceiling / Track Rail / Recessed Tilt Mount",
+        "protection": "2.5kV – 4kV Surge-Protected Isolated Driver"
+      },
+      "features": [
+        {
+          "title": "350° Swivel & 90° Tilt",
+          "detail": "Precision gimbal mechanism aims accent light cleanly onto wall art, shelves, or display zones."
+        },
+        {
+          "title": "High-CRI Beam Lens",
+          "detail": "Focused beam angle preserves natural color richness without harsh edge spill."
+        }
+      ],
+      "finishes": [
+        {
+          "id": "black-bronze",
+          "name": "Matte Black & Bronze Ring",
+          "color": "#211f1d",
+          "image": "/images/lighting/led-spot-light.jpg"
+        }
+      ],
+      "images": {
+        "hero": "/images/lighting/led-spot-light.jpg",
+        "gallery": [
+          "/images/lighting/led-spot-light.jpg"
+        ]
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm"
+      ],
+      "warranty": {
+        "verified": true,
+        "duration": "2 Years Manufacturer Warranty",
+        "terms": "Official brand warranty applies on spotlight body and LED driver."
+      },
+      "enquiry": {
+        "message": "Hello Star Marketing, I would like pricing and track/ceiling options for LED Spot Lights."
+      },
+      "status": "published"
+    },
+    {
+      "id": "cito-pro-highspeed-2-in-1-fan",
+      "slug": "cito-pro-highspeed-2-in-1-fan",
+      "status": "published",
+      "isPlaceholder": false,
+      "name": "CITO PRO Highspeed 2-In-1 Fan - Black",
+      "displayName": "CITO PRO Highspeed 2-In-1 Fan - Black",
+      "category": "fans-air",
+      "categoryLabel": "Fans & Ventilation",
+      "tagline": "Versatile 2-in-1 wall and table high-speed fan with rotary speed control and matte black finish.",
+      "description": "Crompton CITO PRO Highspeed 2-In-1 Fan engineered for both wall-mounted and tabletop placement — featuring high-RPM copper motor performance, fine-mesh safety guard, and smooth rotary speed regulator.",
+      "manufacturer": "Crompton",
+      "modelNumber": "Crompton CITO PRO Highspeed 2-In-1 Black",
+      "supportsRotation": false,
+      "supportsLightingModes": false,
+      "images": {
+        "hero": "/images/products/crompton-2in1-highspeed-fan.jpg",
+        "gallery": [
+          "/images/products/crompton-2in1-highspeed-fan.jpg"
+        ],
+        "details": [
+          "/images/products/crompton-2in1-highspeed-fan.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "matte-black-cito-pro",
+          "name": "Matte Black",
+          "color": "#1A1A1A",
+          "image": "/images/products/crompton-2in1-highspeed-fan.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "2-In-1 Wall & Table Mounting",
+          "detail": "Converts effortlessly between a compact desk fan and a space-saving wall-mounted fan."
+        },
+        {
+          "title": "High-Speed Air Delivery",
+          "detail": "Precision-balanced blades and heavy-duty motor deliver strong directional cooling."
+        }
+      ],
+      "specifications": {
+        "power": "55W High-Speed Motor",
+        "motor": "100% Copper-wound high-RPM motor with thermal overload protection",
+        "bladeSize": "230 mm / 300 mm",
+        "dimensions": null,
+        "material": "Matte black ABS body with powder-coated wire mesh guard",
+        "voltage": "220V – 240V AC, 50Hz",
+        "speed": "3-Speed rotary dial control",
+        "mounting": "2-in-1 Wall Mount & Tabletop"
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, please share details and availability for Crompton CITO PRO Highspeed 2-In-1 Fan - Black."
+      },
+      "seo": {
+        "title": "CITO PRO Highspeed 2-In-1 Fan - Black | Star Marketing",
+        "description": "Crompton CITO PRO Highspeed 2-In-1 Fan in Matte Black for wall or table use at Star Marketing, Hyderabad."
+      },
+      "brandIds": [
+        "crompton"
+      ],
+      "detailedDescription": "The Crompton CITO PRO Highspeed 2-In-1 Fan combines compact architectural styling in matte black with high-velocity airflow. Designed to sit securely on study desks, kitchen counters, or mount cleanly onto a wall via its integrated keyhole bracket, it features a smooth front rotary dial, protective close-knit wire guard, and thermal overload protection for dependable everyday operation.",
+      "featureGraphics": [
+        {
+          "id": "cito-pro-modern-design",
+          "title": "Powerful Modern Design",
+          "headline": "Powerful Cooling. Flexible Design.",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-1.jpg",
+          "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — Powerful Cooling. Flexible Design."
+        },
+        {
+          "id": "cito-pro-airflow",
+          "title": "High-Speed Airflow",
+          "headline": "Feel the Power of Every Breeze",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-2.jpg",
+          "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — Feel the Power of Every Breeze"
+        },
+        {
+          "id": "cito-pro-versatility",
+          "title": "2-in-1 Versatility",
+          "headline": "Two Ways to Bring Comfort",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-3.jpg",
+          "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — Two Ways to Bring Comfort"
+        },
+        {
+          "id": "cito-pro-spaces",
+          "title": "Comfort Across Your Spaces",
+          "headline": "One Fan. More Ways to Stay Comfortable.",
+          "mobileImage": "/images/products/cito-pro-2in1-mobile-4.jpg",
+          "alt": "CITO PRO Highspeed 2-In-1 Fan - Black — One Fan. More Ways to Stay Comfortable."
+        }
       ]
+    },
+    {
+      "id": "crompton-mini-clip-on-fan",
+      "slug": "crompton-mini-clip-on-fan",
+      "status": "published",
+      "isPlaceholder": false,
+      "name": "Crompton Mini Clip-On Portable Fan",
+      "displayName": "Crompton Mini Clip-On Portable Fan",
+      "category": "fans-air",
+      "categoryLabel": "Fans & Ventilation",
+      "tagline": "Compact white clip-on and desk personal fan with 360-degree tilt and quiet airflow.",
+      "description": "Crompton compact white clip-on portable fan designed for desks, bedsides, shelves, and personal workspaces — featuring a sturdy spring-loaded clamp base that also stands flat.",
+      "manufacturer": "Crompton",
+      "modelNumber": "Crompton Mini Clip-On Personal Fan",
+      "supportsRotation": false,
+      "supportsLightingModes": false,
+      "images": {
+        "hero": "/images/products/crompton-mini-clip-fan.jpg",
+        "gallery": [
+          "/images/products/crompton-mini-clip-fan.jpg"
+        ],
+        "details": [
+          "/images/products/crompton-mini-clip-fan.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "pure-white-clip-fan",
+          "name": "Matte White",
+          "color": "#F4F4F0",
+          "image": "/images/products/crompton-mini-clip-fan.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Dual Clip & Desk Base",
+          "detail": "Strong non-slip spring clamp grips table edges and shelves, or sits flat as a desk fan."
+        },
+        {
+          "title": "Quiet Personal Cooling",
+          "detail": "Low-noise blades and protective radial grille ideal for study tables and bedrooms."
+        }
+      ],
+      "specifications": {
+        "power": "10W – 15W Low-Power Personal Motor",
+        "motor": "Quiet low-vibration compact motor",
+        "bladeSize": "150 mm – 180 mm",
+        "dimensions": null,
+        "material": "Matte white ABS housing with radial safety grille",
+        "voltage": "USB / 220V–240V AC Adapter Compatible",
+        "speed": "Multi-speed personal airflow control",
+        "mounting": "Clip-On Clamp & Freestanding Desk"
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, please share details and availability for Crompton Mini Clip-On Portable Fan."
+      },
+      "seo": {
+        "title": "Crompton Mini Clip-On Portable Fan | Star Marketing",
+        "description": "Compact white Crompton Mini Clip-On Portable Fan for desks and personal spaces at Star Marketing, Hyderabad."
+      },
+      "brandIds": [
+        "crompton"
+      ],
+      "detailedDescription": "Built for personal comfort at study desks, workstations, baby cribs, and bedside tables, the Crompton Mini Clip-On Portable Fan pairs a clean matte white finish with a versatile dual-purpose clamp base. Its pivoting head directs focused airflow exactly where needed while the fine radial grille ensures safe everyday handling."
+    },
+    {
+      "id": "rccb",
+      "slug": "rccb",
+      "status": "published",
+      "isPlaceholder": false,
+      "name": "RCCB (Residual Current Circuit Breaker)",
+      "displayName": "RCCB (Residual Current Circuit Breaker)",
+      "category": "switchgear",
+      "categoryLabel": "Switchgear & Protection",
+      "tagline": "Earth-leakage & shock-protection DIN-rail RCCB with dedicated Test button and ON/OFF indicator.",
+      "description": "2-Pole and 4-Pole DIN-rail Residual Current Circuit Breakers (25A–63A, 30mA / 100mA / 300mA sensitivity) stocked across Havells, Anchor, Goldmedal, and V-Guard for residential and commercial electrical safety.",
+      "manufacturer": "Havells · Anchor · Goldmedal · V-Guard",
+      "modelNumber": "Havells Euro-II RCCB · Anchor Uno RCCB · Goldmedal Trio RCCB · V-Guard Safetrip RCCB",
+      "supportsRotation": false,
+      "supportsLightingModes": false,
+      "images": {
+        "hero": "/images/products/rccb.jpg",
+        "gallery": [
+          "/images/products/rccb.jpg"
+        ],
+        "details": [
+          "/images/products/rccb.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "satin-white-blue-rccb",
+          "name": "Satin White & Blue Toggle",
+          "color": "#ECE9E1",
+          "image": "/images/products/rccb.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Earth-Leakage & Shock Protection",
+          "detail": "Detects residual current imbalance and disconnects supply rapidly to help prevent electric shock."
+        },
+        {
+          "title": "Dedicated Test Button & Indicator",
+          "detail": "Front push-to-test (T) button and clear ON/OFF status window for routine safety checks."
+        }
+      ],
+      "specifications": {
+        "power": null,
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": "Flame-retardant modular thermoset housing",
+        "voltage": "240V / 415V AC, 50Hz",
+        "speed": null,
+        "currentRating": "25A – 63A (2P & 4P) · 30mA / 100mA / 300mA",
+        "mounting": "35mm DIN-rail distribution board",
+        "protection": "Residual Current / Earth-Leakage Trip"
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, please share RCCB (2-Pole / 4-Pole, 30mA / 100mA) availability and brand options."
+      },
+      "seo": {
+        "title": "RCCB (Residual Current Circuit Breaker) | Star Marketing",
+        "description": "2-Pole and 4-Pole DIN-rail Residual Current Circuit Breakers (25A–63A, 30mA / 100mA / 300mA sensitivity) stocked across Havells, Anchor, Goldmedal, and V-Guard."
+      },
+      "brandIds": [
+        "havells",
+        "anchor",
+        "goldmedal",
+        "gm",
+        "penta",
+        "luminous",
+        "v-guard"
+      ],
+      "detailedDescription": "Residual Current Circuit Breakers (RCCB) monitor current balance between phase and neutral conductors to trip quickly on earth-leakage faults. Stocked in 2-Pole and 4-Pole DIN-rail configurations with a front Test (T) button and clear ON/OFF indicator window."
+    },
+    {
+      "id": "led-downlight",
+      "slug": "led-downlight",
+      "status": "published",
+      "isPlaceholder": false,
+      "name": "LED Downlight",
+      "displayName": "LED Downlight",
+      "category": "led-lighting",
+      "categoryLabel": "LED Lighting",
+      "tagline": "Recessed round LED downlight with glare-free diffuser, ribbed thermal body, and spring-clip mounting.",
+      "description": "Recessed round LED downlights in 6W–24W options with Warm White (3000K), Neutral White (4000K), and Cool Daylight (6500K) from Philips, Wipro, Havells, Crompton, and Orient.",
+      "manufacturer": "Philips · Wipro · Havells · Crompton · Orient",
+      "modelNumber": "Philips Astra / DuraLite · Wipro Garnet Deep · Havells Trim / Deep · Crompton Star Lord",
+      "supportsRotation": false,
+      "supportsLightingModes": true,
+      "images": {
+        "hero": "/images/products/led-downlight.jpg",
+        "gallery": [
+          "/images/products/led-downlight.jpg"
+        ],
+        "details": [
+          "/images/products/led-downlight.jpg"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "white-warm-downlight",
+          "name": "Matte White Trim · Warm / Neutral / Cool",
+          "color": "#F5F3EE",
+          "image": "/images/products/led-downlight.jpg",
+          "available": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Deep-Recessed Anti-Glare Diffuser",
+          "detail": "Soft, even illumination designed for false ceilings in homes, corridors, and offices."
+        },
+        {
+          "title": "Thermal Heat-Sink & Spring Clips",
+          "detail": "Ribbed heat-dissipation housing with insulated spring clips for secure ceiling installation."
+        }
+      ],
+      "specifications": {
+        "power": "6W – 24W Options",
+        "motor": null,
+        "bladeSize": null,
+        "dimensions": null,
+        "material": "Polycarbonate / Die-cast thermal body with frosted diffuser",
+        "voltage": "220V–240V AC, 50Hz",
+        "speed": null,
+        "colorTemp": "3000K Warm / 4000K Neutral / 6500K Cool",
+        "mounting": "Recessed False Ceiling (Spring Clip)",
+        "protection": "Surge Protection (Driver)"
+      },
+      "warranty": {
+        "duration": null,
+        "terms": null,
+        "verified": false
+      },
+      "enquiry": {
+        "enabled": true,
+        "whatsappNumber": null,
+        "message": "Hello Star Marketing, please share LED Downlight wattage, cutout size, and brand options."
+      },
+      "seo": {
+        "title": "LED Downlight | Star Marketing",
+        "description": "Recessed round LED downlights with glare-free diffuser and spring-clip mounting from Philips, Wipro, Havells, Crompton, and Orient."
+      },
+      "brandIds": [
+        "philips",
+        "wipro",
+        "havells",
+        "crompton",
+        "orient",
+        "goldmedal",
+        "gm",
+        "anchor"
+      ],
+      "detailedDescription": "Recessed LED downlights provide clean, comfortable ceiling illumination for living rooms, bedrooms, hallways, and commercial interiors. Available across multiple wattages, cutout sizes, and colour temperatures with reliable spring-clip mounting."
     }
   ]
 }

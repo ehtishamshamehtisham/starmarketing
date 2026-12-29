@@ -27,6 +27,14 @@ function buildCoreEntities(baseUrl, siteConfig, reviewsData) {
         }))
       : null;
 
+  const reviewCount = verifiedReviews ? verifiedReviews.length : 0;
+  const avgRating =
+    reviewCount > 0
+      ? (
+          reviewsData.reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviewCount
+        ).toFixed(1)
+      : null;
+
   return [
     {
       "@type": ["LocalBusiness", "Store"],
@@ -38,6 +46,7 @@ function buildCoreEntities(baseUrl, siteConfig, reviewsData) {
       description: siteConfig.business?.description || siteConfig.brand?.subline,
       telephone: siteConfig.contact?.phone,
       email: siteConfig.contact?.email,
+      priceRange: "$$",
       founder: {
         "@type": "Person",
         name: "M.A. Quader Siddiqui"
@@ -50,12 +59,30 @@ function buildCoreEntities(baseUrl, siteConfig, reviewsData) {
         postalCode: "500001",
         addressCountry: "IN"
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 17.3826,
+        longitude: 78.4774
+      },
+      hasMap: siteConfig.contact?.googleMapsLink || undefined,
       areaServed: [
         { "@type": "City", name: "Hyderabad" },
+        { "@type": "City", name: "Secunderabad" },
         { "@type": "State", name: "Telangana" }
       ],
       sameAs,
-      ...(verifiedReviews && verifiedReviews.length ? { review: verifiedReviews } : {})
+      ...(verifiedReviews && verifiedReviews.length
+        ? {
+            review: verifiedReviews,
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: avgRating,
+              bestRating: "5",
+              worstRating: "1",
+              reviewCount
+            }
+          }
+        : {})
     },
     {
       "@type": "WebSite",
@@ -132,7 +159,11 @@ export function getRouteSeo({
             url: canonical,
             name: "Star Marketing Hyderabad — Ceiling Fans, Lighting, Switches & Home Appliances",
             isPartOf: { "@id": `${baseUrl}/#website` },
-            about: { "@id": `${baseUrl}/#localbusiness` }
+            about: { "@id": `${baseUrl}/#localbusiness` },
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["h1", ".philosophy-card__heading", ".why-choose-heading"]
+            }
           },
           buildFaqNode(faqs)
         ]
@@ -502,6 +533,42 @@ export function getRouteSeo({
     };
   }
 
+  if (clean === "/faq") {
+    const homeFaqs = getHomeFaqs(siteConfig);
+    return {
+      title: "Frequently Asked Questions | Star Marketing Hyderabad",
+      description:
+        "Answers about genuine electrical brands, manufacturer warranties, bulk orders, delivery, and showroom enquiries at Star Marketing, Troop Bazaar, Koti, Hyderabad.",
+      canonical,
+      ogImage: defaultImage,
+      ogType: "website",
+      noindex: false,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          ...coreEntities,
+          buildBreadcrumbNode(baseUrl, [
+            { name: "Home", path: "/" },
+            { name: "FAQ", path: "/faq" }
+          ]),
+          buildFaqNode(homeFaqs)
+        ]
+      }
+    };
+  }
+
+  if (clean === "/login" || clean === "/signup" || clean === "/account") {
+    return {
+      title: "Customer Account | Star Marketing Hyderabad",
+      description: "Manage your Star Marketing account, saved products, and showroom enquiries.",
+      canonical,
+      ogImage: defaultImage,
+      ogType: "website",
+      noindex: true,
+      jsonLd: null
+    };
+  }
+
   if (clean === "/admin") {
     return {
       title: "Admin Control Panel | Star Marketing",
@@ -517,7 +584,7 @@ export function getRouteSeo({
   if (clean === "/privacy-policy") {
     return {
       title: "Privacy Policy | Star Marketing Hyderabad",
-      description: "Privacy notice for Star Marketing digital showcase and customer enquiries.",
+      description: "Privacy notice and DPDP Act compliance details for Star Marketing Hyderabad.",
       canonical,
       ogImage: defaultImage,
       ogType: "website",
@@ -529,6 +596,48 @@ export function getRouteSeo({
           buildBreadcrumbNode(baseUrl, [
             { name: "Home", path: "/" },
             { name: "Privacy Policy", path: "/privacy-policy" }
+          ])
+        ]
+      }
+    };
+  }
+
+  if (clean === "/terms-and-conditions") {
+    return {
+      title: "Terms & Conditions | Star Marketing Hyderabad",
+      description: "Terms and conditions for Star Marketing electrical showcase and showroom enquiries in Hyderabad.",
+      canonical,
+      ogImage: defaultImage,
+      ogType: "website",
+      noindex: false,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          ...coreEntities,
+          buildBreadcrumbNode(baseUrl, [
+            { name: "Home", path: "/" },
+            { name: "Terms & Conditions", path: "/terms-and-conditions" }
+          ])
+        ]
+      }
+    };
+  }
+
+  if (clean === "/refund-cancellation") {
+    return {
+      title: "Refund & Cancellation Policy | Star Marketing Hyderabad",
+      description: "Refund, return, exchange, and cancellation policy for Star Marketing Hyderabad.",
+      canonical,
+      ogImage: defaultImage,
+      ogType: "website",
+      noindex: false,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          ...coreEntities,
+          buildBreadcrumbNode(baseUrl, [
+            { name: "Home", path: "/" },
+            { name: "Refund & Cancellation Policy", path: "/refund-cancellation" }
           ])
         ]
       }
