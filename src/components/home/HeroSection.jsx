@@ -213,7 +213,7 @@ export default function HeroSection() {
                 ? slide.mobileVideo
                 : slide.video || slide.mobileVideo;
 
-            if (videoSrc && !reducedMotion) {
+            if (videoSrc && !reducedMotion && idx === safeIndex) {
               return (
                 <div
                   key={slide.id}
@@ -234,19 +234,17 @@ export default function HeroSection() {
                       "--hero-desktop-pos": slide.objectPosition || "center center",
                       "--hero-mobile-pos": slide.mobileObjectPosition || slide.objectPosition || "center center"
                     }}
-                    autoPlay={idx === safeIndex}
+                    autoPlay
                     muted
                     playsInline
-                    preload={
-                      idx === safeIndex || idx === (safeIndex + 1) % heroSlides.length
-                        ? "auto"
-                        : "none"
-                    }
+                    preload="metadata"
                     onEnded={() => {
                       if (idx === safeIndex) handleNext();
                     }}
                     aria-label={slide.alt || slide.title}
-                  />
+                  >
+                    <track kind="captions" />
+                  </video>
                 </div>
               );
             }

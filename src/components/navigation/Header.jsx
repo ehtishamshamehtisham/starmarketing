@@ -198,7 +198,7 @@ export default function Header() {
           <div className="header-actions">
             <NavbarSearch isIvoryBar={isIvoryBar} />
 
-            <span className="header-india-flag" title="Star Marketing · India" aria-label="India">
+            <span className="header-india-flag" title="Star Marketing · India" role="img" aria-label="India">
               <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
                 <rect width="24" height="5.33" y="0" fill="#FF9933" />
                 <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />

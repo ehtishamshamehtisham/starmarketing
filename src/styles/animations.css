@@ -160,8 +160,8 @@
 
 @keyframes pageFadeIn {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    opacity: 0.99;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;

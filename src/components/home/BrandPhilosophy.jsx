@@ -55,13 +55,15 @@ export default function BrandPhilosophy() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               className="cover-img"
               aria-label={philosophy.mediaAlt || "Star Marketing showroom feature video"}
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
-            />
+            >
+              <track kind="captions" />
+            </video>
           </div>
         ) : (
           <ParallaxImage

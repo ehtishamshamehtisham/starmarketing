@@ -30,7 +30,7 @@ function ReviewCard({ item }) {
   return (
     <article className="review-card">
       <div className="review-card__top">
-        <div className="review-card__stars" aria-label={`${item.rating} out of 5 stars`}>
+        <div className="review-card__stars" role="img" aria-label={`${item.rating} out of 5 stars`}>
           {Array.from({ length: item.rating }).map((_, idx) => (
             <svg key={idx} viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
               <path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52 4.9 17.2l.97-5.68L1.75 7.5l5.7-.83L10 1.5z" />

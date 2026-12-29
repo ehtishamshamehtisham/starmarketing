@@ -35,7 +35,7 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <aside className="cookie-consent-banner" role="dialog" aria-label="Cookie & Privacy Notice">
+    <div className="cookie-consent-banner" role="dialog" aria-modal="false" aria-label="Cookie & Privacy Notice">
       <div className="cookie-consent-banner__body">
         <p className="cookie-consent-banner__text">
           We use essential browser storage to remember your wishlist, recently viewed products, and
@@ -61,6 +61,6 @@ export default function CookieConsent() {
           </button>
         </div>
       </div>
-    </aside>
+    </div>
   );
 }

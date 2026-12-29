@@ -197,7 +197,11 @@ export default function FeaturedProducts() {
                   ) : null}
 
                   <div className="featured-product-card__actions">
-                    <Link to={`/products/${product.slug}`} className="featured-product-view-btn">
+                    <Link
+                      to={`/products/${product.slug}`}
+                      className="featured-product-view-btn"
+                      aria-label={`View details for ${product.name}`}
+                    >
                       View Details ↗
                     </Link>
                   </div>
