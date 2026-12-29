@@ -42,7 +42,15 @@ const routes = [
 ];
 
 const template = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
-const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
+let ssrEntryPath = path.join(ssrDir, "entry-server.js");
+if (!fs.existsSync(ssrEntryPath)) {
+  const assetsDir = path.join(ssrDir, "assets");
+  const candidate = fs.existsSync(assetsDir)
+    ? fs.readdirSync(assetsDir).find((f) => /^entry-server.*\.js$/.test(f))
+    : null;
+  if (candidate) ssrEntryPath = path.join(assetsDir, candidate);
+}
+const { render } = await import(pathToFileURL(ssrEntryPath).href);
 
 const escapeAttr = (value) => String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const escapeText = (value) => String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
