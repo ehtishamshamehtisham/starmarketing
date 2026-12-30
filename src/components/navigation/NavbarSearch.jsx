@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSiteContent } from "../../context/SiteContentContext";
+import { scoreFuzzyMatch } from "../../utils/fuzzySearch";
 import BrandLogoItem from "../brands/BrandLogoItem";
 
 const QUICK_TERMS = [
@@ -90,18 +91,35 @@ export default function NavbarSearch({ isIvoryBar }) {
     if (!trimmed) return { products: [], brands: [] };
 
     const matchedProducts = products
-      .filter((p) => {
-        const hay = `${p.name} ${p.categoryLabel} ${p.tagline} ${p.description} ${p.manufacturer} ${p.modelNumber || ""}`.toLowerCase();
-        return hay.includes(trimmed);
-      })
-      .slice(0, 8);
+      .map((p) => ({
+        item: p,
+        score: scoreFuzzyMatch(trimmed, [
+          p.name,
+          p.categoryLabel,
+          p.tagline,
+          p.description,
+          p.manufacturer,
+          p.modelNumber || ""
+        ])
+      }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((entry) => entry.item);
 
     const matchedBrands = brands
-      .filter((b) => {
-        const hay = `${b.name} ${b.summary || ""} ${(b.categories || []).join(" ")}`.toLowerCase();
-        return hay.includes(trimmed);
-      })
-      .slice(0, 5);
+      .map((b) => ({
+        item: b,
+        score: scoreFuzzyMatch(trimmed, [
+          b.name,
+          b.summary || "",
+          (b.categories || []).join(" ")
+        ])
+      }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5)
+      .map((entry) => entry.item);
 
     return { products: matchedProducts, brands: matchedBrands };
   }, [trimmed, products, brands]);

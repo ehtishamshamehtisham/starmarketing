@@ -19,6 +19,9 @@ export default function BrandLogoItem({ brand, className = "", clickable = true 
             src={brand.logo}
             alt={`${brand.name} official logo`}
             className={logoClasses}
+            width="160"
+            height="48"
+            loading="lazy"
           />
         ) : (
           <div className="brand-showcase-item__placeholder" aria-label={`${brand.name} temporary logo placeholder`}>

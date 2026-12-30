@@ -208,7 +208,7 @@ export default function HeroSection() {
                 ? slide.mobileVideo
                 : slide.video || slide.mobileVideo;
 
-            if (videoSrc && !reducedMotion) {
+            if (videoSrc && !reducedMotion && (idx === safeIndex || idx === prevIndex)) {
               return (
                 <div
                   key={slide.id}

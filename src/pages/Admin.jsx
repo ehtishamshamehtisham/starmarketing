@@ -11,6 +11,7 @@ import { sanitizeGoogleMapsUrl, sanitizeSafeUrl } from "../utils/urlSecurity";
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", hint: "Start here · All pages" },
   { id: "enquiries", label: "Messages", hint: "Customer enquiries" },
+  { id: "users", label: "Users & Logins", hint: "Registered accounts" },
   { id: "landing", label: "Home Page", hint: "Hero, Video, Gallery, Profile" },
   { id: "brands", label: "Our Brands", hint: "Logos, descriptions & points" },
   { id: "products", label: "Products", hint: "Catalog, photos & brand links" },
@@ -21,7 +22,7 @@ const NAV_ITEMS = [
 ];
 
 const HOME_SUBSECTIONS = [
-  { id: "hero", label: "1. Top Hero Banner", desc: "Big sliding photos at the top of Home" },
+  { id: "hero", label: "1. Top Hero Banner", desc: "Big sliding videos & photos at the top of Home" },
   { id: "philosophy", label: "2. Story Photo / Video", desc: "Middle showcase (switch to video later)" },
   { id: "gallery", label: "3. Home Photo Strip", desc: "4 gallery highlights on Home" },
   { id: "profile", label: "4. Owner Profile Card", desc: "Founder photo & intro on Home" },
@@ -296,6 +297,20 @@ function VisualMediaPicker({
 function OverviewTab({ content, onNavigate }) {
   const enquiries = content.enquiries || [];
   const unreadEnquiries = enquiries.filter((e) => e.status === "unread").length;
+  let savedUsersCount = 0;
+  let loggedInName = "";
+  if (typeof window !== "undefined") {
+    try {
+      const rawU = window.localStorage.getItem("starmarketing_users_v1");
+      const parsedU = rawU ? JSON.parse(rawU) : [];
+      savedUsersCount = Array.isArray(parsedU) ? parsedU.length : 0;
+      const rawS = window.localStorage.getItem("starmarketing_session_v1");
+      const parsedS = rawS ? JSON.parse(rawS) : null;
+      loggedInName = parsedS?.name || parsedS?.email || "";
+    } catch {
+      // Ignore storage error
+    }
+  }
 
   const cards = [
     {
@@ -307,6 +322,15 @@ function OverviewTab({ content, onNavigate }) {
           ? `${unreadEnquiries} New Message${unreadEnquiries > 1 ? "s" : ""} · ${enquiries.length} Total`
           : `${enquiries.length} Total Enquiries`,
       desc: "View every enquiry sent from the Contact form, see new message alerts, and reply via WhatsApp, call, or email.",
+    },
+    {
+      tab: "users",
+      title: "Users & Login Accounts",
+      liveTo: "/login",
+      count: loggedInName
+        ? `Signed in: ${loggedInName} · ${savedUsersCount} Registered`
+        : `${savedUsersCount} Registered Account${savedUsersCount === 1 ? "" : "s"}`,
+      desc: "View customer Sign Up & Login details (name, phone, email, buyer type, city) and active session status.",
     },
     {
       tab: "landing",
@@ -513,7 +537,9 @@ function LandingAdminTab({ content, updateSection }) {
             </div>
 
             <div className="admin-thumb-strip">
-              {slides.map((slide, idx) => (
+              {slides.map((slide, idx) => {
+                const hasVideo = Boolean(slide.video || slide.mobileVideo);
+                return (
                 <div
                   key={slide.id || idx}
                   className={`admin-thumb-card ${safeIdx === idx ? "active" : ""}`}
@@ -523,9 +549,9 @@ function LandingAdminTab({ content, updateSection }) {
                     className="admin-thumb-click"
                     onClick={() => setSelectedSlide(idx)}
                   >
-                    <img src={slide.image} alt={slide.title} className="admin-thumb-img" />
+                    <img src={slide.image} alt={slide.label || slide.title || "Hero slide"} className="admin-thumb-img" />
                     <span className="admin-thumb-label">
-                      Slide {idx + 1}: {slide.title || "Untitled"}
+                      Slide {idx + 1} · {hasVideo ? "Video" : "Image"}: {slide.label || slide.title || "Untitled"}
                     </span>
                   </button>
                   <div className="admin-thumb-order">
@@ -549,20 +575,41 @@ function LandingAdminTab({ content, updateSection }) {
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {activeSlide ? (
               <div className="admin-preview-split">
                 <div className="admin-live-hero-preview">
-                  <img
-                    src={activeSlide.image}
-                    alt={activeSlide.alt || activeSlide.title}
-                    style={{ objectPosition: activeSlide.objectPosition || "center center" }}
-                  />
+                  {activeSlide.video || activeSlide.mobileVideo ? (
+                    <video
+                      key={activeSlide.video || activeSlide.mobileVideo}
+                      src={activeSlide.video || activeSlide.mobileVideo}
+                      poster={activeSlide.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        objectPosition: activeSlide.objectPosition || "center center"
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={activeSlide.image}
+                      alt={activeSlide.alt || activeSlide.title}
+                      style={{ objectPosition: activeSlide.objectPosition || "center center" }}
+                    />
+                  )}
                   <div className="admin-live-hero-overlay">
-                    <span className="admin-preview-badge">Live Preview · Slide {safeIdx + 1}</span>
-                    <h3>{activeSlide.title}</h3>
+                    <span className="admin-preview-badge">
+                      Live Preview · Slide {safeIdx + 1} ({activeSlide.video || activeSlide.mobileVideo ? "Video" : "Image"})
+                    </span>
+                    <h3>{activeSlide.label || activeSlide.title}</h3>
                     <p>{activeSlide.description}</p>
                   </div>
                 </div>
@@ -587,6 +634,22 @@ function LandingAdminTab({ content, updateSection }) {
                     value={activeSlide.image}
                     onChange={(v) => updateSlide(safeIdx, { image: v })}
                     mediaType="image"
+                    compact
+                  />
+                  <VisualMediaPicker
+                    label="Desktop Hero Video (MP4 / WebM, Optional)"
+                    help="Plays as the hero slide video on desktop screens."
+                    value={activeSlide.video || ""}
+                    onChange={(v) => updateSlide(safeIdx, { video: v })}
+                    mediaType="video"
+                    compact
+                  />
+                  <VisualMediaPicker
+                    label="Mobile Hero Video (MP4 / WebM, Optional)"
+                    help="Plays on mobile screens; leave empty to use desktop video or poster."
+                    value={activeSlide.mobileVideo || ""}
+                    onChange={(v) => updateSlide(safeIdx, { mobileVideo: v })}
+                    mediaType="video"
                     compact
                   />
                   <details className="admin-advanced">
@@ -2161,11 +2224,187 @@ function EnquiriesAdminTab({ content, updateSection }) {
   );
 }
 
+function UsersAdminTab() {
+  const [users, setUsers] = useState([]);
+  const [activeSession, setActiveSession] = useState(null);
+
+  const loadUsers = () => {
+    if (typeof window === "undefined") return;
+    try {
+      const rawUsers = window.localStorage.getItem("starmarketing_users_v1");
+      const parsedUsers = rawUsers ? JSON.parse(rawUsers) : [];
+      setUsers(Array.isArray(parsedUsers) ? parsedUsers : []);
+      const rawSession = window.localStorage.getItem("starmarketing_session_v1");
+      setActiveSession(rawSession ? JSON.parse(rawSession) : null);
+    } catch {
+      setUsers([]);
+      setActiveSession(null);
+    }
+  };
+
+  useEffect(() => {
+    loadUsers();
+  }, []);
+
+  const removeUser = (userId) => {
+    const next = users.filter((u) => u.id !== userId);
+    setUsers(next);
+    try {
+      window.localStorage.setItem("starmarketing_users_v1", JSON.stringify(next));
+    } catch {
+      // Ignore storage error
+    }
+  };
+
+  return (
+    <section className="admin-card">
+      <SectionTop
+        title="Users & Login Accounts"
+        subtitle="Registered customer accounts from Login / Sign Up in this browser. Connect an API backend in production to sync accounts across all devices."
+        liveTo="/login"
+        liveLabel="Open Login Page"
+        action={
+          <button type="button" className="admin-btn admin-btn-secondary" onClick={loadUsers}>
+            Refresh List
+          </button>
+        }
+      />
+
+      {activeSession ? (
+        <div className="admin-subcard" style={{ marginBottom: "16px" }}>
+          <div className="admin-step-title">Currently Signed In</div>
+          <p className="admin-help" style={{ margin: 0 }}>
+            <strong>{activeSession.name || "User"}</strong> · {activeSession.phone || "No phone"} ·{" "}
+            {activeSession.email || "No email"} ({activeSession.buyerType || "Homeowner"}
+            {activeSession.city ? ` · ${activeSession.city}` : ""})
+          </p>
+        </div>
+      ) : null}
+
+      {users.length === 0 ? (
+        <div className="admin-empty-box">
+          <p>No registered user accounts stored in this browser yet.</p>
+        </div>
+      ) : (
+        <div className="admin-enquiry-list">
+          {users.map((u) => (
+            <div key={u.id} className="admin-enquiry-card">
+              <div className="admin-enquiry-top">
+                <div>
+                  <span className="admin-status-pill is-read">
+                    {u.buyerType || "Customer"}
+                  </span>
+                  <strong className="admin-enquiry-name">{u.name || "Unnamed User"}</strong>
+                  <span className="admin-enquiry-date">
+                    {u.createdAt ? new Date(u.createdAt).toLocaleString() : ""}
+                  </span>
+                </div>
+              </div>
+              <div className="admin-enquiry-meta">
+                {u.phone ? <span>Phone: {u.phone}</span> : null}
+                {u.email ? <span>Email: {u.email}</span> : null}
+                {u.city ? <span>City: {u.city}</span> : null}
+              </div>
+              <div className="admin-enquiry-actions">
+                <button
+                  type="button"
+                  className="admin-btn admin-btn-danger admin-btn-sm"
+                  onClick={() => removeUser(u.id)}
+                >
+                  Remove Account
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function Admin() {
   const { content, storageWarning, updateSection, resetAllContent, importContent } =
     useSiteContent();
   const [activeTab, setActiveTab] = useState("overview");
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.sessionStorage.getItem("starmarketing_admin_unlocked") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [passInput, setPassInput] = useState("");
+  const [passError, setPassError] = useState("");
   const unreadEnquiries = (content.enquiries || []).filter((e) => e.status === "unread").length;
+
+  const handleUnlock = (e) => {
+    e.preventDefault();
+    if (passInput.trim() === "sham") {
+      setIsUnlocked(true);
+      setPassError("");
+      setPassInput("");
+      try {
+        window.sessionStorage.setItem("starmarketing_admin_unlocked", "1");
+      } catch {
+        // Ignore storage error
+      }
+    } else {
+      setPassError("Incorrect password. Please try again.");
+    }
+  };
+
+  const handleLock = () => {
+    setIsUnlocked(false);
+    try {
+      window.sessionStorage.removeItem("starmarketing_admin_unlocked");
+    } catch {
+      // Ignore storage error
+    }
+  };
+
+  if (!isUnlocked) {
+    return (
+      <div className="admin-page">
+        <div className="container admin-container" style={{ maxWidth: "460px", paddingTop: "80px", paddingBottom: "80px" }}>
+          <section className="admin-card">
+            <span className="section-label">STAR MARKETING ADMIN</span>
+            <h1 className="admin-title" style={{ fontSize: "28px", marginBottom: "8px" }}>
+              Enter Admin Password
+            </h1>
+            <p className="admin-help" style={{ marginBottom: "18px" }}>
+              This dashboard is protected. Enter your password to continue.
+            </p>
+            <form onSubmit={handleUnlock} className="admin-stack-sm">
+              <div className="admin-field">
+                <label className="admin-label" htmlFor="admin-pass-input">Password</label>
+                <input
+                  id="admin-pass-input"
+                  type="password"
+                  className="admin-input"
+                  value={passInput}
+                  onChange={(e) => setPassInput(e.target.value)}
+                  placeholder="Enter password"
+                  autoFocus
+                />
+              </div>
+              {passError ? (
+                <p style={{ color: "#b91c1c", fontSize: "13px", margin: 0 }}>{passError}</p>
+              ) : null}
+              <div style={{ display: "flex", gap: "10px", marginTop: "6px" }}>
+                <button type="submit" className="admin-btn admin-btn-primary">
+                  Unlock Admin
+                </button>
+                <Link to="/" className="admin-btn admin-btn-secondary">
+                  Back to Home
+                </Link>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="admin-page">
@@ -2189,6 +2428,13 @@ export default function Admin() {
                 New Messages ({unreadEnquiries})
               </button>
             ) : null}
+            <button
+              type="button"
+              className="admin-btn admin-btn-secondary"
+              onClick={handleLock}
+            >
+              Lock Admin
+            </button>
             <Link to="/" className="admin-btn admin-btn-primary">
               Open Live Website ↗
             </Link>
@@ -2260,6 +2506,7 @@ export default function Admin() {
             {activeTab === "contact" && (
               <ContactAdminTab content={content} updateSection={updateSection} />
             )}
+            {activeTab === "users" && <UsersAdminTab />}
             {activeTab === "backup" && (
               <BackupAdminTab
                 content={content}

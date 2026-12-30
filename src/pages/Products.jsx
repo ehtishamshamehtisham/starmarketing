@@ -9,6 +9,7 @@ import FinalCTA from "../components/home/FinalCTA";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { getBrandIdsForProduct } from "../utils/brandCatalog";
+import { scoreFuzzyMatch } from "../utils/fuzzySearch";
 import { useSiteContent } from "../context/SiteContentContext";
 import { useUserEngagement } from "../context/UserEngagementContext";
 
@@ -74,17 +75,27 @@ export default function Products() {
     product.manufacturer?.toLowerCase() === brand.name.toLowerCase() ||
     getBrandIdsForProduct(product).includes(brand.id);
 
-  const filteredProducts = publishedProducts.filter((p) => {
-    const matchesCategory = activeCategory === "all" || p.category === activeCategory;
-    const matchesQuery =
-      !urlQuery ||
-      `${p.name} ${p.categoryLabel} ${p.tagline} ${p.description} ${p.manufacturer}`
-        .toLowerCase()
-        .includes(urlQuery.toLowerCase());
-    const matchesLiked = !onlyLiked || isLiked(p.id);
-    const matchesBest = !onlyBest || BEST_SELLER_IDS.has(p.id);
-    return matchesCategory && matchesQuery && matchesLiked && matchesBest && productMatchesBrand(p, activeBrand);
-  });
+  const filteredProducts = publishedProducts
+    .map((p) => {
+      const matchesCategory = activeCategory === "all" || p.category === activeCategory;
+      const queryScore = urlQuery
+        ? scoreFuzzyMatch(urlQuery, [
+            p.name,
+            p.categoryLabel,
+            p.tagline,
+            p.description,
+            p.manufacturer,
+            p.modelNumber || ""
+          ])
+        : 1;
+      const matchesLiked = !onlyLiked || isLiked(p.id);
+      const matchesBest = !onlyBest || BEST_SELLER_IDS.has(p.id);
+      const ok = matchesCategory && queryScore > 0 && matchesLiked && matchesBest && productMatchesBrand(p, activeBrand);
+      return ok ? { product: p, queryScore } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (urlQuery ? b.queryScore - a.queryScore : 0))
+    .map((entry) => entry.product);
 
   useScrollAnimation(pageRef, (gsapInstance) => {
     const introTl = gsapInstance.timeline({ defaults: { ease: "power2.out" } });

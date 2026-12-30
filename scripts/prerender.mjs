@@ -189,6 +189,26 @@ Sitemap: ${baseUrl}/sitemap.xml
 `;
 fs.writeFileSync(path.join(distDir, "robots.txt"), robots, "utf8");
 
+// Generate noindex SPA shell pages for client-only routes so direct visits/refreshes don't 404 on static hosting
+const appShellRoutes = [
+  { route: "/admin", title: "Admin — Star Marketing" },
+  { route: "/login", title: "Login — Star Marketing" },
+  { route: "/signup", title: "Sign Up — Star Marketing" },
+  { route: "/account", title: "Account — Star Marketing" }
+];
+
+for (const { route, title } of appShellRoutes) {
+  let shellHtml = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeText(title)}</title>`);
+  shellHtml = shellHtml.replace(
+    "<!--app-head-->",
+    `<meta name="robots" content="noindex, nofollow" />\n    <link rel="canonical" href="${escapeAttr(`${baseUrl}${route}`)}" />`
+  );
+  shellHtml = shellHtml.replace("<!--app-html-->", "");
+  const outPath = path.join(distDir, route.slice(1), "index.html");
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, shellHtml, "utf8");
+}
+
 // Clean up temporary SSR directory
 fs.rmSync(ssrDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 250 });
 
