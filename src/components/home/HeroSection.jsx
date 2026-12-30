@@ -167,12 +167,14 @@ export default function HeroSection() {
         : currentSlide.video || currentSlide.mobileVideo)
   );
 
-  // Sync video playback: restart active video from 0 and pause inactive videos
+  // Sync video playback: restart active video from 0 (when ready) and pause inactive videos
   useEffect(() => {
     videoRefs.current.forEach((vid, idx) => {
       if (!vid) return;
       if (idx === safeIndex && !reducedMotion) {
-        vid.currentTime = 0;
+        if (vid.readyState >= 1 && vid.currentTime > 0.1) {
+          vid.currentTime = 0;
+        }
         const p = vid.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
       } else {
@@ -208,7 +210,8 @@ export default function HeroSection() {
                 ? slide.mobileVideo
                 : slide.video || slide.mobileVideo;
 
-            if (videoSrc && !reducedMotion && (idx === safeIndex || idx === prevIndex)) {
+            const nextIndex = (safeIndex + 1) % heroSlides.length;
+            if (videoSrc && !reducedMotion && (idx === safeIndex || idx === prevIndex || idx === nextIndex)) {
               return (
                 <div
                   key={slide.id}
@@ -232,7 +235,7 @@ export default function HeroSection() {
                     autoPlay={idx === safeIndex}
                     muted
                     playsInline
-                    preload={idx === safeIndex ? "auto" : "none"}
+                    preload={idx === safeIndex ? "auto" : idx === nextIndex ? "metadata" : "none"}
                     onEnded={() => {
                       if (idx === safeIndex) handleNext();
                     }}
