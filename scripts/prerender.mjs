@@ -35,6 +35,7 @@ const routes = [
   "/about",
   "/gallery",
   "/contact",
+  "/project",
   "/faq",
   "/privacy-policy",
   "/terms-and-conditions",

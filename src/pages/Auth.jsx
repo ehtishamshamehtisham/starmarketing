@@ -10,6 +10,22 @@ export default function Auth({ initialMode = "login" }) {
   const [mode, setMode] = useState(isSignupRoute ? "signup" : "login");
 
   const { user, registerAccount, loginAccount } = useUserEngagement();
+  const searchParams = new URLSearchParams(location.search);
+  const needsLoginForProject = searchParams.get("reason") === "project";
+
+  const getPostAuthDestination = () => {
+    try {
+      const raw = window.sessionStorage.getItem("starmarketing_pending_project_item_v1");
+      if (raw) {
+        const pending = JSON.parse(raw);
+        if (pending?.returnTo) return pending.returnTo;
+        return "/project";
+      }
+    } catch {
+      // Ignore storage error
+    }
+    return "/account";
+  };
 
   const [loginForm, setLoginForm] = useState({ identifier: "", password: "" });
   const [signupForm, setSignupForm] = useState({
@@ -44,7 +60,7 @@ export default function Auth({ initialMode = "login" }) {
       setError(res.error);
       return;
     }
-    navigate("/account", { replace: true });
+    navigate(getPostAuthDestination(), { replace: true });
   };
 
   const handleSignupSubmit = async (e) => {
@@ -64,7 +80,7 @@ export default function Auth({ initialMode = "login" }) {
       setError(res.error);
       return;
     }
-    navigate("/account", { replace: true });
+    navigate(getPostAuthDestination(), { replace: true });
   };
 
   if (user) {
@@ -93,6 +109,22 @@ export default function Auth({ initialMode = "login" }) {
 
         <div className="auth-clean-center">
           <div className="auth-card auth-card--clean">
+            {needsLoginForProject ? (
+              <div
+                role="status"
+                style={{
+                  marginBottom: "16px",
+                  padding: "12px 14px",
+                  border: "1px solid #a88a55",
+                  backgroundColor: "#faf6ee",
+                  color: "#4a3515",
+                  fontSize: "13.5px"
+                }}
+              >
+                Please log in or create an account first — your selected product will be added to
+                your Project Builder automatically right after signing in.
+              </div>
+            ) : null}
             {user ? (
               <div className="auth-profile">
                 <h1 className="auth-clean-title">Welcome, {user.name}</h1>
@@ -238,6 +270,28 @@ export default function Auth({ initialMode = "login" }) {
                     <button type="submit" className="auth-clean-primary-btn auth-submit-btn">
                       Login
                     </button>
+                    <p style={{ margin: "14px 0 0", textAlign: "center", fontSize: "13.5px", color: "#555555" }}>
+                      New user?{" "}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode("signup");
+                          setError("");
+                          setStatusMsg("");
+                        }}
+                        style={{
+                          background: "none",
+                          border: 0,
+                          padding: 0,
+                          color: "#111111",
+                          fontWeight: 600,
+                          textDecoration: "underline",
+                          cursor: "pointer"
+                        }}
+                      >
+                        Sign Up
+                      </button>
+                    </p>
                   </form>
                 ) : (
                   <form className="auth-form" onSubmit={handleSignupSubmit} noValidate>
@@ -362,6 +416,28 @@ export default function Auth({ initialMode = "login" }) {
                     <button type="submit" className="auth-clean-primary-btn auth-submit-btn">
                       Create Account
                     </button>
+                    <p style={{ margin: "14px 0 0", textAlign: "center", fontSize: "13.5px", color: "#555555" }}>
+                      Already have an account?{" "}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode("login");
+                          setError("");
+                          setStatusMsg("");
+                        }}
+                        style={{
+                          background: "none",
+                          border: 0,
+                          padding: 0,
+                          color: "#111111",
+                          fontWeight: 600,
+                          textDecoration: "underline",
+                          cursor: "pointer"
+                        }}
+                      >
+                        Login
+                      </button>
+                    </p>
                   </form>
                 )}
               </>

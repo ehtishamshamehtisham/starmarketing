@@ -1,27 +1,38 @@
 import collectionsData from "../data/collections.json";
+import { scoreFuzzyMatch } from "./fuzzySearch";
 
 const SYNONYMS = {
-  fan: ["ceiling", "bldc", "table", "pedestal", "wall", "exhaust", "ventilation", "airflow", "regulator", "capacitor"],
-  fans: ["ceiling", "bldc", "table", "pedestal", "wall", "exhaust", "ventilation", "airflow"],
-  bldc: ["ceiling", "energy", "remote", "fan", "quiet"],
-  light: ["led", "tube", "batten", "downlight", "pendant", "chandelier", "strip", "flood", "street", "luminaire"],
-  lighting: ["led", "tube", "batten", "downlight", "pendant", "chandelier", "strip", "flood", "street", "luminaire"],
-  lights: ["led", "tube", "batten", "downlight", "pendant", "chandelier", "strip", "flood", "street"],
+  fan: ["ceiling", "bldc", "table", "pedestal", "wall", "exhaust", "ventilation", "airflow", "regulator", "capacitor", "cito", "clip"],
+  fans: ["ceiling", "bldc", "table", "pedestal", "wall", "exhaust", "ventilation", "airflow", "cito", "clip"],
+  bldc: ["ceiling", "energy", "remote", "fan", "quiet", "table"],
+  cito: ["highspeed", "2-in-1", "fan", "pedestal", "wall"],
+  light: ["led", "tube", "batten", "downlight", "pendant", "chandelier", "strip", "flood", "street", "luminaire", "cob", "spot", "desk", "wall", "bulb"],
+  lighting: ["led", "tube", "batten", "downlight", "pendant", "chandelier", "strip", "flood", "street", "luminaire", "cob", "spot", "desk", "wall", "bulb"],
+  lights: ["led", "tube", "batten", "downlight", "pendant", "chandelier", "strip", "flood", "street", "cob", "spot", "desk", "wall"],
   bulb: ["led", "downlight", "batten", "light"],
   tube: ["linear", "batten", "led", "luminaire"],
-  switch: ["modular", "socket", "usb", "plate", "regulator", "mcb", "mccb", "isolator", "distribution"],
-  switches: ["modular", "socket", "usb", "plate", "regulator", "mcb", "mccb", "isolator", "distribution"],
-  socket: ["usb", "modular", "extension", "spike"],
-  appliance: ["cooler", "geyser", "heater", "kettle", "cooker", "stabilizer", "purifier"],
-  appliances: ["cooler", "geyser", "heater", "kettle", "cooker", "stabilizer", "purifier"],
-  cooker: ["rice", "electric", "kitchen", "appliance"],
-  rice: ["cooker", "electric", "kitchen"],
-  geyser: ["water", "heater", "storage"],
-  heater: ["geyser", "room", "warm", "winter"],
-  cooler: ["air", "desert", "cooling"],
+  cob: ["led", "spot", "ceiling", "light"],
+  switch: ["modular", "socket", "usb", "plate", "regulator", "mcb", "mccb", "isolator", "distribution", "smart"],
+  switches: ["modular", "socket", "usb", "plate", "regulator", "mcb", "mccb", "isolator", "distribution", "smart"],
+  socket: ["usb", "modular", "extension", "spike", "plug"],
+  wire: ["cable", "electrical", "wiring"],
+  wires: ["cable", "electrical", "wiring"],
+  cable: ["wire", "electrical", "wiring"],
+  appliance: ["mixer", "grinder", "induction", "cooktop", "iron", "kettle", "cooker", "stabilizer", "heater"],
+  appliances: ["mixer", "grinder", "induction", "cooktop", "iron", "kettle", "cooker", "stabilizer", "heater"],
+  mixer: ["grinder", "kitchen", "appliance"],
+  induction: ["cooktop", "kitchen", "stove"],
+  iron: ["dry", "press", "clothes"],
+  kettle: ["electric", "tea", "water", "boil"],
+  cooker: ["rice", "electric", "stainless", "kitchen", "appliance"],
+  rice: ["cooker", "electric", "stainless", "kitchen"],
+  heater: ["room", "warm", "winter"],
   stabilizer: ["voltage", "ac", "refrigerator", "tv"],
-  breaker: ["mcb", "mccb", "isolator", "distribution", "board", "protection"],
-  bell: ["door", "chime", "ding"],
+  breaker: ["mcb", "mccb", "rccb", "isolator", "switchgear", "protection"],
+  rccb: ["residual", "current", "breaker", "switchgear", "elcb"],
+  mcb: ["breaker", "single-pole", "four-pole", "switchgear"],
+  mccb: ["breaker", "3-pole", "industrial", "switchgear"],
+  switchgear: ["mcb", "mccb", "rccb", "isolator", "breaker", "protection"],
   extension: ["spike", "guard", "board", "power"],
 };
 
@@ -63,22 +74,22 @@ export function getWelcomeMessage(content) {
   return {
     id: "welcome",
     role: "assistant",
-    text: `Hi! Welcome to Star Marketing.\nI can help you find ceiling fans, lights, switches, or appliances (${totalProducts} products across ${totalBrands} brands), or share our Hyderabad showroom address and prices.`,
+    text: `Hi! Welcome to Star Marketing.\nI can help you explore all ${totalProducts} products across ${totalBrands} brands (fans, LED lighting, switches, switchgear, and appliances), share our Hyderabad showroom contact details, or answer questions about warranty, privacy, and terms.`,
     suggestions: [
+      "Best Sellers",
       "Ceiling Fans",
       "LED Lights",
-      "Modular Switches",
-      "Which brands do you have?",
+      "Switchgear & MCB",
       "Showroom Address",
     ],
   };
 }
 
-function scoreProduct(product, rawWords, expandedWords) {
+function scoreProduct(product, rawQuery, rawWords, expandedWords) {
   const haystackName = normalizeText(product.name);
   const haystackCat = normalizeText(`${product.categoryLabel} ${product.category}`);
   const haystackBody = normalizeText(
-    `${product.tagline} ${product.description} ${product.manufacturer} ${(product.features || [])
+    `${product.tagline} ${product.description} ${product.manufacturer} ${product.modelNumber || ""} ${(product.features || [])
       .map((f) => `${f.title} ${f.detail}`)
       .join(" ")} ${(product.finishes || []).map((f) => f.name).join(" ")}`
   );
@@ -96,6 +107,19 @@ function scoreProduct(product, rawWords, expandedWords) {
       if (haystackBody.includes(w)) score += 1;
     }
   }
+
+  // Typo-tolerant fallback boost (handles misspellings like "celling fn", "inducton", "rice coker")
+  const fuzzyScore = scoreFuzzyMatch(rawQuery, [
+    product.name,
+    product.categoryLabel,
+    product.tagline,
+    product.manufacturer,
+    product.modelNumber || "",
+  ]);
+  if (fuzzyScore > 0) {
+    score += Math.round(fuzzyScore / 10);
+  }
+
   return score;
 }
 
@@ -128,8 +152,8 @@ export function answerSiteQuestion(rawQuery, content) {
     };
   }
 
-  // 2. Contact / Location / Hours / Phone / Map / WhatsApp
-  const asksLocationOrContact = /\b(address|location|where|visit|koti|troop bazaar|hyderabad|map|directions|phone|call|number|whatsapp|email|mail|hours|timing|timings|open|contact)\b/.test(
+  // 2. Contact / Location / Hours / Phone / Map / WhatsApp / Social
+  const asksLocationOrContact = /\b(address|location|where|visit|koti|troop bazaar|hyderabad|map|directions|phone|call|number|whatsapp|email|mail|hours|timing|timings|open|contact|instagram|facebook|social)\b/.test(
     normalized
   );
   if (asksLocationOrContact && rawWords.length <= 6) {
@@ -156,7 +180,98 @@ export function answerSiteQuestion(rawQuery, content) {
           ? { label: "View Google Map ↗", href: contact.googleMapsLink, external: true }
           : null,
       ].filter(Boolean),
-      suggestions: ["Explore Products", "Our Partner Brands", "About Star Marketing"],
+      suggestions: ["Explore Products", "Our Partner Brands", "Privacy & Terms"],
+    };
+  }
+
+  // 2b. Privacy Policy
+  if (/\b(privacy|cookie|cookies|data|dpdp|tracking)\b/.test(normalized)) {
+    return {
+      role: "assistant",
+      text: `${businessName} uses essential browser storage only for your wishlist, recently viewed products, and optional account session. We do not run third-party ad trackers. You can read our full Privacy Policy below.`,
+      actions: [
+        { label: "Read Privacy Policy", to: "/privacy-policy" },
+        { label: "Contact Support", to: "/contact" },
+      ],
+      suggestions: ["Terms & Conditions", "Refund Policy", "Explore Products"],
+    };
+  }
+
+  // 2c. Terms & Conditions
+  if (/\b(terms|condition|conditions|legal|policy|policies)\b/.test(normalized) && !/\b(refund|cancel|cancellation|return)\b/.test(normalized)) {
+    return {
+      role: "assistant",
+      text: `You can review ${businessName}'s Terms & Conditions covering product enquiries, pricing quotations, and authorized brand warranty terms on our Terms page.`,
+      actions: [
+        { label: "Terms & Conditions", to: "/terms-and-conditions" },
+        { label: "Privacy Policy", to: "/privacy-policy" },
+        { label: "Refund Policy", to: "/refund-cancellation" },
+      ],
+      suggestions: ["Warranty & Support", "Showroom Address", "Explore Products"],
+    };
+  }
+
+  // 2d. Refund & Cancellation Policy
+  if (/\b(refund|refunds|cancel|cancellation|return|returns|exchange)\b/.test(normalized)) {
+    return {
+      role: "assistant",
+      text: `All products supplied by ${businessName} carry official manufacturer warranty support. For order cancellations, replacements, or refund assistance, please review our Refund & Cancellation Policy or reach our Koti showroom team.`,
+      actions: [
+        { label: "Refund & Cancellation Policy", to: "/refund-cancellation" },
+        { label: "Contact Support", to: "/contact" },
+      ],
+      suggestions: ["Warranty & Support", "Terms & Conditions", "Showroom Address"],
+    };
+  }
+
+  // 2e. FAQ
+  if (/\b(faq|faqs|frequently|question|questions|help)\b/.test(normalized) && rawWords.length <= 4) {
+    return {
+      role: "assistant",
+      text: `Find quick answers about genuine warranties, wholesale/project orders, fan sizing, LED lighting tones, and showroom visits in our FAQ section.`,
+      actions: [
+        { label: "Open FAQ Page", to: "/faq" },
+        { label: "Contact Us", to: "/contact" },
+      ],
+      suggestions: ["Best Sellers", "Partner Brands", "Showroom Address"],
+    };
+  }
+
+  // 2f. Account / Login / Sign Up / Wishlist
+  if (/\b(login|signin|sign in|signup|sign up|account|register|wishlist|liked|saved)\b/.test(normalized)) {
+    return {
+      role: "assistant",
+      text: `You can sign in or create an account to save your wishlist and manage your profile, or view your liked products anytime.`,
+      actions: [
+        { label: "Login / Sign Up", to: "/login" },
+        { label: "View Liked Products", to: "/products?liked=1" },
+      ],
+      suggestions: ["Best Sellers", "Explore Products", "Showroom Address"],
+    };
+  }
+
+  // 2g. Best Sellers
+  if (/\b(best|bestseller|bestsellers|popular|top|selling|trending|favourite|favorite)\b/.test(normalized)) {
+    const bestIds = ["ceiling-fan", "bldc-ceiling-fan", "mixer-grinder", "induction-cooktop", "modular-switch", "led-batten-light", "led-panel-light", "mcb-circuit-breaker"];
+    const bestCards = bestIds
+      .map((id) => products.find((p) => p.id === id))
+      .filter(Boolean)
+      .slice(0, 3)
+      .map((p) => ({
+        title: p.name,
+        subtitle: `${p.categoryLabel} · ${p.tagline}`,
+        image: p.images?.hero || "",
+        to: `/products/${p.slug}`,
+      }));
+    return {
+      role: "assistant",
+      text: `Our most frequently chosen products at ${businessName} include Ceiling Fans, BLDC Ceiling Fans, Mixer Grinders, Induction Cooktops, Modular Switches, LED Battens, LED Panel Lights, and MCB Circuit Breakers:`,
+      cards: bestCards,
+      actions: [
+        { label: "View All Best Sellers", to: "/products?best=1" },
+        { label: "Browse All Products", to: "/products" },
+      ],
+      suggestions: ["Ceiling Fans", "LED Lights", "Switchgear & MCB"],
     };
   }
 
@@ -274,11 +389,11 @@ export function answerSiteQuestion(rawQuery, content) {
     };
   }
 
-  // 9. Product & Category Search
+  // 9. Product & Category Search (with fuzzy typo support)
   const ranked = products
     .map((product) => ({
       product,
-      score: scoreProduct(product, rawWords, expandedWords),
+      score: scoreProduct(product, rawQuery, rawWords, expandedWords),
     }))
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score);

@@ -6,6 +6,7 @@ import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
 import FinishSelector from "../components/products/FinishSelector";
 import ProductEnquiry from "../components/products/ProductEnquiry";
+import AddToProjectButton from "../components/products/AddToProjectButton";
 import RecentlyViewedProducts from "../components/products/RecentlyViewedProducts";
 import ProductFeatureStory from "../components/products/ProductFeatureStory";
 import BrandLogoItem from "../components/brands/BrandLogoItem";
@@ -143,7 +144,7 @@ export default function ProductDetail() {
             ) : null}
 
             <div className="product-detail-hero__cta">
-              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
+              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center", marginBottom: "16px" }}>
                 <ProductEnquiry product={product} />
                 <button
                   type="button"
@@ -157,6 +158,7 @@ export default function ProductDetail() {
                   <span>{isLiked(product.id) ? "Liked" : "Like"}</span>
                 </button>
               </div>
+              <AddToProjectButton product={product} variant="detail" showRoomPicker />
             </div>
           </div>
         </div>

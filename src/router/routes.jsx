@@ -10,6 +10,7 @@ import BrandDetail from "../pages/BrandDetail";
 import About from "../pages/About";
 import Gallery from "../pages/Gallery";
 import Contact from "../pages/Contact";
+import Project from "../pages/Project";
 import Faq from "../pages/Faq";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
 import TermsAndConditions from "../pages/TermsAndConditions";
@@ -34,6 +35,7 @@ export default function AppRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/project" element={<Project />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/login" element={<Auth initialMode="login" />} />
         <Route path="/signup" element={<Auth initialMode="signup" />} />

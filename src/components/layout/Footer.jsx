@@ -7,6 +7,7 @@ import { sanitizeGoogleMapsUrl, sanitizeSafeUrl } from "../../utils/urlSecurity"
 const QUICK_LINKS = [
   { label: "Home", to: "/" },
   { label: "Products", to: "/products" },
+  { label: "Project Builder", to: "/project" },
   { label: "Our Brands", to: "/brands" },
   { label: "About Us", to: "/about" },
   { label: "Gallery", to: "/gallery" },

@@ -644,6 +644,28 @@ export function getRouteSeo({
     };
   }
 
+  if (clean === "/project") {
+    return {
+      title: "Project Builder — Room & Quotation Planner | Star Marketing Hyderabad",
+      description:
+        "Organise ceiling fans, LED lighting, modular switches, switchgear, and home appliances by room and request one quotation via WhatsApp.",
+      canonical,
+      ogImage: defaultImage,
+      ogType: "website",
+      noindex: false,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          ...coreEntities,
+          buildBreadcrumbNode(baseUrl, [
+            { name: "Home", path: "/" },
+            { name: "Project Builder", path: "/project" }
+          ])
+        ]
+      }
+    };
+  }
+
   return {
     title: "Page Not Found | Star Marketing Hyderabad",
     description: "The requested page could not be found.",

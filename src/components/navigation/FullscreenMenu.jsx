@@ -19,9 +19,10 @@ const menuEntries = [
   { index: "02", label: "Shop By Category", type: "categories", preview: "/images/ceiling-fans/ceiling-fan-main.webp" },
   { index: "03", label: "Brands", type: "brands", preview: "/images/brand/showroom-architectural.webp" },
   { index: "04", label: "Get In Touch", type: "touch", preview: "/images/brand/philosophy-interior.webp" },
-  { index: "05", label: "Best Sellers", to: "/products?best=1", preview: "/images/ceiling-fans/bldc-ceiling-fan.jpg" },
+  { index: "05", label: "Best Sellers", to: "/products?best=1", preview: "/images/products/bldc-ceiling-fan.webp" },
   { index: "06", label: "Products", to: "/products", preview: "/images/ceiling-fans/ceiling-fan-main.webp" },
-  { index: "07", label: "Login / Sign Up", to: "/login", preview: "/images/hero/star-marketing-hero-fan.webp" }
+  { index: "07", label: "Project Builder", to: "/project", preview: "/images/products/bldc-ceiling-fan.webp" },
+  { index: "08", label: "Login / Sign Up", to: "/login", preview: "/images/hero/star-marketing-hero-fan.webp" }
 ];
 
 export default function FullscreenMenu({ isOpen, onClose }) {

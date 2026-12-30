@@ -5,6 +5,7 @@ import PageTransition from "../components/animations/PageTransition";
 import Eyebrow from "../components/common/Eyebrow";
 import SectionHeading from "../components/common/SectionHeading";
 import Button from "../components/common/Button";
+import AddToProjectButton from "../components/products/AddToProjectButton";
 import FinalCTA from "../components/home/FinalCTA";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -412,6 +413,7 @@ export default function Products() {
                               <span>Enquire</span>
                             </a>
                           </div>
+                          <AddToProjectButton product={product} variant="card" />
                         </div>
                       </article>
                     );
@@ -498,6 +500,7 @@ export default function Products() {
                             )}
                           </div>
                         ) : null}
+                        <AddToProjectButton product={product} variant="card" />
                       </div>
                     </article>
                   );

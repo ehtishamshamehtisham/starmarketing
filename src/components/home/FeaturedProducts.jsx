@@ -5,6 +5,7 @@ import RevealText from "../animations/RevealText";
 import { useSiteContent } from "../../context/SiteContentContext";
 import { useUserEngagement } from "../../context/UserEngagementContext";
 import { getBrandsForProduct } from "../../utils/brandCatalog";
+import AddToProjectButton from "../products/AddToProjectButton";
 
 const DIVERSE_CATEGORY_ORDER = [
   "ceiling-fans",
@@ -205,6 +206,7 @@ export default function FeaturedProducts() {
                       View Details ↗
                     </Link>
                   </div>
+                  <AddToProjectButton product={product} variant="card" />
                 </div>
               </article>
             );

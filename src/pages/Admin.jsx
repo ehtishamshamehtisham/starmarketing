@@ -2224,9 +2224,10 @@ function EnquiriesAdminTab({ content, updateSection }) {
   );
 }
 
-function UsersAdminTab() {
+function UsersAdminTab({ products = [] }) {
   const [users, setUsers] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
+  const [userProjectsMap, setUserProjectsMap] = useState({});
 
   const loadUsers = () => {
     if (typeof window === "undefined") return;
@@ -2236,10 +2237,23 @@ function UsersAdminTab() {
       setUsers(Array.isArray(parsedUsers) ? parsedUsers : []);
       const rawSession = window.localStorage.getItem("starmarketing_session_v1");
       setActiveSession(rawSession ? JSON.parse(rawSession) : null);
+      const rawProjects = window.localStorage.getItem("starmarketing_user_projects_v1");
+      const parsedProjects = rawProjects ? JSON.parse(rawProjects) : {};
+      setUserProjectsMap(
+        parsedProjects && typeof parsedProjects === "object" && !Array.isArray(parsedProjects)
+          ? parsedProjects
+          : {}
+      );
     } catch {
       setUsers([]);
       setActiveSession(null);
+      setUserProjectsMap({});
     }
+  };
+
+  const getProductName = (productId) => {
+    const found = products.find((p) => p.id === productId);
+    return found ? found.name : productId;
   };
 
   useEffect(() => {
@@ -2305,6 +2319,41 @@ function UsersAdminTab() {
                 {u.email ? <span>Email: {u.email}</span> : null}
                 {u.city ? <span>City: {u.city}</span> : null}
               </div>
+              {(() => {
+                const proj = userProjectsMap[u.id];
+                const items = Array.isArray(proj?.items) ? proj.items : [];
+                if (!items.length) {
+                  return (
+                    <p className="admin-help" style={{ margin: "10px 0 0" }}>
+                      Project / Cart: No products added yet.
+                    </p>
+                  );
+                }
+                const totalQty = items.reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
+                return (
+                  <div
+                    style={{
+                      marginTop: "12px",
+                      padding: "12px",
+                      background: "#faf8f5",
+                      border: "1px solid rgba(17, 17, 17, 0.08)"
+                    }}
+                  >
+                    <div style={{ fontSize: "12.5px", fontWeight: 600, marginBottom: "6px" }}>
+                      Project: {proj.projectName || "My Home Project"} · {items.length} item(s) ·
+                      Total Qty {totalQty}
+                    </div>
+                    <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "13px" }}>
+                      {items.map((item) => (
+                        <li key={`${item.productId}::${item.room}`}>
+                          <strong>{getProductName(item.productId)}</strong> ({item.room}) — Qty:{" "}
+                          {item.qty}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
               <div className="admin-enquiry-actions">
                 <button
                   type="button"
@@ -2506,7 +2555,7 @@ export default function Admin() {
             {activeTab === "contact" && (
               <ContactAdminTab content={content} updateSection={updateSection} />
             )}
-            {activeTab === "users" && <UsersAdminTab />}
+            {activeTab === "users" && <UsersAdminTab products={content.products || []} />}
             {activeTab === "backup" && (
               <BackupAdminTab
                 content={content}
