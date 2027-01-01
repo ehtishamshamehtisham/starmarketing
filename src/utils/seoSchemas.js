@@ -325,24 +325,22 @@ export function getRouteSeo({
       ];
 
       const productNode = {
-        "@type": "Product",
+        "@type": "ItemPage",
+        "@id": `${canonical}#itempage`,
         name: prod.name,
         description: prod.description || prod.tagline,
-        image: toAbsUrl(baseUrl, prod.images?.hero),
-        category: prod.categoryLabel,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: toAbsUrl(baseUrl, prod.images?.hero)
+        },
         url: canonical,
-        ...(prod.modelNumber ? { model: prod.modelNumber } : {}),
-        ...(availableBrands.length
-          ? {
-              brand: availableBrands.map((b) => ({
-                "@type": "Brand",
-                name: b.name
-              }))
-            }
-          : prod.manufacturer
-            ? { brand: { "@type": "Brand", name: prod.manufacturer } }
-            : {}),
-        seller: { "@id": `${baseUrl}/#localbusiness` }
+        isPartOf: { "@id": `${baseUrl}/#website` },
+        about: {
+          "@type": "Thing",
+          name: prod.name,
+          description: prod.description || prod.tagline,
+          image: toAbsUrl(baseUrl, prod.images?.hero)
+        }
       };
 
       return {
